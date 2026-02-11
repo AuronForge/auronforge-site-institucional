@@ -5,6 +5,7 @@ import AFBadge from '../shared/ui/atoms/AFBadge'
 import AFSectionKicker from '../shared/ui/atoms/AFSectionKicker'
 import AFDivider from '../shared/ui/atoms/AFDivider'
 import AFCTAGroup from '../shared/ui/molecules/AFCTAGroup'
+import AFInfoCard from '../shared/ui/molecules/AFInfoCard'
 
 const LandingPage = () => {
   return (
@@ -135,6 +136,37 @@ const LandingPage = () => {
                 align="center"
               />
             </div>
+          </div>
+        </div>
+        <div style={{ display: 'grid', gap: 16 }}>
+          <AFTypography variant="body" muted>
+            Info Card preview
+          </AFTypography>
+          <div
+            style={{
+              display: 'grid',
+              gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))',
+              gap: 16,
+            }}
+          >
+            <AFInfoCard
+              iconName="Bolt"
+              title="High Performance"
+              description="Lightning-fast development with optimized tooling and modern architecture."
+            />
+            <AFInfoCard
+              iconName="Code"
+              title="Developer Experience"
+              description="Clean APIs and intuitive patterns make complex tasks simple."
+              hoverable
+            />
+            <AFInfoCard
+              iconName="Science"
+              title="Innovation First"
+              description="Cutting-edge technology stack with experimental features."
+              hoverable
+              onClick={() => alert('Card clicked!')}
+            />
           </div>
         </div>
       </div>
