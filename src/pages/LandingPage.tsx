@@ -2,6 +2,7 @@ import AFTypography from '../shared/ui/atoms/AFTypography'
 import AFIcon from '../shared/ui/atoms/AFIcon'
 import AFButton from '../shared/ui/atoms/AFButton'
 import AFBadge from '../shared/ui/atoms/AFBadge'
+import AFSectionKicker from '../shared/ui/atoms/AFSectionKicker'
 
 const LandingPage = () => {
   return (
@@ -67,6 +68,17 @@ const LandingPage = () => {
             <AFBadge label="Destructive" variant="destructive" />
             <AFBadge label="With Icon" variant="default" iconName="Bolt" />
             <AFBadge label="Science" variant="secondary" iconName="Science" />
+          </div>
+        </div>
+        <div className="af-glass" style={{ padding: 16, display: 'grid', gap: 16 }}>
+          <AFTypography variant="body" muted>
+            Section Kicker preview
+          </AFTypography>
+          <div style={{ display: 'grid', gap: 12 }}>
+            <AFSectionKicker text="Default alignment" />
+            <AFSectionKicker text="With icon" iconName="Bolt" />
+            <AFSectionKicker text="Center aligned" align="center" iconName="Science" />
+            <AFSectionKicker text="Right aligned" align="right" />
           </div>
         </div>
       </div>
