@@ -6,6 +6,7 @@ import AFSectionKicker from '../shared/ui/atoms/AFSectionKicker'
 import AFDivider from '../shared/ui/atoms/AFDivider'
 import AFCTAGroup from '../shared/ui/molecules/AFCTAGroup'
 import AFInfoCard from '../shared/ui/molecules/AFInfoCard'
+import AFServiceCard from '../shared/ui/molecules/AFServiceCard'
 
 const LandingPage = () => {
   return (
@@ -166,6 +167,40 @@ const LandingPage = () => {
               description="Cutting-edge technology stack with experimental features."
               hoverable
               onClick={() => alert('Card clicked!')}
+            />
+          </div>
+        </div>
+        <div style={{ display: 'grid', gap: 16 }}>
+          <AFTypography variant="body" muted>
+            Service Card preview
+          </AFTypography>
+          <div
+            style={{
+              display: 'grid',
+              gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))',
+              gap: 16,
+            }}
+          >
+            <AFServiceCard
+              categoryTag="Web Development"
+              title="Custom Solutions"
+              description="Tailored web applications built with cutting-edge technology and best practices."
+              imageSrc="https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=400&h=200&fit=crop"
+              imageAlt="Web development illustration"
+            />
+            <AFServiceCard
+              categoryTag="Cloud Architecture"
+              title="Scalable Systems"
+              description="Design and deploy cloud-native infrastructure that grows with your business."
+              imageSrc="https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=400&h=200&fit=crop"
+              imageAlt="Cloud architecture visualization"
+            />
+            <AFServiceCard
+              categoryTag="AI & Machine Learning"
+              title="Smart Innovation"
+              description="Integrate intelligent automation and predictive analytics into your workflow."
+              imageSrc="https://images.unsplash.com/photo-1555255707-c07966088b7b?w=400&h=200&fit=crop"
+              imageAlt="AI and machine learning concept"
             />
           </div>
         </div>
