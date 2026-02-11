@@ -1,5 +1,6 @@
 import AFTypography from '../shared/ui/atoms/AFTypography'
 import AFIcon from '../shared/ui/atoms/AFIcon'
+import AFButton from '../shared/ui/atoms/AFButton'
 
 const LandingPage = () => {
   return (
@@ -28,6 +29,30 @@ const LandingPage = () => {
             <AFIcon name="Email" tone="default" size={20} />
             <AFIcon name="Phone" tone="muted" size={20} />
             <AFIcon name="ArrowDownward" tone="default" size={20} />
+          </div>
+        </div>
+        <div className="af-glass" style={{ padding: 16, display: 'grid', gap: 12 }}>
+          <AFTypography variant="body" muted>
+            Button variants preview
+          </AFTypography>
+          <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap', alignItems: 'center' }}>
+            <AFButton label="Primary" variant="primary" />
+            <AFButton label="Secondary" variant="secondary" />
+            <AFButton label="Outline" variant="outline" />
+            <AFButton label="Ghost" variant="ghost" />
+            <AFButton label="Link" variant="link" />
+            <AFButton label="Destructive" variant="destructive" size="sm" />
+          </div>
+          <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap', alignItems: 'center' }}>
+            <AFButton label="With Icon" variant="primary" startIconName="Bolt" />
+            <AFButton label="Learn More" variant="outline" endIconName="ArrowDownward" />
+            <AFButton
+              label="GitHub"
+              variant="ghost"
+              startIconName="GitHub"
+              href="https://github.com"
+              target="_blank"
+            />
           </div>
         </div>
       </div>
