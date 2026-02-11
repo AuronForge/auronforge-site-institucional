@@ -9,6 +9,7 @@ import AFInfoCard from '../shared/ui/molecules/AFInfoCard'
 import AFServiceCard from '../shared/ui/molecules/AFServiceCard'
 import AFStepItem from '../shared/ui/molecules/AFStepItem'
 import AFProjectCard from '../shared/ui/molecules/AFProjectCard'
+import AFContactItem from '../shared/ui/molecules/AFContactItem'
 
 const LandingPage = () => {
   return (
@@ -268,6 +269,38 @@ const LandingPage = () => {
               title="Build Pipeline"
               description="Automated CI/CD orchestration for microservices deployment across cloud providers."
             />
+          </div>
+        </div>
+        <div style={{ display: 'grid', gap: 16 }}>
+          <AFTypography variant="body" muted>
+            Contact Item preview
+          </AFTypography>
+          <div
+            style={{
+              display: 'grid',
+              gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))',
+              gap: 16,
+            }}
+          >
+            <AFContactItem
+              iconName="Email"
+              label="Email"
+              value="contato@auronforge.dev"
+              href="mailto:contato@auronforge.dev"
+            />
+            <AFContactItem
+              iconName="Phone"
+              label="Telefone"
+              value="+55 (11) 98765-4321"
+              href="tel:+5511987654321"
+            />
+            <AFContactItem
+              iconName="GitHub"
+              label="GitHub"
+              value="@auronforge"
+              href="https://github.com/auronforge"
+            />
+            <AFContactItem iconName="LinkedIn" label="Location" value="São Paulo, Brasil" />
           </div>
         </div>
       </div>
