@@ -7,6 +7,7 @@ import AFDivider from '../shared/ui/atoms/AFDivider'
 import AFCTAGroup from '../shared/ui/molecules/AFCTAGroup'
 import AFInfoCard from '../shared/ui/molecules/AFInfoCard'
 import AFServiceCard from '../shared/ui/molecules/AFServiceCard'
+import AFStepItem from '../shared/ui/molecules/AFStepItem'
 
 const LandingPage = () => {
   return (
@@ -201,6 +202,39 @@ const LandingPage = () => {
               description="Integrate intelligent automation and predictive analytics into your workflow."
               imageSrc="https://images.unsplash.com/photo-1555255707-c07966088b7b?w=400&h=200&fit=crop"
               imageAlt="AI and machine learning concept"
+            />
+          </div>
+        </div>
+        <div className="af-glass" style={{ padding: 16, display: 'grid', gap: 16 }}>
+          <AFTypography variant="body" muted>
+            Step Item preview
+          </AFTypography>
+          <div style={{ display: 'grid', gap: 24 }}>
+            <AFStepItem
+              index={1}
+              title="Discovery & Planning"
+              description="Define project scope, requirements, and technical architecture."
+            />
+            <AFStepItem
+              index={2}
+              title="Development & Testing"
+              description="Build features iteratively with continuous integration and quality assurance."
+            />
+            <AFStepItem
+              index={3}
+              title="Deploy & Monitor"
+              description="Launch to production with ongoing performance monitoring and support."
+            />
+            <AFDivider />
+            <AFStepItem
+              iconName="Bolt"
+              title="Fast Execution"
+              description="Rapid turnaround without compromising quality."
+            />
+            <AFStepItem
+              iconName="Science"
+              title="Innovation Driven"
+              description="Leveraging the latest technologies and methodologies."
             />
           </div>
         </div>
