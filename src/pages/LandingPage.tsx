@@ -4,6 +4,7 @@ import AFButton from '../shared/ui/atoms/AFButton'
 import AFBadge from '../shared/ui/atoms/AFBadge'
 import AFSectionKicker from '../shared/ui/atoms/AFSectionKicker'
 import AFDivider from '../shared/ui/atoms/AFDivider'
+import AFCTAGroup from '../shared/ui/molecules/AFCTAGroup'
 
 const LandingPage = () => {
   return (
@@ -107,6 +108,32 @@ const LandingPage = () => {
               <AFTypography variant="caption" muted>
                 Separated content
               </AFTypography>
+            </div>
+          </div>
+        </div>
+        <div className="af-glass" style={{ padding: 16, display: 'grid', gap: 16 }}>
+          <AFTypography variant="body" muted>
+            CTA Group preview
+          </AFTypography>
+          <div style={{ display: 'grid', gap: 20 }}>
+            <div>
+              <AFTypography variant="caption" muted style={{ marginBottom: 8 }}>
+                Left aligned (default)
+              </AFTypography>
+              <AFCTAGroup
+                primary={{ label: 'Get Started', href: '#' }}
+                secondary={{ label: 'Learn More', href: '#' }}
+              />
+            </div>
+            <div>
+              <AFTypography variant="caption" muted style={{ marginBottom: 8 }}>
+                Center aligned
+              </AFTypography>
+              <AFCTAGroup
+                primary={{ label: 'Get Started', href: '#' }}
+                secondary={{ label: 'Learn More', href: '#' }}
+                align="center"
+              />
             </div>
           </div>
         </div>
