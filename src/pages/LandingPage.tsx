@@ -1,6 +1,7 @@
 import AFTypography from '../shared/ui/atoms/AFTypography'
 import AFIcon from '../shared/ui/atoms/AFIcon'
 import AFButton from '../shared/ui/atoms/AFButton'
+import AFBadge from '../shared/ui/atoms/AFBadge'
 
 const LandingPage = () => {
   return (
@@ -53,6 +54,19 @@ const LandingPage = () => {
               href="https://github.com"
               target="_blank"
             />
+          </div>
+        </div>
+        <div className="af-glass" style={{ padding: 16, display: 'grid', gap: 12 }}>
+          <AFTypography variant="body" muted>
+            Badge variants preview
+          </AFTypography>
+          <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', alignItems: 'center' }}>
+            <AFBadge label="Default" variant="default" />
+            <AFBadge label="Secondary" variant="secondary" />
+            <AFBadge label="Outline" variant="outline" />
+            <AFBadge label="Destructive" variant="destructive" />
+            <AFBadge label="With Icon" variant="default" iconName="Bolt" />
+            <AFBadge label="Science" variant="secondary" iconName="Science" />
           </div>
         </div>
       </div>
