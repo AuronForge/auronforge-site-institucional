@@ -1,0 +1,58 @@
+name: PR to Develop
+
+on:
+  pull_request:
+    branches:
+      - develop
+    types: [opened, synchronize, reopened]
+
+permissions:
+  contents: read
+  pull-requests: write
+
+jobs:
+  validate_tag:
+    name: Tag Validation
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Get version from package.json
+        id: get_version
+        run: |
+          VERSION=$(node -p "require('./package.json').version")
+          echo "version=v${VERSION}" >> $GITHUB_OUTPUT
+          echo "📦 Version from package.json: v${VERSION}"
+
+      - name: Check if tag exists
+        id: check_tag
+        run: |
+          VERSION="${{ steps.get_version.outputs.version }}"
+          if git rev-parse "$VERSION" >/dev/null 2>&1; then
+            echo "exists=true" >> $GITHUB_OUTPUT
+            echo "✅ Tag $VERSION already exists"
+          else
+            echo "exists=false" >> $GITHUB_OUTPUT
+            echo "⚠️ Tag $VERSION does not exist"
+          fi
+
+      - name: Add comment to PR
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const tagExists = '${{ steps.check_tag.outputs.exists }}' === 'true';
+            const version = '${{ steps.get_version.outputs.version }}';
+
+            const body = tagExists
+              ? `### ✅ Tag Validation Passed\n\nTag \`${version}\` already exists in the repository.\n\nNo further action needed.`
+              : `### ⚠️ Tag Validation\n\nTag \`${version}\` does not exist yet.\n\n**What happens next:**\n1. Once this PR is merged to \`develop\`, a PR from \`develop\` to \`main\` will be created automatically\n2. After merging to \`main\`, tag \`${version}\` will be created`;
+
+            await github.rest.issues.createComment({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              issue_number: context.issue.number,
+              body: body
+            });

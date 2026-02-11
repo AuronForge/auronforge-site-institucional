@@ -1,0 +1,109 @@
+name: Develop Merged
+
+on:
+  push:
+    branches:
+      - develop
+
+permissions:
+  contents: read
+  pull-requests: write
+
+jobs:
+  tag_validation:
+    name: Tag Validation
+    runs-on: ubuntu-latest
+    outputs:
+      tag_exists: ${{ steps.check_tag.outputs.exists }}
+      version: ${{ steps.get_version.outputs.version }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Get version from package.json
+        id: get_version
+        run: |
+          VERSION=$(node -p "require('./package.json').version")
+          echo "version=v${VERSION}" >> $GITHUB_OUTPUT
+          echo "📦 Version from package.json: v${VERSION}"
+
+      - name: Check if tag exists
+        id: check_tag
+        run: |
+          VERSION="${{ steps.get_version.outputs.version }}"
+          if git rev-parse "$VERSION" >/dev/null 2>&1; then
+            echo "exists=true" >> $GITHUB_OUTPUT
+            echo "✅ Tag $VERSION already exists"
+          else
+            echo "exists=false" >> $GITHUB_OUTPUT
+            echo "⚠️ Tag $VERSION does not exist - will create PR to main"
+          fi
+
+  create_pr_to_main:
+    name: Create PR to Main
+    runs-on: ubuntu-latest
+    needs: tag_validation
+    if: needs.tag_validation.outputs.tag_exists == 'false'
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Check if PR to main exists
+        id: check_pr
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          EXISTING_PR=$(gh pr list --base main --head develop --json number --jq '.[0].number')
+
+          if [ -z "$EXISTING_PR" ]; then
+            echo "exists=false" >> $GITHUB_OUTPUT
+            echo "⚠️ No PR from develop to main exists"
+          else
+            echo "exists=true" >> $GITHUB_OUTPUT
+            echo "pr_number=$EXISTING_PR" >> $GITHUB_OUTPUT
+            echo "ℹ️ PR #$EXISTING_PR already exists from develop to main"
+          fi
+
+      - name: Create PR to main
+        if: steps.check_pr.outputs.exists == 'false'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          VERSION="${{ needs.tag_validation.outputs.version }}"
+
+          gh pr create \
+            --base main \
+            --head develop \
+            --title "release: prepare ${VERSION}" \
+            --body "## 🚀 Release Preparation
+
+          This PR prepares the release for \`${VERSION}\`.
+
+          ### 📋 Changes
+          All changes from \`develop\` branch ready for release.
+
+          ### ✅ Next Steps
+          1. Review the changes
+          2. Merge to \`main\`
+          3. Tag \`${VERSION}\` will be created automatically
+          4. Tag will be created on main
+
+          ### 📝 Workflow
+          - Tag validation: ⚠️ Tag does not exist yet
+          - Automated by: Develop Merged workflow
+
+          ---
+          _Automated PR created by GitHub Actions_"
+
+          echo "✅ Pull Request to main created successfully"
+
+      - name: Comment on existing PR
+        if: steps.check_pr.outputs.exists == 'true'
+        run: |
+          VERSION="${{ needs.tag_validation.outputs.version }}"
+          PR_NUMBER="${{ steps.check_pr.outputs.pr_number }}"
+          echo "ℹ️ PR #$PR_NUMBER already exists from develop to main for version $VERSION"
