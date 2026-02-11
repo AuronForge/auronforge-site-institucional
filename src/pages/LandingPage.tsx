@@ -3,6 +3,7 @@ import AFIcon from '../shared/ui/atoms/AFIcon'
 import AFButton from '../shared/ui/atoms/AFButton'
 import AFBadge from '../shared/ui/atoms/AFBadge'
 import AFSectionKicker from '../shared/ui/atoms/AFSectionKicker'
+import AFDivider from '../shared/ui/atoms/AFDivider'
 
 const LandingPage = () => {
   return (
@@ -79,6 +80,34 @@ const LandingPage = () => {
             <AFSectionKicker text="With icon" iconName="Bolt" />
             <AFSectionKicker text="Center aligned" align="center" iconName="Science" />
             <AFSectionKicker text="Right aligned" align="right" />
+          </div>
+        </div>
+        <div className="af-glass" style={{ padding: 16, display: 'grid', gap: 16 }}>
+          <AFTypography variant="body" muted>
+            Divider preview
+          </AFTypography>
+          <div style={{ display: 'grid', gap: 16 }}>
+            <div>
+              <AFTypography variant="caption" muted>
+                Horizontal (default opacity)
+              </AFTypography>
+              <AFDivider />
+            </div>
+            <div>
+              <AFTypography variant="caption" muted>
+                Horizontal (low opacity)
+              </AFTypography>
+              <AFDivider opacity={0.3} />
+            </div>
+            <div style={{ display: 'flex', gap: 16, alignItems: 'center', height: 60 }}>
+              <AFTypography variant="caption" muted>
+                Vertical
+              </AFTypography>
+              <AFDivider orientation="vertical" />
+              <AFTypography variant="caption" muted>
+                Separated content
+              </AFTypography>
+            </div>
           </div>
         </div>
       </div>
