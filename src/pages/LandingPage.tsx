@@ -8,6 +8,7 @@ import AFCTAGroup from '../shared/ui/molecules/AFCTAGroup'
 import AFInfoCard from '../shared/ui/molecules/AFInfoCard'
 import AFServiceCard from '../shared/ui/molecules/AFServiceCard'
 import AFStepItem from '../shared/ui/molecules/AFStepItem'
+import AFProjectCard from '../shared/ui/molecules/AFProjectCard'
 
 const LandingPage = () => {
   return (
@@ -235,6 +236,37 @@ const LandingPage = () => {
               iconName="Science"
               title="Innovation Driven"
               description="Leveraging the latest technologies and methodologies."
+            />
+          </div>
+        </div>
+        <div style={{ display: 'grid', gap: 16 }}>
+          <AFTypography variant="body" muted>
+            Project Card preview
+          </AFTypography>
+          <div
+            style={{
+              display: 'grid',
+              gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))',
+              gap: 16,
+            }}
+          >
+            <AFProjectCard
+              tag="Open Source"
+              title="Design System Core"
+              description="Comprehensive component library with accessibility-first approach and dark mode support."
+              href="https://github.com/auronforge/ds-core"
+            />
+            <AFProjectCard
+              tag="SaaS"
+              title="Analytics Dashboard"
+              description="Real-time data visualization platform with customizable widgets and advanced filtering."
+              href="https://github.com/auronforge/analytics"
+              linkLabel="Ver detalhes"
+            />
+            <AFProjectCard
+              tag="Internal"
+              title="Build Pipeline"
+              description="Automated CI/CD orchestration for microservices deployment across cloud providers."
             />
           </div>
         </div>
