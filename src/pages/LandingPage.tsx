@@ -10,301 +10,330 @@ import AFServiceCard from '../shared/ui/molecules/AFServiceCard'
 import AFStepItem from '../shared/ui/molecules/AFStepItem'
 import AFProjectCard from '../shared/ui/molecules/AFProjectCard'
 import AFContactItem from '../shared/ui/molecules/AFContactItem'
+import AFSection from '../shared/ui/organisms/AFSection'
 
 const LandingPage = () => {
   return (
-    <section className="af-section" style={{ paddingInline: 24 }}>
-      <div style={{ maxWidth: 960, margin: '0 auto', display: 'grid', gap: 16 }}>
-        <AFTypography variant="display">AuronForge Typography</AFTypography>
-        <AFTypography variant="h2">Design system scale</AFTypography>
-        <AFTypography variant="h3">Readable and intentional</AFTypography>
-        <AFTypography variant="body">
-          This block previews the base body rhythm and spacing for the UI copy.
-        </AFTypography>
-        <AFTypography variant="caption" muted>
-          Caption with muted tone
-        </AFTypography>
-        <div className="af-glass" style={{ padding: 16, display: 'grid', gap: 12 }}>
-          <AFTypography variant="body" muted>
-            Icon tokens preview
+    <>
+      <section className="af-section" style={{ paddingInline: 24 }}>
+        <div style={{ maxWidth: 960, margin: '0 auto', display: 'grid', gap: 16 }}>
+          <AFTypography variant="display">AuronForge Typography</AFTypography>
+          <AFTypography variant="h2">Design system scale</AFTypography>
+          <AFTypography variant="h3">Readable and intentional</AFTypography>
+          <AFTypography variant="body">
+            This block previews the base body rhythm and spacing for the UI copy.
           </AFTypography>
-          <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap' }}>
-            <AFIcon name="Bolt" tone="primary" size={22} />
-            <AFIcon name="Memory" tone="muted" size={20} />
-            <AFIcon name="Code" tone="default" size={20} />
-            <AFIcon name="Science" tone="default" size={20} />
-            <AFIcon name="GitHub" tone="muted" size={20} />
-            <AFIcon name="LinkedIn" tone="primary" size={20} />
-            <AFIcon name="Email" tone="default" size={20} />
-            <AFIcon name="Phone" tone="muted" size={20} />
-            <AFIcon name="ArrowDownward" tone="default" size={20} />
-          </div>
-        </div>
-        <div className="af-glass" style={{ padding: 16, display: 'grid', gap: 12 }}>
-          <AFTypography variant="body" muted>
-            Button variants preview
+          <AFTypography variant="caption" muted>
+            Caption with muted tone
           </AFTypography>
-          <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap', alignItems: 'center' }}>
-            <AFButton label="Primary" variant="primary" />
-            <AFButton label="Secondary" variant="secondary" />
-            <AFButton label="Outline" variant="outline" />
-            <AFButton label="Ghost" variant="ghost" />
-            <AFButton label="Link" variant="link" />
-            <AFButton label="Destructive" variant="destructive" size="sm" />
+          <div className="af-glass" style={{ padding: 16, display: 'grid', gap: 12 }}>
+            <AFTypography variant="body" muted>
+              Icon tokens preview
+            </AFTypography>
+            <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap' }}>
+              <AFIcon name="Bolt" tone="primary" size={22} />
+              <AFIcon name="Memory" tone="muted" size={20} />
+              <AFIcon name="Code" tone="default" size={20} />
+              <AFIcon name="Science" tone="default" size={20} />
+              <AFIcon name="GitHub" tone="muted" size={20} />
+              <AFIcon name="LinkedIn" tone="primary" size={20} />
+              <AFIcon name="Email" tone="default" size={20} />
+              <AFIcon name="Phone" tone="muted" size={20} />
+              <AFIcon name="ArrowDownward" tone="default" size={20} />
+            </div>
           </div>
-          <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap', alignItems: 'center' }}>
-            <AFButton label="With Icon" variant="primary" startIconName="Bolt" />
-            <AFButton label="Learn More" variant="outline" endIconName="ArrowDownward" />
-            <AFButton
-              label="GitHub"
-              variant="ghost"
-              startIconName="GitHub"
-              href="https://github.com"
-              target="_blank"
-            />
+          <div className="af-glass" style={{ padding: 16, display: 'grid', gap: 12 }}>
+            <AFTypography variant="body" muted>
+              Button variants preview
+            </AFTypography>
+            <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap', alignItems: 'center' }}>
+              <AFButton label="Primary" variant="primary" />
+              <AFButton label="Secondary" variant="secondary" />
+              <AFButton label="Outline" variant="outline" />
+              <AFButton label="Ghost" variant="ghost" />
+              <AFButton label="Link" variant="link" />
+              <AFButton label="Destructive" variant="destructive" size="sm" />
+            </div>
+            <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap', alignItems: 'center' }}>
+              <AFButton label="With Icon" variant="primary" startIconName="Bolt" />
+              <AFButton label="Learn More" variant="outline" endIconName="ArrowDownward" />
+              <AFButton
+                label="GitHub"
+                variant="ghost"
+                startIconName="GitHub"
+                href="https://github.com"
+                target="_blank"
+              />
+            </div>
           </div>
-        </div>
-        <div className="af-glass" style={{ padding: 16, display: 'grid', gap: 12 }}>
-          <AFTypography variant="body" muted>
-            Badge variants preview
-          </AFTypography>
-          <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', alignItems: 'center' }}>
-            <AFBadge label="Default" variant="default" />
-            <AFBadge label="Secondary" variant="secondary" />
-            <AFBadge label="Outline" variant="outline" />
-            <AFBadge label="Destructive" variant="destructive" />
-            <AFBadge label="With Icon" variant="default" iconName="Bolt" />
-            <AFBadge label="Science" variant="secondary" iconName="Science" />
+          <div className="af-glass" style={{ padding: 16, display: 'grid', gap: 12 }}>
+            <AFTypography variant="body" muted>
+              Badge variants preview
+            </AFTypography>
+            <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', alignItems: 'center' }}>
+              <AFBadge label="Default" variant="default" />
+              <AFBadge label="Secondary" variant="secondary" />
+              <AFBadge label="Outline" variant="outline" />
+              <AFBadge label="Destructive" variant="destructive" />
+              <AFBadge label="With Icon" variant="default" iconName="Bolt" />
+              <AFBadge label="Science" variant="secondary" iconName="Science" />
+            </div>
           </div>
-        </div>
-        <div className="af-glass" style={{ padding: 16, display: 'grid', gap: 16 }}>
-          <AFTypography variant="body" muted>
-            Section Kicker preview
-          </AFTypography>
-          <div style={{ display: 'grid', gap: 12 }}>
-            <AFSectionKicker text="Default alignment" />
-            <AFSectionKicker text="With icon" iconName="Bolt" />
-            <AFSectionKicker text="Center aligned" align="center" iconName="Science" />
-            <AFSectionKicker text="Right aligned" align="right" />
+          <div className="af-glass" style={{ padding: 16, display: 'grid', gap: 16 }}>
+            <AFTypography variant="body" muted>
+              Section Kicker preview
+            </AFTypography>
+            <div style={{ display: 'grid', gap: 12 }}>
+              <AFSectionKicker text="Default alignment" />
+              <AFSectionKicker text="With icon" iconName="Bolt" />
+              <AFSectionKicker text="Center aligned" align="center" iconName="Science" />
+              <AFSectionKicker text="Right aligned" align="right" />
+            </div>
           </div>
-        </div>
-        <div className="af-glass" style={{ padding: 16, display: 'grid', gap: 16 }}>
-          <AFTypography variant="body" muted>
-            Divider preview
-          </AFTypography>
+          <div className="af-glass" style={{ padding: 16, display: 'grid', gap: 16 }}>
+            <AFTypography variant="body" muted>
+              Divider preview
+            </AFTypography>
+            <div style={{ display: 'grid', gap: 16 }}>
+              <div>
+                <AFTypography variant="caption" muted>
+                  Horizontal (default opacity)
+                </AFTypography>
+                <AFDivider />
+              </div>
+              <div>
+                <AFTypography variant="caption" muted>
+                  Horizontal (low opacity)
+                </AFTypography>
+                <AFDivider opacity={0.3} />
+              </div>
+              <div style={{ display: 'flex', gap: 16, alignItems: 'center', height: 60 }}>
+                <AFTypography variant="caption" muted>
+                  Vertical
+                </AFTypography>
+                <AFDivider orientation="vertical" />
+                <AFTypography variant="caption" muted>
+                  Separated content
+                </AFTypography>
+              </div>
+            </div>
+          </div>
+          <div className="af-glass" style={{ padding: 16, display: 'grid', gap: 16 }}>
+            <AFTypography variant="body" muted>
+              CTA Group preview
+            </AFTypography>
+            <div style={{ display: 'grid', gap: 20 }}>
+              <div>
+                <AFTypography variant="caption" muted>
+                  Left aligned (default)
+                </AFTypography>
+                <AFCTAGroup
+                  primary={{ label: 'Get Started', href: '#' }}
+                  secondary={{ label: 'Learn More', href: '#' }}
+                />
+              </div>
+              <div>
+                <AFTypography variant="caption" muted>
+                  Center aligned
+                </AFTypography>
+                <AFCTAGroup
+                  primary={{ label: 'Get Started', href: '#' }}
+                  secondary={{ label: 'Learn More', href: '#' }}
+                  align="center"
+                />
+              </div>
+            </div>
+          </div>
           <div style={{ display: 'grid', gap: 16 }}>
-            <div>
-              <AFTypography variant="caption" muted>
-                Horizontal (default opacity)
-              </AFTypography>
+            <AFTypography variant="body" muted>
+              Info Card preview
+            </AFTypography>
+            <div
+              style={{
+                display: 'grid',
+                gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))',
+                gap: 16,
+              }}
+            >
+              <AFInfoCard
+                iconName="Bolt"
+                title="High Performance"
+                description="Lightning-fast development with optimized tooling and modern architecture."
+              />
+              <AFInfoCard
+                iconName="Code"
+                title="Developer Experience"
+                description="Clean APIs and intuitive patterns make complex tasks simple."
+                hoverable
+              />
+              <AFInfoCard
+                iconName="Science"
+                title="Innovation First"
+                description="Cutting-edge technology stack with experimental features."
+                hoverable
+                onClick={() => alert('Card clicked!')}
+              />
+            </div>
+          </div>
+          <div style={{ display: 'grid', gap: 16 }}>
+            <AFTypography variant="body" muted>
+              Service Card preview
+            </AFTypography>
+            <div
+              style={{
+                display: 'grid',
+                gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))',
+                gap: 16,
+              }}
+            >
+              <AFServiceCard
+                categoryTag="Web Development"
+                title="Custom Solutions"
+                description="Tailored web applications built with cutting-edge technology and best practices."
+                imageSrc="https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=400&h=200&fit=crop"
+                imageAlt="Web development illustration"
+              />
+              <AFServiceCard
+                categoryTag="Cloud Architecture"
+                title="Scalable Systems"
+                description="Design and deploy cloud-native infrastructure that grows with your business."
+                imageSrc="https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=400&h=200&fit=crop"
+                imageAlt="Cloud architecture visualization"
+              />
+              <AFServiceCard
+                categoryTag="AI & Machine Learning"
+                title="Smart Innovation"
+                description="Integrate intelligent automation and predictive analytics into your workflow."
+                imageSrc="https://images.unsplash.com/photo-1555255707-c07966088b7b?w=400&h=200&fit=crop"
+                imageAlt="AI and machine learning concept"
+              />
+            </div>
+          </div>
+          <div className="af-glass" style={{ padding: 16, display: 'grid', gap: 16 }}>
+            <AFTypography variant="body" muted>
+              Step Item preview
+            </AFTypography>
+            <div style={{ display: 'grid', gap: 24 }}>
+              <AFStepItem
+                index={1}
+                title="Discovery & Planning"
+                description="Define project scope, requirements, and technical architecture."
+              />
+              <AFStepItem
+                index={2}
+                title="Development & Testing"
+                description="Build features iteratively with continuous integration and quality assurance."
+              />
+              <AFStepItem
+                index={3}
+                title="Deploy & Monitor"
+                description="Launch to production with ongoing performance monitoring and support."
+              />
               <AFDivider />
-            </div>
-            <div>
-              <AFTypography variant="caption" muted>
-                Horizontal (low opacity)
-              </AFTypography>
-              <AFDivider opacity={0.3} />
-            </div>
-            <div style={{ display: 'flex', gap: 16, alignItems: 'center', height: 60 }}>
-              <AFTypography variant="caption" muted>
-                Vertical
-              </AFTypography>
-              <AFDivider orientation="vertical" />
-              <AFTypography variant="caption" muted>
-                Separated content
-              </AFTypography>
-            </div>
-          </div>
-        </div>
-        <div className="af-glass" style={{ padding: 16, display: 'grid', gap: 16 }}>
-          <AFTypography variant="body" muted>
-            CTA Group preview
-          </AFTypography>
-          <div style={{ display: 'grid', gap: 20 }}>
-            <div>
-              <AFTypography variant="caption" muted style={{ marginBottom: 8 }}>
-                Left aligned (default)
-              </AFTypography>
-              <AFCTAGroup
-                primary={{ label: 'Get Started', href: '#' }}
-                secondary={{ label: 'Learn More', href: '#' }}
+              <AFStepItem
+                iconName="Bolt"
+                title="Fast Execution"
+                description="Rapid turnaround without compromising quality."
               />
-            </div>
-            <div>
-              <AFTypography variant="caption" muted style={{ marginBottom: 8 }}>
-                Center aligned
-              </AFTypography>
-              <AFCTAGroup
-                primary={{ label: 'Get Started', href: '#' }}
-                secondary={{ label: 'Learn More', href: '#' }}
-                align="center"
+              <AFStepItem
+                iconName="Science"
+                title="Innovation Driven"
+                description="Leveraging the latest technologies and methodologies."
               />
             </div>
           </div>
+          <div style={{ display: 'grid', gap: 16 }}>
+            <AFTypography variant="body" muted>
+              Project Card preview
+            </AFTypography>
+            <div
+              style={{
+                display: 'grid',
+                gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))',
+                gap: 16,
+              }}
+            >
+              <AFProjectCard
+                tag="Open Source"
+                title="Design System Core"
+                description="Comprehensive component library with accessibility-first approach and dark mode support."
+                href="https://github.com/auronforge/ds-core"
+              />
+              <AFProjectCard
+                tag="SaaS"
+                title="Analytics Dashboard"
+                description="Real-time data visualization platform with customizable widgets and advanced filtering."
+                href="https://github.com/auronforge/analytics"
+                linkLabel="Ver detalhes"
+              />
+              <AFProjectCard
+                tag="Internal"
+                title="Build Pipeline"
+                description="Automated CI/CD orchestration for microservices deployment across cloud providers."
+              />
+            </div>
+          </div>
+          <div style={{ display: 'grid', gap: 16 }}>
+            <AFTypography variant="body" muted>
+              Contact Item preview
+            </AFTypography>
+            <div
+              style={{
+                display: 'grid',
+                gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))',
+                gap: 16,
+              }}
+            >
+              <AFContactItem
+                iconName="Email"
+                label="Email"
+                value="contato@auronforge.dev"
+                href="mailto:contato@auronforge.dev"
+              />
+              <AFContactItem
+                iconName="Phone"
+                label="Telefone"
+                value="+55 (11) 98765-4321"
+                href="tel:+5511987654321"
+              />
+              <AFContactItem
+                iconName="GitHub"
+                label="GitHub"
+                value="@auronforge"
+                href="https://github.com/auronforge"
+              />
+              <AFContactItem iconName="LinkedIn" label="Location" value="São Paulo, Brasil" />
+            </div>
+          </div>
         </div>
+      </section>
+
+      <AFSection
+        id="section-preview"
+        kicker="Organisms"
+        title="Section Component Preview"
+        subtitle="Demonstração do organism AFSection com diferentes configurações e alinhamentos."
+        align="center"
+      >
         <div style={{ display: 'grid', gap: 16 }}>
-          <AFTypography variant="body" muted>
-            Info Card preview
-          </AFTypography>
-          <div
-            style={{
-              display: 'grid',
-              gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))',
-              gap: 16,
-            }}
-          >
-            <AFInfoCard
-              iconName="Bolt"
-              title="High Performance"
-              description="Lightning-fast development with optimized tooling and modern architecture."
-            />
-            <AFInfoCard
-              iconName="Code"
-              title="Developer Experience"
-              description="Clean APIs and intuitive patterns make complex tasks simple."
-              hoverable
-            />
-            <AFInfoCard
-              iconName="Science"
-              title="Innovation First"
-              description="Cutting-edge technology stack with experimental features."
-              hoverable
-              onClick={() => alert('Card clicked!')}
-            />
+          <div className="af-glass" style={{ padding: 16 }}>
+            <AFTypography variant="body" muted>
+              Este conteúdo está dentro de um AFSection com kicker, alinhamento central e subtitle.
+            </AFTypography>
           </div>
         </div>
+      </AFSection>
+
+      <AFSection title="Seção Compacta" compact>
         <div style={{ display: 'grid', gap: 16 }}>
-          <AFTypography variant="body" muted>
-            Service Card preview
-          </AFTypography>
-          <div
-            style={{
-              display: 'grid',
-              gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))',
-              gap: 16,
-            }}
-          >
-            <AFServiceCard
-              categoryTag="Web Development"
-              title="Custom Solutions"
-              description="Tailored web applications built with cutting-edge technology and best practices."
-              imageSrc="https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=400&h=200&fit=crop"
-              imageAlt="Web development illustration"
-            />
-            <AFServiceCard
-              categoryTag="Cloud Architecture"
-              title="Scalable Systems"
-              description="Design and deploy cloud-native infrastructure that grows with your business."
-              imageSrc="https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=400&h=200&fit=crop"
-              imageAlt="Cloud architecture visualization"
-            />
-            <AFServiceCard
-              categoryTag="AI & Machine Learning"
-              title="Smart Innovation"
-              description="Integrate intelligent automation and predictive analytics into your workflow."
-              imageSrc="https://images.unsplash.com/photo-1555255707-c07966088b7b?w=400&h=200&fit=crop"
-              imageAlt="AI and machine learning concept"
-            />
+          <div className="af-glass" style={{ padding: 16 }}>
+            <AFTypography variant="body" muted>
+              Seção compacta (compact=true) com menos padding vertical.
+            </AFTypography>
           </div>
         </div>
-        <div className="af-glass" style={{ padding: 16, display: 'grid', gap: 16 }}>
-          <AFTypography variant="body" muted>
-            Step Item preview
-          </AFTypography>
-          <div style={{ display: 'grid', gap: 24 }}>
-            <AFStepItem
-              index={1}
-              title="Discovery & Planning"
-              description="Define project scope, requirements, and technical architecture."
-            />
-            <AFStepItem
-              index={2}
-              title="Development & Testing"
-              description="Build features iteratively with continuous integration and quality assurance."
-            />
-            <AFStepItem
-              index={3}
-              title="Deploy & Monitor"
-              description="Launch to production with ongoing performance monitoring and support."
-            />
-            <AFDivider />
-            <AFStepItem
-              iconName="Bolt"
-              title="Fast Execution"
-              description="Rapid turnaround without compromising quality."
-            />
-            <AFStepItem
-              iconName="Science"
-              title="Innovation Driven"
-              description="Leveraging the latest technologies and methodologies."
-            />
-          </div>
-        </div>
-        <div style={{ display: 'grid', gap: 16 }}>
-          <AFTypography variant="body" muted>
-            Project Card preview
-          </AFTypography>
-          <div
-            style={{
-              display: 'grid',
-              gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))',
-              gap: 16,
-            }}
-          >
-            <AFProjectCard
-              tag="Open Source"
-              title="Design System Core"
-              description="Comprehensive component library with accessibility-first approach and dark mode support."
-              href="https://github.com/auronforge/ds-core"
-            />
-            <AFProjectCard
-              tag="SaaS"
-              title="Analytics Dashboard"
-              description="Real-time data visualization platform with customizable widgets and advanced filtering."
-              href="https://github.com/auronforge/analytics"
-              linkLabel="Ver detalhes"
-            />
-            <AFProjectCard
-              tag="Internal"
-              title="Build Pipeline"
-              description="Automated CI/CD orchestration for microservices deployment across cloud providers."
-            />
-          </div>
-        </div>
-        <div style={{ display: 'grid', gap: 16 }}>
-          <AFTypography variant="body" muted>
-            Contact Item preview
-          </AFTypography>
-          <div
-            style={{
-              display: 'grid',
-              gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))',
-              gap: 16,
-            }}
-          >
-            <AFContactItem
-              iconName="Email"
-              label="Email"
-              value="contato@auronforge.dev"
-              href="mailto:contato@auronforge.dev"
-            />
-            <AFContactItem
-              iconName="Phone"
-              label="Telefone"
-              value="+55 (11) 98765-4321"
-              href="tel:+5511987654321"
-            />
-            <AFContactItem
-              iconName="GitHub"
-              label="GitHub"
-              value="@auronforge"
-              href="https://github.com/auronforge"
-            />
-            <AFContactItem iconName="LinkedIn" label="Location" value="São Paulo, Brasil" />
-          </div>
-        </div>
-      </div>
-    </section>
+      </AFSection>
+    </>
   )
 }
 

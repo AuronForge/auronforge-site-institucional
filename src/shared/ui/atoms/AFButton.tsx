@@ -71,10 +71,12 @@ const AFButton = ({
       onClick={onClick}
       disabled={disabled}
       fullWidth={fullWidth}
-      component={isLink ? 'a' : undefined}
-      href={href}
-      target={isLink ? target : undefined}
-      rel={isLink && target === '_blank' ? 'noreferrer' : undefined}
+      {...(isLink && {
+        component: 'a',
+        href: href,
+        target: target,
+        rel: target === '_blank' ? 'noreferrer' : undefined,
+      })}
       sx={{
         borderRadius: 999,
         textTransform: 'none',
