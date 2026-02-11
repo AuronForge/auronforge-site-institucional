@@ -1,7 +1,13 @@
 :root {
-  color-scheme: light;
+  color-scheme: dark;
   font-family: 'Space Grotesk', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-  background-color: #f6f5f2;
+  --af-bg: #0b0f14;
+  --af-surface: #111a29;
+  --af-text: #e6edf3;
+  --af-muted: #9aa4b2;
+  --af-primary: #5bbcff;
+  --af-border: #1f2a3a;
+  --af-radius-lg: 14px;
 }
 
 * {
@@ -11,10 +17,35 @@
 body {
   margin: 0;
   min-height: 100vh;
-  background-color: #f6f5f2;
-  color: #1b3a5d;
+  color: var(--af-text);
+  background-color: var(--af-bg);
+  background-image:
+    radial-gradient(600px 480px at 15% 0%, rgba(91, 188, 255, 0.18), transparent 60%),
+    radial-gradient(700px 520px at 85% 10%, rgba(242, 166, 90, 0.14), transparent 65%);
 }
 
 #root {
   min-height: 100vh;
+}
+
+.af-glass {
+  background: rgba(17, 26, 41, 0.6);
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(31, 42, 58, 0.8);
+  border-radius: var(--af-radius-lg);
+}
+
+.af-muted {
+  color: var(--af-muted);
+}
+
+.af-section {
+  padding: 64px 0;
+}
+
+.af-kicker {
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-weight: 600;
+  color: var(--af-muted);
 }
