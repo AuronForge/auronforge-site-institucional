@@ -7,7 +7,6 @@ import AFDivider from '../shared/ui/atoms/AFDivider'
 import AFCTAGroup from '../shared/ui/molecules/AFCTAGroup'
 import AFInfoCard from '../shared/ui/molecules/AFInfoCard'
 import AFStepItem from '../shared/ui/molecules/AFStepItem'
-import AFProjectCard from '../shared/ui/molecules/AFProjectCard'
 import AFContactItem from '../shared/ui/molecules/AFContactItem'
 import AFSection from '../shared/ui/organisms/AFSection'
 import AFHeader from '../shared/ui/organisms/AFHeader'
@@ -15,6 +14,7 @@ import AFHeroSection from '../shared/ui/organisms/AFHeroSection'
 import AFAboutSection from '../shared/ui/organisms/AFAboutSection'
 import AFServicesSection from '../shared/ui/organisms/AFServicesSection'
 import AFProcessSection from '../shared/ui/organisms/AFProcessSection'
+import AFProjectsSection from '../shared/ui/organisms/AFProjectsSection'
 
 const LandingPage = () => {
   return (
@@ -129,6 +129,35 @@ const LandingPage = () => {
             title: 'Evolucao',
             description: 'Monitoramos resultados e refinamos para novas demandas.',
             iconName: 'Science',
+          },
+        ]}
+      />
+
+      <AFProjectsSection
+        id="projects"
+        kicker="Projetos"
+        title="Cases que falam por si"
+        subtitle="Produtos e plataformas que combinam design sofisticado e engenharia robusta."
+        projects={[
+          {
+            tag: 'Open Source',
+            title: 'Design System Core',
+            description:
+              'Comprehensive component library with accessibility-first approach and dark mode support.',
+            href: 'https://github.com/auronforge/ds-core',
+          },
+          {
+            tag: 'SaaS',
+            title: 'Analytics Dashboard',
+            description:
+              'Real-time data visualization platform with customizable widgets and advanced filtering.',
+            href: 'https://github.com/auronforge/analytics',
+          },
+          {
+            tag: 'Internal',
+            title: 'Build Pipeline',
+            description:
+              'Automated CI/CD orchestration for microservices deployment across cloud providers.',
           },
         ]}
       />
@@ -323,37 +352,6 @@ const LandingPage = () => {
                 iconName="Science"
                 title="Innovation Driven"
                 description="Leveraging the latest technologies and methodologies."
-              />
-            </div>
-          </div>
-          <div id="projects" style={{ display: 'grid', gap: 16 }}>
-            <AFTypography variant="body" muted>
-              Project Card preview
-            </AFTypography>
-            <div
-              style={{
-                display: 'grid',
-                gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))',
-                gap: 16,
-              }}
-            >
-              <AFProjectCard
-                tag="Open Source"
-                title="Design System Core"
-                description="Comprehensive component library with accessibility-first approach and dark mode support."
-                href="https://github.com/auronforge/ds-core"
-              />
-              <AFProjectCard
-                tag="SaaS"
-                title="Analytics Dashboard"
-                description="Real-time data visualization platform with customizable widgets and advanced filtering."
-                href="https://github.com/auronforge/analytics"
-                linkLabel="Ver detalhes"
-              />
-              <AFProjectCard
-                tag="Internal"
-                title="Build Pipeline"
-                description="Automated CI/CD orchestration for microservices deployment across cloud providers."
               />
             </div>
           </div>
