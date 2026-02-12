@@ -1,4 +1,4 @@
-import { createTheme } from '@mui/material/styles'
+import { alpha, createTheme } from '@mui/material/styles'
 import { tokens } from './tokens'
 
 const theme = createTheme({
@@ -15,8 +15,8 @@ const theme = createTheme({
       main: tokens.palette.secondary,
     },
     text: {
-      primary: tokens.palette.foreground,
-      secondary: tokens.palette.muted,
+      primary: tokens.palette.textPrimary,
+      secondary: tokens.palette.textSecondary,
     },
     divider: tokens.palette.border,
   },
@@ -50,12 +50,12 @@ const theme = createTheme({
     MuiCard: {
       styleOverrides: {
         root: {
-          borderRadius: tokens.radii.lg,
-          backgroundColor: 'rgba(17, 26, 41, 0.55)',
+          borderRadius: tokens.radii.xl,
+          backgroundColor: alpha(tokens.palette.surfaceGlass, 0.82),
           backdropFilter: 'blur(20px)',
           WebkitBackdropFilter: 'blur(20px)',
-          border: `1px solid rgba(91, 188, 255, 0.15)`,
-          boxShadow: 'none',
+          border: `1px solid ${alpha(tokens.palette.borderSubtle, 0.65)}`,
+          boxShadow: tokens.shadow.cardSoft,
         },
       },
     },
@@ -64,13 +64,15 @@ const theme = createTheme({
         root: {
           borderRadius: tokens.radii['2xl'],
           fontWeight: 600,
+          fontSize: '11px',
+          height: 24,
         },
       },
     },
     MuiDivider: {
       styleOverrides: {
         root: {
-          borderColor: tokens.palette.border,
+          borderColor: alpha(tokens.palette.borderGhost, 0.8),
           opacity: 0.8,
         },
       },

@@ -28,6 +28,9 @@ const AFContactItem = ({ iconName, label, value, href }: AFContactItemProps) => 
       tabIndex={isClickable ? 0 : undefined}
       aria-label={isClickable ? `${label}: ${value}` : undefined}
       sx={{
+        height: '100%',
+        display: 'flex',
+        width: '100%',
         cursor: isClickable ? 'pointer' : 'default',
         transition: 'all 300ms cubic-bezier(0.25, 0.46, 0.45, 0.94)',
         ...(isClickable && {
@@ -44,15 +47,15 @@ const AFContactItem = ({ iconName, label, value, href }: AFContactItemProps) => 
           alignItems: 'center',
           gap: 2,
           padding: 2,
+          flex: 1,
           '&:last-child': { paddingBottom: 2 },
         }}
       >
         <AFIcon name={iconName} size={24} tone="primary" />
         <Box sx={{ display: 'grid', gap: 0.25 }}>
-          <AFTypography variant="caption" muted>
-            {label}
+          <AFTypography variant="body" className="af-contact-value">
+            {value}
           </AFTypography>
-          <AFTypography variant="body">{value}</AFTypography>
         </Box>
       </CardContent>
     </Card>

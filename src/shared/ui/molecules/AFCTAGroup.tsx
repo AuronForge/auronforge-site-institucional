@@ -6,11 +6,13 @@ export type AFCTAGroupProps = {
     label: string
     href?: string
     onClick?: () => void
+    endIconName?: string
   }
   secondary: {
     label: string
     href?: string
     onClick?: () => void
+    endIconName?: string
   }
   align?: 'left' | 'center'
   stackedOnMobile?: boolean
@@ -36,12 +38,14 @@ const AFCTAGroup = ({
         variant="primary"
         href={primary.href}
         onClick={primary.onClick}
+        endIconName={primary.endIconName}
       />
       <AFButton
         label={secondary.label}
         variant="outline"
         href={secondary.href}
         onClick={secondary.onClick}
+        endIconName={secondary.endIconName}
       />
     </Stack>
   )

@@ -58,8 +58,15 @@ const AFButton = ({
   const iconSize = iconSizeMap[size]
   const isLink = Boolean(href)
 
-  const startIcon = startIconName ? <AFIcon name={startIconName} size={iconSize} /> : undefined
-  const endIcon = endIconName ? <AFIcon name={endIconName} size={iconSize} /> : undefined
+  // Para botões primary, usar ícone com cor preta/escura
+  const iconTone = variant === 'primary' ? 'dark' : 'default'
+
+  const startIcon = startIconName ? (
+    <AFIcon name={startIconName} size={iconSize} tone={iconTone} />
+  ) : undefined
+  const endIcon = endIconName ? (
+    <AFIcon name={endIconName} size={iconSize} tone={iconTone} />
+  ) : undefined
 
   return (
     <Button

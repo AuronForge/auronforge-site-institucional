@@ -2,6 +2,7 @@ import Card from '@mui/material/Card'
 import CardContent from '@mui/material/CardContent'
 import Box from '@mui/material/Box'
 import AFBadge from '../atoms/AFBadge'
+import AFIcon from '../atoms/AFIcon'
 import AFTypography from '../atoms/AFTypography'
 
 export type AFServiceCardProps = {
@@ -19,6 +20,15 @@ const AFServiceCard = ({
   imageSrc,
   imageAlt,
 }: AFServiceCardProps) => {
+  const iconMap: Record<string, string> = {
+    Hardware: 'Lightbulb',
+    Embedded: 'Memory',
+    Interactive: 'Layers',
+    Software: 'Code',
+  }
+
+  const iconName = iconMap[categoryTag] ?? 'HelpOutline'
+
   return (
     <Card
       className="af-glass"
@@ -27,37 +37,73 @@ const AFServiceCard = ({
         display: 'flex',
         flexDirection: 'column',
         transition: 'all 300ms cubic-bezier(0.25, 0.46, 0.45, 0.94)',
+        borderRadius: 1,
+        minHeight: { xs: 400, md: 440 },
         '&:hover': {
-          transform: 'translateY(-8px)',
-          borderColor: 'rgba(91, 188, 255, 0.4)',
+          transform: 'translateY(-6px)',
+          borderColor: 'rgba(91, 188, 255, 0.3)',
+          boxShadow: '0 22px 60px rgba(6, 14, 28, 0.45)',
         },
       }}
     >
       <CardContent
+        className="af-card"
         sx={{
-          display: 'grid',
-          gap: 2,
+          display: 'flex',
+          flexDirection: 'column',
+          gap: 3,
           padding: 0,
         }}
       >
-        <Box sx={{ padding: 3, display: 'grid', gap: 1.5 }}>
-          <AFBadge label={categoryTag} variant="secondary" />
+        <Box
+          sx={{
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'space-between',
+            paddingTop: 0.5,
+          }}
+        >
+          <Box
+            sx={{
+              width: 36,
+              height: 36,
+              borderRadius: 0.5,
+              backgroundColor: 'rgba(12, 16, 22, 0.9)',
+              border: '1px solid rgba(42, 51, 69, 0.6)',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+            }}
+          >
+            <AFIcon name={iconName} size={22} tone="default" />
+          </Box>
+          <AFBadge label={categoryTag} variant="outline" />
+        </Box>
+        <Box sx={{ display: 'grid', gap: 1 }}>
           <AFTypography variant="h3">{title}</AFTypography>
           <AFTypography variant="body" muted>
             {description}
           </AFTypography>
         </Box>
         <Box
-          component="img"
-          src={imageSrc}
-          alt={imageAlt}
           sx={{
-            width: '100%',
-            height: 200,
-            objectFit: 'cover',
-            borderRadius: '0 0 14px 14px',
+            overflow: 'hidden',
+            borderRadius: 1,
+            marginTop: 0,
           }}
-        />
+        >
+          <Box
+            component="img"
+            src={imageSrc}
+            alt={imageAlt}
+            sx={{
+              width: '100%',
+              height: 250,
+              objectFit: 'cover',
+              display: 'block',
+            }}
+          />
+        </Box>
       </CardContent>
     </Card>
   )

@@ -27,6 +27,7 @@ const AFBadge = ({ label, variant = 'default', iconName }: AFBadgeProps) => {
   }
 
   const chipProps = getChipProps()
+  const isOutline = chipProps.variant === 'outlined'
 
   return (
     <Chip
@@ -38,7 +39,15 @@ const AFBadge = ({ label, variant = 'default', iconName }: AFBadgeProps) => {
       sx={{
         borderRadius: 999,
         fontWeight: 600,
-        fontSize: '13px',
+        fontSize: '11px',
+        height: 24,
+        paddingX: 0.5,
+        backgroundColor: isOutline ? 'transparent' : 'rgba(27, 34, 48, 0.9)',
+        border: '1px solid rgba(42, 51, 69, 0.8)',
+        color: 'text.secondary',
+        '& .MuiChip-label': {
+          paddingX: 0.75,
+        },
       }}
     />
   )
