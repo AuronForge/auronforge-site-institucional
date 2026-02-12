@@ -13,6 +13,7 @@ import AFContactItem from '../shared/ui/molecules/AFContactItem'
 import AFSection from '../shared/ui/organisms/AFSection'
 import AFHeader from '../shared/ui/organisms/AFHeader'
 import AFHeroSection from '../shared/ui/organisms/AFHeroSection'
+import AFAboutSection from '../shared/ui/organisms/AFAboutSection'
 
 const LandingPage = () => {
   return (
@@ -33,6 +34,30 @@ const LandingPage = () => {
         subtitle="Componentes consistentes, tokens escalaveis e UX refinada para acelerar seus produtos."
         primaryCta={{ label: 'Comecar agora', href: '#projects' }}
         secondaryCta={{ label: 'Ver servicos', href: '#services' }}
+      />
+
+      <AFAboutSection
+        id="about"
+        kicker="Sobre"
+        title="Construido para evoluir"
+        subtitle="Uma base solida de design e engenharia para equipes de alta performance."
+        cards={[
+          {
+            iconName: 'Bolt',
+            title: 'Velocidade',
+            description: 'Biblioteca pronta para escalar sem perder consistencia visual.',
+          },
+          {
+            iconName: 'Code',
+            title: 'Qualidade',
+            description: 'Componentes reutilizaveis, acessiveis e com tokens claros.',
+          },
+          {
+            iconName: 'Science',
+            title: 'Inovacao',
+            description: 'Estrutura flexivel para experimentar novas ideias rapidamente.',
+          },
+        ]}
       />
 
       <section className="af-section" style={{ paddingInline: 24, paddingTop: 96 }}>
@@ -195,7 +220,7 @@ const LandingPage = () => {
               />
             </div>
           </div>
-          <div style={{ display: 'grid', gap: 16 }}>
+          <div id="services" style={{ display: 'grid', gap: 16 }}>
             <AFTypography variant="body" muted>
               Service Card preview
             </AFTypography>
@@ -262,7 +287,7 @@ const LandingPage = () => {
               />
             </div>
           </div>
-          <div style={{ display: 'grid', gap: 16 }}>
+          <div id="projects" style={{ display: 'grid', gap: 16 }}>
             <AFTypography variant="body" muted>
               Project Card preview
             </AFTypography>
@@ -293,7 +318,7 @@ const LandingPage = () => {
               />
             </div>
           </div>
-          <div style={{ display: 'grid', gap: 16 }}>
+          <div id="contact" style={{ display: 'grid', gap: 16 }}>
             <AFTypography variant="body" muted>
               Contact Item preview
             </AFTypography>
