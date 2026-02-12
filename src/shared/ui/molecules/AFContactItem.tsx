@@ -31,6 +31,7 @@ const AFContactItem = ({ iconName, label, value, href }: AFContactItemProps) => 
         height: '100%',
         display: 'flex',
         width: '100%',
+        minHeight: { xs: 72, md: 84 },
         cursor: isClickable ? 'pointer' : 'default',
         transition: 'all 300ms cubic-bezier(0.25, 0.46, 0.45, 0.94)',
         ...(isClickable && {
@@ -46,7 +47,7 @@ const AFContactItem = ({ iconName, label, value, href }: AFContactItemProps) => 
           display: 'flex',
           alignItems: 'center',
           gap: 2,
-          padding: 2,
+          padding: { xs: 2, sm: 2.5 },
           flex: 1,
           '&:last-child': { paddingBottom: 2 },
         }}

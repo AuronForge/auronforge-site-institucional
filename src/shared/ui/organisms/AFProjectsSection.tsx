@@ -18,10 +18,10 @@ export type AFProjectsSectionProps = {
 
 const AFProjectsSection = ({ id, kicker, title, subtitle, projects }: AFProjectsSectionProps) => {
   return (
-    <AFSection id={id} kicker={kicker} title={title} subtitle={subtitle}>
-      <div className="row g-5">
+    <AFSection id={id} kicker={kicker} title={title} subtitle={subtitle} align="center">
+      <div className="row g-4 g-lg-5">
         {projects.map((project) => (
-          <div key={project.title} className="col-12 col-lg-4">
+          <div key={project.title} className="col-12 col-md-6 col-lg-4">
             <AFProjectCard
               tag={project.tag}
               title={project.title}

@@ -38,7 +38,7 @@ const AFServiceCard = ({
         flexDirection: 'column',
         transition: 'all 300ms cubic-bezier(0.25, 0.46, 0.45, 0.94)',
         borderRadius: 1,
-        minHeight: { xs: 400, md: 440 },
+        minHeight: { xs: 360, sm: 380, md: 420 },
         '&:hover': {
           transform: 'translateY(-6px)',
           borderColor: 'rgba(91, 188, 255, 0.3)',
@@ -51,7 +51,7 @@ const AFServiceCard = ({
         sx={{
           display: 'flex',
           flexDirection: 'column',
-          gap: 3,
+          gap: { xs: 2.5, md: 3 },
           padding: 0,
         }}
       >
@@ -60,6 +60,8 @@ const AFServiceCard = ({
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'space-between',
+            flexWrap: 'wrap',
+            gap: 1.5,
             paddingTop: 0.5,
           }}
         >
@@ -98,7 +100,7 @@ const AFServiceCard = ({
             alt={imageAlt}
             sx={{
               width: '100%',
-              height: 250,
+              height: { xs: 170, sm: 200, md: 240 },
               objectFit: 'cover',
               display: 'block',
             }}

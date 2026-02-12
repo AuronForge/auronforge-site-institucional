@@ -49,10 +49,10 @@ const AFInfoCard = ({
           flexDirection: 'column',
           flexGrow: 1,
           gap: 1.5,
-          padding: { xs: 3, md: 4 },
-          minHeight: { xs: 210, md: 230 },
+          padding: { xs: 2.5, sm: 3, md: 4 },
+          minHeight: { xs: 190, md: 230 },
           '& .MuiTypography-h3': {
-            fontSize: { xs: '18px', md: '20px' },
+            fontSize: { xs: '17px', md: '20px' },
             lineHeight: 1.3,
           },
         }}

@@ -29,6 +29,7 @@ body {
   color: var(--af-text);
   background-color: var(--af-bg);
   background-image: none;
+  overflow-x: hidden;
 }
 
 #root {
@@ -65,12 +66,21 @@ body {
 }
 
 .af-card {
-  padding: 28px;
-  margin-top: 16px;
-  margin-right: 16px;
+  padding: 20px;
+  margin-top: 12px;
+  margin-right: 12px;
   margin-bottom: 0;
-  margin-left: 16px;
+  margin-left: 12px;
   border-radius: 1px;
+}
+
+@media (min-width: 900px) {
+  .af-card {
+    padding: 28px;
+    margin-top: 16px;
+    margin-right: 16px;
+    margin-left: 16px;
+  }
 }
 
 .af-pill {
@@ -91,8 +101,17 @@ body {
   word-break: break-word;
 }
 
-.af-section {
-  padding: 80px 0;
+.af-section-pad {
+  padding: 64px 0;
+}
+
+.af-section-pad-compact {
+  padding: 40px 0;
+}
+
+.af-container-pad {
+  padding-left: 16px;
+  padding-right: 16px;
 }
 
 .af-section-vignette {
@@ -120,8 +139,36 @@ body {
 }
 
 @media (max-width: 768px) {
-  .af-section {
-    padding: 60px 0;
+  .af-section-pad {
+    padding: 56px 0;
+  }
+
+  .af-section-pad-compact {
+    padding: 32px 0;
+  }
+}
+
+@media (min-width: 600px) {
+  .af-container-pad {
+    padding-left: 24px;
+    padding-right: 24px;
+  }
+}
+
+@media (min-width: 900px) {
+  .af-section-pad {
+    padding: 80px 0;
+  }
+
+  .af-section-pad-compact {
+    padding: 48px 0;
+  }
+}
+
+@media (min-width: 1200px) {
+  .af-container-pad {
+    padding-left: 32px;
+    padding-right: 32px;
   }
 }
 

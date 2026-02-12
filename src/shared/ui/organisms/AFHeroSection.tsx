@@ -23,12 +23,12 @@ const AFHeroSection = ({
       component="section"
       className="af-hero"
       sx={{
-        minHeight: '100vh',
+        minHeight: { xs: '70vh', sm: '80vh', md: '100vh' },
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'center',
-        paddingTop: { xs: '120px', md: '100px' },
-        paddingBottom: { xs: '80px', md: '120px' },
+        paddingTop: { xs: '112px', sm: '120px', md: '120px' },
+        paddingBottom: { xs: '64px', sm: '80px', md: '120px' },
         position: 'relative',
         overflow: 'hidden',
       }}
@@ -43,14 +43,14 @@ const AFHeroSection = ({
           width: '100%',
         }}
       >
-        <div className="container" style={{ width: '100%' }}>
+        <div className="container af-container-pad" style={{ width: '100%' }}>
           <Box
             sx={{
               display: 'grid',
               gap: { xs: 2.5, md: 3.5 },
               textAlign: 'center',
               justifyItems: 'center',
-              maxWidth: { xs: '600px', md: '750px' },
+              maxWidth: { xs: '520px', md: '750px' },
               margin: '0 auto',
             }}
           >
@@ -58,13 +58,14 @@ const AFHeroSection = ({
 
             <Box
               sx={{
-                fontSize: { xs: '48px', md: '72px' },
+                fontSize: { xs: '36px', sm: '44px', md: '60px', lg: '72px' },
                 fontWeight: 700,
-                lineHeight: 2.0,
+                lineHeight: { xs: 1.2, md: 1.1 },
                 background: 'linear-gradient(135deg, #e6edf3 0%, #5bbcff 100%)',
                 backgroundClip: 'text',
                 WebkitBackgroundClip: 'text',
                 WebkitTextFillColor: 'transparent',
+                maxWidth: { xs: '320px', sm: '420px', md: '640px' },
               }}
               className="hero-title"
             >
@@ -73,16 +74,16 @@ const AFHeroSection = ({
 
             <Box
               sx={{
-                maxWidth: '600px',
-                fontSize: { xs: '1rem', md: '1.125rem' },
-                lineHeight: 1.7,
+                maxWidth: { xs: '320px', sm: '480px', md: '600px' },
+                fontSize: { xs: '0.95rem', sm: '1rem', md: '1.125rem' },
+                lineHeight: { xs: 1.6, md: 1.7 },
                 color: 'rgba(230, 237, 243, 0.8)',
               }}
             >
               {subtitle}
             </Box>
 
-            <Box sx={{ marginTop: { xs: 1, md: 2 } }}>
+            <Box sx={{ marginTop: { xs: 1, md: 2 }, width: '100%' }}>
               <AFCTAGroup primary={primaryCta} secondary={secondaryCta} align="center" />
             </Box>
           </Box>
@@ -94,12 +95,13 @@ const AFHeroSection = ({
         className="af-scroll-indicator"
         sx={{
           position: 'absolute',
-          bottom: { xs: 32, md: 48 },
+          bottom: { xs: 24, md: 48 },
           left: '50%',
           transform: 'translateX(-50%)',
           zIndex: 2,
-          opacity: 0.6,
+          opacity: { xs: 0.35, md: 0.6 },
           transition: 'opacity 300ms ease',
+          display: { xs: 'none', sm: 'flex' },
           '&:hover': {
             opacity: 0.9,
           },
