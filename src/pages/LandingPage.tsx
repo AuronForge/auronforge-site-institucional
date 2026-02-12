@@ -17,6 +17,7 @@ import AFProjectsSection from '../shared/ui/organisms/AFProjectsSection'
 import AFCollaborationSection from '../shared/ui/organisms/AFCollaborationSection'
 import AFContactSection from '../shared/ui/organisms/AFContactSection'
 import AFFinalCTASection from '../shared/ui/organisms/AFFinalCTASection'
+import AFFooter from '../shared/ui/organisms/AFFooter'
 
 const LandingPage = () => {
   return (
@@ -208,6 +209,24 @@ const LandingPage = () => {
         subtitle="Junte-se ao Lab e acelere sua proxima entrega com alto impacto."
         primaryCta={{ label: 'Fale com o Lab', href: '#contact' }}
         secondaryCta={{ label: 'Ver projetos', href: '#projects' }}
+      />
+
+      <AFFooter
+        brandName="AuronForge"
+        brandDescription="Laboratorio de design e engenharia para produtos digitais premium."
+        links={[
+          { label: 'Sobre', href: '#about' },
+          { label: 'Servicos', href: '#services' },
+          { label: 'Processo', href: '#process' },
+          { label: 'Projetos', href: '#projects' },
+          { label: 'Contato', href: '#contact' },
+        ]}
+        socials={[
+          { iconName: 'GitHub', href: 'https://github.com/auronforge' },
+          { iconName: 'LinkedIn', href: 'https://linkedin.com' },
+          { iconName: 'Email', href: 'mailto:contato@auronforge.dev' },
+        ]}
+        copyright="© 2026 AuronForge. Todos os direitos reservados."
       />
 
       <section className="af-section" style={{ paddingInline: 24, paddingTop: 96 }}>
