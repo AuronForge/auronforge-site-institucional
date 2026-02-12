@@ -86,6 +86,11 @@ body {
   color: var(--af-muted);
 }
 
+.af-contact-value {
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
 .af-section {
   padding: 80px 0;
 }

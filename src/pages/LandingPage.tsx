@@ -4,9 +4,7 @@ import AFAboutSection from '../shared/ui/organisms/AFAboutSection'
 import AFServicesSection from '../shared/ui/organisms/AFServicesSection'
 import AFProcessSection from '../shared/ui/organisms/AFProcessSection'
 import AFProjectsSection from '../shared/ui/organisms/AFProjectsSection'
-import AFCollaborationSection from '../shared/ui/organisms/AFCollaborationSection'
 import AFContactSection from '../shared/ui/organisms/AFContactSection'
-import AFFinalCTASection from '../shared/ui/organisms/AFFinalCTASection'
 import AFFooter from '../shared/ui/organisms/AFFooter'
 
 // ========== MOCK DATA ==========
@@ -15,7 +13,6 @@ const headerLinks = [
   { label: 'Sobre', href: '#about' },
   { label: 'Serviços', href: '#services' },
   { label: 'Processo', href: '#process' },
-  { label: 'Projetos', href: '#projects' },
   { label: 'Contato', href: '#contact' },
 ]
 
@@ -121,25 +118,26 @@ const contacts = [
   {
     iconName: 'Email',
     label: 'Email',
-    value: 'contato@auronforge.dev',
-    href: 'mailto:contato@auronforge.dev',
+    value: 'auron.forge@gmail.com',
+    href: 'mailto:auron.forge@gmail.com',
   },
   {
     iconName: 'Phone',
     label: 'Telefone',
-    value: '+55 (11) 98765-4321',
-    href: 'tel:+5511987654321',
+    value: '+55 11 97983-0357',
+    href: 'tel:+5511979830357',
   },
   {
     iconName: 'GitHub',
     label: 'GitHub',
-    value: '@auronforge',
+    value: 'Auronforge',
     href: 'https://github.com/auronforge',
   },
   {
     iconName: 'LinkedIn',
     label: 'Localização',
-    value: 'São Paulo, Brasil',
+    value: 'Edu Marques',
+    href: 'https://www.linkedin.com/in/edu-marques29/',
   },
 ]
 
@@ -147,7 +145,6 @@ const footerLinks = [
   { label: 'Sobre', href: '#about' },
   { label: 'Serviços', href: '#services' },
   { label: 'Processo', href: '#process' },
-  { label: 'Projetos', href: '#projects' },
   { label: 'Contato', href: '#contact' },
 ]
 
@@ -156,6 +153,8 @@ const footerSocials = [
   { iconName: 'LinkedIn', href: 'https://linkedin.com' },
   { iconName: 'Email', href: 'mailto:contato@auronforge.dev' },
 ]
+
+const showProjectsSection = false
 
 const LandingPage = () => {
   return (
@@ -204,37 +203,22 @@ const LandingPage = () => {
       />
 
       {/* PROJECTS SECTION */}
-      <AFProjectsSection
-        id="projects"
-        kicker="Projetos"
-        title="Cases que falam por si"
-        subtitle="Produtos e plataformas que combinam design sofisticado e engenharia robusta."
-        projects={projects}
-      />
-
-      {/* COLLABORATION SECTION */}
-      <AFCollaborationSection
-        id="collab"
-        title="Colabore com nosso Lab"
-        subtitle="Vamos co-criar soluções com visão de produto, tecnologia e design premium."
-        cta={{ label: 'Iniciar conversa', href: '#contact' }}
-      />
+      {showProjectsSection && (
+        <AFProjectsSection
+          id="projects"
+          kicker="Projetos"
+          title="Cases que falam por si"
+          subtitle="Produtos e plataformas que combinam design sofisticado e engenharia robusta."
+          projects={projects}
+        />
+      )}
 
       {/* CONTACT SECTION */}
       <AFContactSection
         id="contact"
-        title="Contato"
-        subtitle="Vamos conversar sobre seu desafio e encontrar a melhor solução."
+        title="Colabore com nosso Lab"
+        subtitle="Vamos criar soluções com visão de produto, tecnologia e identidade! Acelere sua próxima entrega, em contato conosco."
         contacts={contacts}
-      />
-
-      {/* FINAL CTA SECTION */}
-      <AFFinalCTASection
-        id="final-cta"
-        title="Pronto para Inovar?"
-        subtitle="Junte-se ao Lab e acelere sua próxima entrega com alto impacto."
-        primaryCta={{ label: 'Fale com o Lab', href: '#contact' }}
-        secondaryCta={{ label: 'Ver projetos', href: '#projects' }}
       />
 
       {/* FOOTER */}
