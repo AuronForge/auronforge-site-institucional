@@ -163,10 +163,11 @@ const LandingPage = () => {
 
       {/* HERO SECTION */}
       <AFHeroSection
-        title="Design System para times exigentes"
-        subtitle="Componentes consistentes, tokens escalaveis e UX refinada para acelerar seus produtos."
-        primaryCta={{ label: 'Começar agora', href: '#projects' }}
-        secondaryCta={{ label: 'Ver serviços', href: '#services' }}
+        kicker="Laboratório de Tecnologia e Inovação"
+        title="AuronForge"
+        subtitle="Forjamos o futuro através da engenharia de hardware, IoT, sistemas embarcados e experiências interativas que transformam ideias em realidade tecnológica."
+        primaryCta={{ label: 'Iniciar Projeto', href: '#contact' }}
+        secondaryCta={{ label: 'Conhecer Soluções', href: '#services' }}
       />
 
       {/* ABOUT SECTION */}
