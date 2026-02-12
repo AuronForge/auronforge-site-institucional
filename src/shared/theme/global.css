@@ -49,3 +49,48 @@ body {
   font-weight: 600;
   color: var(--af-muted);
 }
+
+.af-hero {
+  position: relative;
+  overflow: hidden;
+}
+
+.af-hero::before,
+.af-hero::after {
+  content: '';
+  position: absolute;
+  width: 520px;
+  height: 520px;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.af-hero::before {
+  top: -160px;
+  left: -120px;
+  background: radial-gradient(circle, rgba(91, 188, 255, 0.2), transparent 65%);
+}
+
+.af-hero::after {
+  bottom: -180px;
+  right: -140px;
+  background: radial-gradient(circle, rgba(242, 166, 90, 0.18), transparent 70%);
+}
+
+.af-scroll-indicator {
+  transform: translateX(-50%);
+  animation: af-float 2.4s ease-in-out infinite;
+}
+
+@keyframes af-float {
+  0% {
+    transform: translate(-50%, 0);
+  }
+  50% {
+    transform: translate(-50%, 6px);
+  }
+  100% {
+    transform: translate(-50%, 0);
+  }
+}

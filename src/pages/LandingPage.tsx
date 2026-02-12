@@ -12,6 +12,7 @@ import AFProjectCard from '../shared/ui/molecules/AFProjectCard'
 import AFContactItem from '../shared/ui/molecules/AFContactItem'
 import AFSection from '../shared/ui/organisms/AFSection'
 import AFHeader from '../shared/ui/organisms/AFHeader'
+import AFHeroSection from '../shared/ui/organisms/AFHeroSection'
 
 const LandingPage = () => {
   return (
@@ -25,6 +26,13 @@ const LandingPage = () => {
           { label: 'Contato', href: '#contact' },
         ]}
         cta={{ label: 'Fale conosco', href: '#contact' }}
+      />
+
+      <AFHeroSection
+        title="Design System para times exigentes"
+        subtitle="Componentes consistentes, tokens escalaveis e UX refinada para acelerar seus produtos."
+        primaryCta={{ label: 'Comecar agora', href: '#projects' }}
+        secondaryCta={{ label: 'Ver servicos', href: '#services' }}
       />
 
       <section className="af-section" style={{ paddingInline: 24, paddingTop: 96 }}>
