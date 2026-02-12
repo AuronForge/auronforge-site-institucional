@@ -40,7 +40,7 @@ const AFFooter = ({
         WebkitBackdropFilter: 'blur(10px)',
       }}
     >
-      <div className="container">
+      <div className="container af-container-pad">
         <Box
           sx={{
             display: 'grid',
@@ -84,6 +84,10 @@ const AFFooter = ({
                     color="inherit"
                     sx={{
                       fontWeight: 500,
+                      paddingY: 0.5,
+                      minHeight: 44,
+                      display: 'inline-flex',
+                      alignItems: 'center',
                       transition: 'color 250ms cubic-bezier(0.25, 0.46, 0.45, 0.94)',
                       '&:hover': {
                         color: 'primary.main',
@@ -108,6 +112,9 @@ const AFFooter = ({
                     sx={{
                       display: 'flex',
                       alignItems: 'center',
+                      justifyContent: 'center',
+                      width: 44,
+                      height: 44,
                       transition: 'all 250ms cubic-bezier(0.25, 0.46, 0.45, 0.94)',
                       '&:hover': {
                         transform: 'translateY(-2px)',

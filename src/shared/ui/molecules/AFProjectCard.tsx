@@ -36,8 +36,8 @@ const AFProjectCard = ({
       <CardContent
         sx={{
           display: 'grid',
-          gap: 2,
-          padding: 3,
+          gap: { xs: 1.5, md: 2 },
+          padding: { xs: 2.5, md: 3 },
         }}
       >
         <AFBadge label={tag} variant="secondary" />

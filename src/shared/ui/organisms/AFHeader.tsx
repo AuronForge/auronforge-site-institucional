@@ -51,8 +51,8 @@ const AFHeader = ({ brandName = 'AuronForge', links, cta }: AFHeaderProps) => {
         WebkitBackdropFilter: scrolled ? 'blur(20px)' : 'none',
       }}
     >
-      <Toolbar sx={{ minHeight: { xs: 64, md: 72 } }}>
-        <div className="container" style={{ width: '100%' }}>
+      <Toolbar sx={{ minHeight: { xs: 56, md: 72 } }}>
+        <div className="container af-container-pad" style={{ width: '100%' }}>
           <Box
             sx={{
               display: 'flex',
@@ -88,6 +88,7 @@ const AFHeader = ({ brandName = 'AuronForge', links, cta }: AFHeaderProps) => {
                 color="inherit"
                 aria-label="Abrir menu"
                 onClick={() => setDrawerOpen(true)}
+                sx={{ minWidth: 44, minHeight: 44 }}
               >
                 <MenuIcon />
               </IconButton>
@@ -96,14 +97,33 @@ const AFHeader = ({ brandName = 'AuronForge', links, cta }: AFHeaderProps) => {
         </div>
       </Toolbar>
 
-      <Drawer anchor="right" open={drawerOpen} onClose={() => setDrawerOpen(false)}>
-        <Box sx={{ width: 280, padding: 2 }} role="presentation">
+      <Drawer
+        anchor="right"
+        open={drawerOpen}
+        onClose={() => setDrawerOpen(false)}
+        PaperProps={{
+          sx: {
+            width: { xs: '100%', sm: 360 },
+            height: '100%',
+            backgroundColor: 'rgba(11, 15, 20, 0.96)',
+          },
+        }}
+      >
+        <Box sx={{ padding: 3 }} role="presentation">
           <AFTypography variant="h3">{brandName}</AFTypography>
           <List sx={{ marginTop: 2 }}>
             {links.map((link) => (
               <ListItem key={link.href} disablePadding>
-                <ListItemButton component="a" href={link.href}>
-                  <ListItemText primary={link.label} />
+                <ListItemButton
+                  component="a"
+                  href={link.href}
+                  onClick={() => setDrawerOpen(false)}
+                  sx={{ minHeight: 52 }}
+                >
+                  <ListItemText
+                    primary={link.label}
+                    primaryTypographyProps={{ fontSize: 18, fontWeight: 600 }}
+                  />
                 </ListItemButton>
               </ListItem>
             ))}

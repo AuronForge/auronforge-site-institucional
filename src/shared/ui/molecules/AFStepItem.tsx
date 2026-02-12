@@ -30,7 +30,7 @@ const AFStepItem = ({ title, description, index }: AFStepItemProps) => {
           sx={{
             position: 'absolute',
             inset: { xs: '-6px auto auto 0', md: '-12px auto auto 0' },
-            fontSize: { xs: '36px', sm: '44px', md: '52px' },
+            fontSize: { xs: '28px', sm: '36px', md: '52px' },
             fontWeight: 600,
             letterSpacing: '-0.02em',
             lineHeight: 1,
@@ -45,7 +45,7 @@ const AFStepItem = ({ title, description, index }: AFStepItemProps) => {
       <Box sx={{ position: 'relative', zIndex: 1, display: 'grid', gap: 1.25 }}>
         <Box
           sx={{
-            width: 56,
+            width: { xs: 44, md: 56 },
             height: 0,
             borderTop: `1px solid ${alpha(tokens.palette.textPrimary, 0.28)}`,
             marginTop: 0,
@@ -56,7 +56,7 @@ const AFStepItem = ({ title, description, index }: AFStepItemProps) => {
             zIndex: 2,
           }}
         />
-        <Box sx={{ marginTop: '12px', display: 'grid', gap: 0.75 }}>
+        <Box sx={{ marginTop: { xs: '10px', md: '12px' }, display: 'grid', gap: 0.75 }}>
           <AFTypography variant="h3">{title}</AFTypography>
           <AFTypography variant="body" muted>
             {description}

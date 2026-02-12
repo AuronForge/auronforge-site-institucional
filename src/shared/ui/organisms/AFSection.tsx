@@ -26,12 +26,12 @@ const AFSection = ({
   align = 'left',
   compact = false,
   sectionClassName,
-  containerClassName = 'container',
+  containerClassName = 'container af-container-pad',
   containerSx,
   sectionSx,
   children,
 }: AFSectionProps) => {
-  const paddingClass = compact ? 'py-4' : 'py-5'
+  const paddingClass = compact ? 'af-section-pad af-section-pad-compact' : 'af-section-pad'
   const headingMaxWidth = align === 'center' ? '820px' : '760px'
   const subtitleMaxWidth = align === 'center' ? '760px' : '640px'
   const sectionClass = sectionClassName ? `${paddingClass} ${sectionClassName}` : paddingClass
@@ -43,11 +43,6 @@ const AFSection = ({
       className={sectionClass}
       sx={{
         backgroundColor: 'transparent',
-        paddingTop: { xs: compact ? '1.5rem' : '3.75rem', md: compact ? '1.5rem' : '5rem' },
-        paddingBottom: {
-          xs: compact ? '1.5rem' : '3.75rem',
-          md: compact ? '1.5rem' : '5rem',
-        },
         ...(sectionSx ?? {}),
       }}
     >

@@ -22,7 +22,7 @@ const AFFinalCTASection = ({
       <Box
         className="af-glass"
         sx={{
-          padding: { xs: 4, md: 5 },
+          padding: { xs: 3, sm: 4, md: 5 },
           display: 'grid',
           gap: 3,
           justifyItems: 'center',

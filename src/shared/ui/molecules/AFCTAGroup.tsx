@@ -31,6 +31,9 @@ const AFCTAGroup = ({
       sx={{
         justifyContent: align === 'center' ? 'center' : 'flex-start',
         alignItems: stackedOnMobile ? { xs: 'stretch', sm: 'center' } : 'center',
+        '& .MuiButton-root': {
+          width: { xs: stackedOnMobile ? '100%' : 'auto', sm: 'auto' },
+        },
       }}
     >
       <AFButton
