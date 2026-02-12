@@ -17,10 +17,21 @@ export type AFAboutSectionProps = {
 
 const AFAboutSection = ({ id, kicker, title, subtitle, cards }: AFAboutSectionProps) => {
   return (
-    <AFSection id={id} kicker={kicker} title={title} subtitle={subtitle}>
-      <div className="row g-5">
+    <AFSection
+      id={id}
+      kicker={kicker}
+      title={title}
+      subtitle={subtitle}
+      align="center"
+      containerClassName="container-fluid"
+      containerSx={{
+        maxWidth: { xs: '100%', lg: '1320px', xl: '1380px' },
+        paddingX: { xs: 2.5, sm: 3, lg: 0 },
+      }}
+    >
+      <div className="row g-3 g-lg-4">
         {cards.map((card) => (
-          <div key={card.title} className="col-12 col-md-4">
+          <div key={card.title} className="col-12 col-md-6 col-lg-4">
             <AFInfoCard
               iconName={card.iconName}
               title={card.title}

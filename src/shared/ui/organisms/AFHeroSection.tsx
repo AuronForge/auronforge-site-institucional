@@ -33,52 +33,7 @@ const AFHeroSection = ({
         overflow: 'hidden',
       }}
     >
-      {/* Background glows */}
-      <Box
-        sx={{
-          position: 'absolute',
-          top: 0,
-          left: 0,
-          right: 0,
-          bottom: 0,
-          zIndex: 0,
-          pointerEvents: 'none',
-          '&::before': {
-            content: '""',
-            position: 'absolute',
-            top: '-10%',
-            left: '-5%',
-            width: '600px',
-            height: '600px',
-            borderRadius: '50%',
-            background: 'radial-gradient(circle, rgba(91, 188, 255, 0.3), transparent 65%)',
-            filter: 'blur(80px)',
-          },
-          '&::after': {
-            content: '""',
-            position: 'absolute',
-            bottom: '-15%',
-            right: '-5%',
-            width: '500px',
-            height: '500px',
-            borderRadius: '50%',
-            background: 'radial-gradient(circle, rgba(242, 166, 90, 0.25), transparent 65%)',
-            filter: 'blur(100px)',
-          },
-        }}
-      />
-
-      {/* Overlay vignette */}
-      <Box
-        sx={{
-          position: 'absolute',
-          inset: 0,
-          background:
-            'radial-gradient(circle at center, transparent 0%, rgba(11, 15, 20, 0.3) 100%)',
-          zIndex: 1,
-          pointerEvents: 'none',
-        }}
-      />
+      {/* Background handled globally for continuity */}
 
       {/* Content wrapper */}
       <Box

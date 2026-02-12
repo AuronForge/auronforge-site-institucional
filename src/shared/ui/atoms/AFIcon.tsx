@@ -1,5 +1,6 @@
 import type { ElementType } from 'react'
 import BoltIcon from '@mui/icons-material/Bolt'
+import BoltOutlinedIcon from '@mui/icons-material/BoltOutlined'
 import MemoryIcon from '@mui/icons-material/Memory'
 import CodeIcon from '@mui/icons-material/Code'
 import ScienceIcon from '@mui/icons-material/Science'
@@ -10,6 +11,8 @@ import LinkedInIcon from '@mui/icons-material/LinkedIn'
 import ArrowDownwardIcon from '@mui/icons-material/ArrowDownward'
 import ArrowRightAltIcon from '@mui/icons-material/ArrowRightAlt'
 import HelpOutlineIcon from '@mui/icons-material/HelpOutline'
+import LightbulbOutlinedIcon from '@mui/icons-material/LightbulbOutlined'
+import LayersOutlinedIcon from '@mui/icons-material/LayersOutlined'
 
 export type AFIconTone = 'default' | 'muted' | 'primary' | 'dark'
 
@@ -21,6 +24,7 @@ export type AFIconProps = {
 
 const iconMap: Record<string, ElementType> = {
   Bolt: BoltIcon,
+  BoltOutlined: BoltOutlinedIcon,
   Memory: MemoryIcon,
   Code: CodeIcon,
   Science: ScienceIcon,
@@ -31,6 +35,8 @@ const iconMap: Record<string, ElementType> = {
   ArrowDownward: ArrowDownwardIcon,
   ArrowRight: ArrowRightAltIcon,
   HelpOutline: HelpOutlineIcon,
+  Lightbulb: LightbulbOutlinedIcon,
+  Layers: LayersOutlinedIcon,
 }
 
 const toneColorMap: Record<AFIconTone, string> = {

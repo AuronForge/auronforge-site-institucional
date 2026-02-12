@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react'
 import Box from '@mui/material/Box'
+import type { SxProps, Theme } from '@mui/material/styles'
 import AFSectionKicker from '../atoms/AFSectionKicker'
 import AFTypography from '../atoms/AFTypography'
 
@@ -10,6 +11,9 @@ export type AFSectionProps = {
   subtitle?: string
   align?: 'left' | 'center'
   compact?: boolean
+  containerClassName?: string
+  containerSx?: SxProps<Theme>
+  sectionSx?: SxProps<Theme>
   children: ReactNode
 }
 
@@ -20,41 +24,69 @@ const AFSection = ({
   subtitle,
   align = 'left',
   compact = false,
+  containerClassName = 'container',
+  containerSx,
+  sectionSx,
   children,
 }: AFSectionProps) => {
   const paddingClass = compact ? 'py-4' : 'py-5'
+  const headingMaxWidth = '720px'
 
   return (
     <Box
       component="section"
       id={id}
       className={paddingClass}
-      sx={{
-        paddingTop: { xs: compact ? '1.5rem' : '3.75rem', md: compact ? '1.5rem' : '5rem' },
-        paddingBottom: { xs: compact ? '1.5rem' : '3.75rem', md: compact ? '1.5rem' : '5rem' },
-      }}
+      sx={[
+        {
+          backgroundColor: 'transparent',
+          paddingTop: { xs: compact ? '1.5rem' : '3.75rem', md: compact ? '1.5rem' : '5rem' },
+          paddingBottom: {
+            xs: compact ? '1.5rem' : '3.75rem',
+            md: compact ? '1.5rem' : '5rem',
+          },
+        },
+        sectionSx,
+      ]}
     >
-      <div className="container">
+      <Box component="div" className={containerClassName} sx={containerSx}>
         <Box
           sx={{
-            display: 'grid',
-            gap: 3,
-            marginBottom: 4,
+            display: 'flex',
+            flexDirection: 'column',
             textAlign: align,
+            maxWidth: headingMaxWidth,
+            marginX: align === 'center' ? 'auto' : 0,
+            marginBottom: { xs: 5, md: 6 },
+            gap: { xs: 1.25, md: 1.75 },
+            '& .MuiTypography-h2': {
+              fontSize: { xs: '32px', sm: '38px', md: '44px' },
+              lineHeight: 1.1,
+              letterSpacing: '-0.01em',
+            },
           }}
         >
           {kicker && <AFSectionKicker text={kicker} align={align} />}
-          <AFTypography variant="h2" align={align}>
-            {title}
-          </AFTypography>
-          {subtitle && (
-            <AFTypography variant="body" muted align={align}>
-              {subtitle}
+          <Box sx={{ marginBottom: subtitle ? { xs: '0.5rem', md: '0.75rem' } : 0 }}>
+            <AFTypography variant="h2" align={align}>
+              {title}
             </AFTypography>
+          </Box>
+          {subtitle && (
+            <Box
+              sx={{
+                maxWidth: '620px',
+                marginX: align === 'center' ? 'auto' : 0,
+              }}
+            >
+              <AFTypography variant="body" muted align={align}>
+                {subtitle}
+              </AFTypography>
+            </Box>
           )}
         </Box>
         {children}
-      </div>
+      </Box>
     </Box>
   )
 }

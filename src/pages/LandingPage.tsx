@@ -21,19 +21,22 @@ const headerLinks = [
 
 const aboutCards = [
   {
-    iconName: 'Bolt',
-    title: 'Velocidade',
-    description: 'Biblioteca pronta para escalar sem perder consistência visual.',
+    iconName: 'BoltOutlined',
+    title: 'Inovação Contínua',
+    description:
+      'Experimentamos e implementamos as tecnologias mais recentes para criar soluções que definem o futuro.',
   },
   {
-    iconName: 'Code',
-    title: 'Qualidade',
-    description: 'Componentes reutilizáveis, acessíveis e com tokens claros.',
+    iconName: 'Layers',
+    title: 'Engenharia de Excelência',
+    description:
+      'Desenvolvemos hardware e software com precisão técnica e atenção aos detalhes em cada projeto.',
   },
   {
-    iconName: 'Science',
-    title: 'Inovação',
-    description: 'Estrutura flexível para experimentar novas ideias rapidamente.',
+    iconName: 'Lightbulb',
+    title: 'Experiências Únicas',
+    description:
+      'Criamos soluções interativas que conectam tecnologia e pessoas de formas inovadoras e memoráveis.',
   },
 ]
 
@@ -173,9 +176,9 @@ const LandingPage = () => {
       {/* ABOUT SECTION */}
       <AFAboutSection
         id="about"
-        kicker="Sobre"
-        title="Construído para evoluir"
-        subtitle="Uma base sólida de design e engenharia para equipes de alta performance."
+        kicker="Sobre Nós"
+        title="O que é a AuronForge"
+        subtitle="Somos um laboratório de tecnologia que opera na interseção entre engenharia de ponta, criatividade e inovação. Nossa missão é desenvolver soluções tecnológicas avançadas que impulsionam a transformação digital."
         cards={aboutCards}
       />
 

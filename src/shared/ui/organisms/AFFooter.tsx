@@ -35,7 +35,7 @@ const AFFooter = ({
         borderTop: '1px solid rgba(91, 188, 255, 0.15)',
         paddingY: { xs: 5, md: 7 },
         marginTop: { xs: 4, md: 6 },
-        backgroundColor: 'rgba(11, 15, 20, 0.6)',
+        backgroundColor: 'transparent',
       }}
     >
       <div className="container">

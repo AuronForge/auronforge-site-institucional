@@ -2,11 +2,16 @@ export const tokens = {
   palette: {
     background: '#0b0f14',
     surface: '#111a29',
+    surfaceTint: '#18273f',
     foreground: '#e6edf3',
+    textPrimary: '#e6edf3',
+    textSecondary: '#a4afbf',
     muted: '#9aa4b2',
     primary: '#5bbcff',
+    accent: '#5bbcff',
     secondary: '#f2a65a',
     border: '#1f2a3a',
+    borderSubtle: '#2a3e5f',
   },
   status: {
     success: '#3ddc97',
@@ -32,14 +37,14 @@ export const tokens = {
       lineHeight: 1.05,
     },
     h2: {
-      fontSize: '40px',
+      fontSize: '44px',
       fontWeight: 600,
       lineHeight: 1.15,
     },
     h3: {
-      fontSize: '28px',
+      fontSize: '24px',
       fontWeight: 600,
-      lineHeight: 1.2,
+      lineHeight: 1.25,
     },
     body: {
       fontSize: '16px',
