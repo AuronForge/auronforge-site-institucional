@@ -166,7 +166,7 @@ const LandingPage = () => {
         kicker="Laboratório de Tecnologia e Inovação"
         title="AuronForge"
         subtitle="Forjamos o futuro através da engenharia de hardware, IoT, sistemas embarcados e experiências interativas que transformam ideias em realidade tecnológica."
-        primaryCta={{ label: 'Iniciar Projeto', href: '#contact' }}
+        primaryCta={{ label: 'Iniciar Projeto', href: '#contact', endIconName: 'ArrowRight' }}
         secondaryCta={{ label: 'Conhecer Soluções', href: '#services' }}
       />
 

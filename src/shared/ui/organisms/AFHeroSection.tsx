@@ -7,8 +7,8 @@ export type AFHeroSectionProps = {
   kicker?: string
   title: string
   subtitle: string
-  primaryCta: { label: string; href: string }
-  secondaryCta: { label: string; href: string }
+  primaryCta: { label: string; href: string; endIconName?: string }
+  secondaryCta: { label: string; href: string; endIconName?: string }
 }
 
 const AFHeroSection = ({

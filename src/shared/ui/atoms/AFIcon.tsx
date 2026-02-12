@@ -8,9 +8,10 @@ import PhoneIcon from '@mui/icons-material/Phone'
 import GitHubIcon from '@mui/icons-material/GitHub'
 import LinkedInIcon from '@mui/icons-material/LinkedIn'
 import ArrowDownwardIcon from '@mui/icons-material/ArrowDownward'
+import ArrowRightAltIcon from '@mui/icons-material/ArrowRightAlt'
 import HelpOutlineIcon from '@mui/icons-material/HelpOutline'
 
-export type AFIconTone = 'default' | 'muted' | 'primary'
+export type AFIconTone = 'default' | 'muted' | 'primary' | 'dark'
 
 export type AFIconProps = {
   name: string
@@ -28,19 +29,22 @@ const iconMap: Record<string, ElementType> = {
   GitHub: GitHubIcon,
   LinkedIn: LinkedInIcon,
   ArrowDownward: ArrowDownwardIcon,
+  ArrowRight: ArrowRightAltIcon,
   HelpOutline: HelpOutlineIcon,
 }
 
-const toneColorMap: Record<AFIconTone, 'text.primary' | 'text.secondary' | 'primary.main'> = {
-  default: 'text.primary',
-  muted: 'text.secondary',
-  primary: 'primary.main',
+const toneColorMap: Record<AFIconTone, string> = {
+  default: '#e6edf3',
+  muted: '#9aa4b2',
+  primary: '#5bbcff',
+  dark: '#1a1a1a',
 }
 
 const AFIcon = ({ name, size = 20, tone = 'default' }: AFIconProps) => {
   const IconComponent = iconMap[name] ?? HelpOutlineIcon
+  const color = toneColorMap[tone]
 
-  return <IconComponent sx={{ fontSize: size, color: toneColorMap[tone] }} />
+  return <IconComponent sx={{ fontSize: size, color }} />
 }
 
 export default AFIcon
