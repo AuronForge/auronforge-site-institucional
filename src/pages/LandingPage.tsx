@@ -11,11 +11,23 @@ import AFStepItem from '../shared/ui/molecules/AFStepItem'
 import AFProjectCard from '../shared/ui/molecules/AFProjectCard'
 import AFContactItem from '../shared/ui/molecules/AFContactItem'
 import AFSection from '../shared/ui/organisms/AFSection'
+import AFHeader from '../shared/ui/organisms/AFHeader'
 
 const LandingPage = () => {
   return (
     <>
-      <section className="af-section" style={{ paddingInline: 24 }}>
+      <AFHeader
+        brandName="AuronForge"
+        links={[
+          { label: 'Sobre', href: '#about' },
+          { label: 'Servicos', href: '#services' },
+          { label: 'Projetos', href: '#projects' },
+          { label: 'Contato', href: '#contact' },
+        ]}
+        cta={{ label: 'Fale conosco', href: '#contact' }}
+      />
+
+      <section className="af-section" style={{ paddingInline: 24, paddingTop: 96 }}>
         <div style={{ maxWidth: 960, margin: '0 auto', display: 'grid', gap: 16 }}>
           <AFTypography variant="display">AuronForge Typography</AFTypography>
           <AFTypography variant="h2">Design system scale</AFTypography>
