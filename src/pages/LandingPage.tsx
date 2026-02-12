@@ -16,6 +16,7 @@ import AFProcessSection from '../shared/ui/organisms/AFProcessSection'
 import AFProjectsSection from '../shared/ui/organisms/AFProjectsSection'
 import AFCollaborationSection from '../shared/ui/organisms/AFCollaborationSection'
 import AFContactSection from '../shared/ui/organisms/AFContactSection'
+import AFFinalCTASection from '../shared/ui/organisms/AFFinalCTASection'
 
 const LandingPage = () => {
   return (
@@ -199,6 +200,14 @@ const LandingPage = () => {
             value: 'Sao Paulo, Brasil',
           },
         ]}
+      />
+
+      <AFFinalCTASection
+        id="final-cta"
+        title="Pronto para Inovar?"
+        subtitle="Junte-se ao Lab e acelere sua proxima entrega com alto impacto."
+        primaryCta={{ label: 'Fale com o Lab', href: '#contact' }}
+        secondaryCta={{ label: 'Ver projetos', href: '#projects' }}
       />
 
       <section className="af-section" style={{ paddingInline: 24, paddingTop: 96 }}>
