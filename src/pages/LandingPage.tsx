@@ -7,7 +7,6 @@ import AFDivider from '../shared/ui/atoms/AFDivider'
 import AFCTAGroup from '../shared/ui/molecules/AFCTAGroup'
 import AFInfoCard from '../shared/ui/molecules/AFInfoCard'
 import AFStepItem from '../shared/ui/molecules/AFStepItem'
-import AFContactItem from '../shared/ui/molecules/AFContactItem'
 import AFSection from '../shared/ui/organisms/AFSection'
 import AFHeader from '../shared/ui/organisms/AFHeader'
 import AFHeroSection from '../shared/ui/organisms/AFHeroSection'
@@ -16,6 +15,7 @@ import AFServicesSection from '../shared/ui/organisms/AFServicesSection'
 import AFProcessSection from '../shared/ui/organisms/AFProcessSection'
 import AFProjectsSection from '../shared/ui/organisms/AFProjectsSection'
 import AFCollaborationSection from '../shared/ui/organisms/AFCollaborationSection'
+import AFContactSection from '../shared/ui/organisms/AFContactSection'
 
 const LandingPage = () => {
   return (
@@ -168,6 +168,37 @@ const LandingPage = () => {
         title="Colabore com nosso Lab"
         subtitle="Vamos co-criar soluções com visão de produto, tecnologia e design premium."
         cta={{ label: 'Iniciar conversa', href: '#contact' }}
+      />
+
+      <AFContactSection
+        id="contact"
+        title="Contato"
+        subtitle="Vamos conversar sobre seu desafio e encontrar a melhor solução."
+        contacts={[
+          {
+            iconName: 'Email',
+            label: 'Email',
+            value: 'contato@auronforge.dev',
+            href: 'mailto:contato@auronforge.dev',
+          },
+          {
+            iconName: 'Phone',
+            label: 'Telefone',
+            value: '+55 (11) 98765-4321',
+            href: 'tel:+5511987654321',
+          },
+          {
+            iconName: 'GitHub',
+            label: 'GitHub',
+            value: '@auronforge',
+            href: 'https://github.com/auronforge',
+          },
+          {
+            iconName: 'LinkedIn',
+            label: 'Localizacao',
+            value: 'Sao Paulo, Brasil',
+          },
+        ]}
       />
 
       <section className="af-section" style={{ paddingInline: 24, paddingTop: 96 }}>
@@ -361,38 +392,6 @@ const LandingPage = () => {
                 title="Innovation Driven"
                 description="Leveraging the latest technologies and methodologies."
               />
-            </div>
-          </div>
-          <div id="contact" style={{ display: 'grid', gap: 16 }}>
-            <AFTypography variant="body" muted>
-              Contact Item preview
-            </AFTypography>
-            <div
-              style={{
-                display: 'grid',
-                gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))',
-                gap: 16,
-              }}
-            >
-              <AFContactItem
-                iconName="Email"
-                label="Email"
-                value="contato@auronforge.dev"
-                href="mailto:contato@auronforge.dev"
-              />
-              <AFContactItem
-                iconName="Phone"
-                label="Telefone"
-                value="+55 (11) 98765-4321"
-                href="tel:+5511987654321"
-              />
-              <AFContactItem
-                iconName="GitHub"
-                label="GitHub"
-                value="@auronforge"
-                href="https://github.com/auronforge"
-              />
-              <AFContactItem iconName="LinkedIn" label="Location" value="São Paulo, Brasil" />
             </div>
           </div>
         </div>
