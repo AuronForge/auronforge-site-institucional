@@ -18,7 +18,7 @@ export type AFContactSectionProps = {
 const AFContactSection = ({ id, title, subtitle, contacts }: AFContactSectionProps) => {
   return (
     <AFSection id={id} title={title} subtitle={subtitle}>
-      <div className="row g-4">
+      <div className="row g-5">
         {contacts.map((contact) => (
           <div key={`${contact.label}-${contact.value}`} className="col-12 col-md-6 col-lg-3">
             <AFContactItem

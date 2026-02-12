@@ -22,10 +22,18 @@ const AFSection = ({
   compact = false,
   children,
 }: AFSectionProps) => {
-  const paddingClass = compact ? 'py-4' : 'py-5 py-md-6'
+  const paddingClass = compact ? 'py-4' : 'py-5'
 
   return (
-    <Box component="section" id={id} className={paddingClass}>
+    <Box
+      component="section"
+      id={id}
+      className={paddingClass}
+      sx={{
+        paddingTop: { xs: compact ? '1.5rem' : '3.75rem', md: compact ? '1.5rem' : '5rem' },
+        paddingBottom: { xs: compact ? '1.5rem' : '3.75rem', md: compact ? '1.5rem' : '5rem' },
+      }}
+    >
       <div className="container">
         <Box
           sx={{

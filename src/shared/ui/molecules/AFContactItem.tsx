@@ -29,11 +29,11 @@ const AFContactItem = ({ iconName, label, value, href }: AFContactItemProps) => 
       aria-label={isClickable ? `${label}: ${value}` : undefined}
       sx={{
         cursor: isClickable ? 'pointer' : 'default',
-        transition: 'transform 200ms ease, border-color 200ms ease',
+        transition: 'all 300ms cubic-bezier(0.25, 0.46, 0.45, 0.94)',
         ...(isClickable && {
           '&:hover': {
-            transform: 'translateY(-2px)',
-            borderColor: 'primary.main',
+            transform: 'translateY(-4px)',
+            borderColor: 'rgba(91, 188, 255, 0.4)',
           },
         }),
       }}

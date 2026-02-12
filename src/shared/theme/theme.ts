@@ -39,10 +39,10 @@ const theme = createTheme({
           borderRadius: tokens.radii['2xl'],
           textTransform: 'none',
           fontWeight: 600,
-          transition: 'transform 150ms ease, box-shadow 150ms ease, background-color 150ms ease',
+          transition: 'all 250ms cubic-bezier(0.25, 0.46, 0.45, 0.94)',
           '&:hover': {
-            transform: 'translateY(-1px)',
-            boxShadow: tokens.shadow.sm,
+            transform: 'translateY(-2px)',
+            boxShadow: `0 12px 24px rgba(91, 188, 255, 0.2)`,
           },
         },
       },
@@ -51,9 +51,11 @@ const theme = createTheme({
       styleOverrides: {
         root: {
           borderRadius: tokens.radii.lg,
-          border: `1px solid ${tokens.palette.border}`,
-          backgroundColor: 'rgba(17, 26, 41, 0.8)',
-          boxShadow: tokens.shadow.sm,
+          backgroundColor: 'rgba(17, 26, 41, 0.55)',
+          backdropFilter: 'blur(20px)',
+          WebkitBackdropFilter: 'blur(20px)',
+          border: `1px solid rgba(91, 188, 255, 0.15)`,
+          boxShadow: 'none',
         },
       },
     },

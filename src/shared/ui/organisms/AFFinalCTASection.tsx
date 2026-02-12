@@ -22,12 +22,16 @@ const AFFinalCTASection = ({
       <Box
         className="af-glass"
         sx={{
-          padding: { xs: 3, md: 4 },
+          padding: { xs: 4, md: 5 },
           display: 'grid',
-          gap: 2,
+          gap: 3,
           justifyItems: 'center',
           position: 'relative',
           overflow: 'hidden',
+          transition: 'all 300ms ease',
+          '&:hover': {
+            borderColor: 'rgba(91, 188, 255, 0.3)',
+          },
         }}
       >
         <Box

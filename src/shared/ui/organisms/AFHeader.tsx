@@ -43,12 +43,12 @@ const AFHeader = ({ brandName = 'AuronForge', links, cta }: AFHeaderProps) => {
       position="fixed"
       elevation={0}
       color="transparent"
-      className={scrolled ? 'af-glass' : undefined}
       sx={{
-        borderBottom: scrolled ? '1px solid rgba(31, 42, 58, 0.8)' : '1px solid transparent',
-        transition: 'border-color 200ms ease, background-color 200ms ease',
-        backgroundColor: scrolled ? 'rgba(11, 15, 20, 0.8)' : 'transparent',
-        backdropFilter: scrolled ? 'blur(16px)' : 'none',
+        borderBottom: scrolled ? '1px solid rgba(91, 188, 255, 0.15)' : '1px solid transparent',
+        transition: 'all 300ms cubic-bezier(0.25, 0.46, 0.45, 0.94)',
+        backgroundColor: scrolled ? 'rgba(11, 15, 20, 0.75)' : 'transparent',
+        backdropFilter: scrolled ? 'blur(20px)' : 'none',
+        WebkitBackdropFilter: scrolled ? 'blur(20px)' : 'none',
       }}
     >
       <Toolbar sx={{ minHeight: { xs: 64, md: 72 } }}>

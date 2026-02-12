@@ -18,7 +18,7 @@ export type AFProcessSectionProps = {
 const AFProcessSection = ({ id, kicker, title, subtitle, steps }: AFProcessSectionProps) => {
   return (
     <AFSection id={id} kicker={kicker} title={title} subtitle={subtitle}>
-      <div className="row g-4">
+      <div className="row g-5">
         {steps.map((step, index) => (
           <div key={`${step.title}-${index}`} className="col-12 col-md-6 col-lg-3">
             <AFStepItem

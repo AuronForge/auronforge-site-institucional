@@ -20,7 +20,7 @@ export type AFServicesSectionProps = {
 const AFServicesSection = ({ id, kicker, title, subtitle, services }: AFServicesSectionProps) => {
   return (
     <AFSection id={id} kicker={kicker} title={title} subtitle={subtitle}>
-      <div className="row g-4">
+      <div className="row g-5">
         {services.map((service) => (
           <div key={service.title} className="col-12 col-lg-6">
             <AFServiceCard
