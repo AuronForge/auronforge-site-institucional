@@ -51,11 +51,11 @@ const theme = createTheme({
       styleOverrides: {
         root: {
           borderRadius: tokens.radii.xl,
-          backgroundColor: alpha(tokens.palette.surfaceTint, 0.8),
+          backgroundColor: alpha(tokens.palette.surfaceGlass, 0.82),
           backdropFilter: 'blur(20px)',
           WebkitBackdropFilter: 'blur(20px)',
-          border: `1px solid ${alpha(tokens.palette.borderSubtle, 0.7)}`,
-          boxShadow: '0 20px 52px rgba(6, 16, 32, 0.42)',
+          border: `1px solid ${alpha(tokens.palette.borderSubtle, 0.65)}`,
+          boxShadow: tokens.shadow.cardSoft,
         },
       },
     },
@@ -64,6 +64,8 @@ const theme = createTheme({
         root: {
           borderRadius: tokens.radii['2xl'],
           fontWeight: 600,
+          fontSize: '11px',
+          height: 24,
         },
       },
     },

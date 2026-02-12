@@ -42,32 +42,36 @@ const aboutCards = [
 
 const services = [
   {
-    categoryTag: 'Web Development',
-    title: 'Custom Solutions',
-    description: 'Tailored web applications built with cutting-edge technology and best practices.',
+    categoryTag: 'Hardware',
+    title: 'Hardware & IoT',
+    description:
+      'Desenvolvimento de dispositivos IoT personalizados, prototipagem eletrônica, integração de sensores e conectividade para ambientes inteligentes.',
     imageSrc: 'https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=800&h=400&fit=crop',
-    imageAlt: 'Web development illustration',
+    imageAlt: 'Hardware e IoT',
   },
   {
-    categoryTag: 'Cloud Architecture',
-    title: 'Scalable Systems',
-    description: 'Design and deploy cloud-native infrastructure that grows with your business.',
+    categoryTag: 'Embedded',
+    title: 'Sistemas Embarcados',
+    description:
+      'Firmware otimizado, sistemas em tempo real, microcontroladores e processadores dedicados para aplicações críticas e de alta performance.',
     imageSrc: 'https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=800&h=400&fit=crop',
-    imageAlt: 'Cloud architecture visualization',
+    imageAlt: 'Sistemas embarcados',
   },
   {
-    categoryTag: 'AI & Machine Learning',
-    title: 'Smart Innovation',
-    description: 'Integrate intelligent automation and predictive analytics into your workflow.',
+    categoryTag: 'Interactive',
+    title: 'Experiências Interativas',
+    description:
+      'Instalações interativas, interfaces tangíveis, realidade aumentada e projetos que combinam tecnologia com arte e design de experiência.',
     imageSrc: 'https://images.unsplash.com/photo-1555255707-c07966088b7b?w=800&h=400&fit=crop',
-    imageAlt: 'AI and machine learning concept',
+    imageAlt: 'Experiências interativas',
   },
   {
-    categoryTag: 'Product Strategy',
-    title: 'Roadmap & Growth',
-    description: 'Define product vision, prioritize features, and align teams around impact.',
+    categoryTag: 'Software',
+    title: 'Software e Plataformas Web',
+    description:
+      'Desenvolvimento de aplicações web modernas, APIs robustas, dashboards de dados e plataformas escaláveis com arquitetura cloud-native.',
     imageSrc: 'https://images.unsplash.com/photo-1521737604893-d14cc237f11d?w=800&h=400&fit=crop',
-    imageAlt: 'Team strategy session',
+    imageAlt: 'Software e plataformas web',
   },
 ]
 
@@ -185,9 +189,9 @@ const LandingPage = () => {
       {/* SERVICES SECTION */}
       <AFServicesSection
         id="services"
-        kicker="Serviços"
-        title="Experiência completa em design e engenharia"
-        subtitle="Pacotes modulares para acelerar entregas com padrão e qualidade."
+        kicker="Nossas Capacidades"
+        title="Serviços e Soluções"
+        subtitle="Oferecemos um portfólio completo de serviços tecnológicos, desde hardware até software, integrando todas as camadas necessárias para projetos de alta complexidade."
         services={services}
       />
 

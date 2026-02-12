@@ -30,24 +30,22 @@ const AFSection = ({
   children,
 }: AFSectionProps) => {
   const paddingClass = compact ? 'py-4' : 'py-5'
-  const headingMaxWidth = '720px'
+  const headingMaxWidth = '760px'
 
   return (
     <Box
       component="section"
       id={id}
       className={paddingClass}
-      sx={[
-        {
-          backgroundColor: 'transparent',
-          paddingTop: { xs: compact ? '1.5rem' : '3.75rem', md: compact ? '1.5rem' : '5rem' },
-          paddingBottom: {
-            xs: compact ? '1.5rem' : '3.75rem',
-            md: compact ? '1.5rem' : '5rem',
-          },
+      sx={{
+        backgroundColor: 'transparent',
+        paddingTop: { xs: compact ? '1.5rem' : '3.75rem', md: compact ? '1.5rem' : '5rem' },
+        paddingBottom: {
+          xs: compact ? '1.5rem' : '3.75rem',
+          md: compact ? '1.5rem' : '5rem',
         },
-        sectionSx,
-      ]}
+        ...(sectionSx ?? {}),
+      }}
     >
       <Box component="div" className={containerClassName} sx={containerSx}>
         <Box
@@ -55,9 +53,11 @@ const AFSection = ({
             display: 'flex',
             flexDirection: 'column',
             textAlign: align,
+            alignItems: align === 'center' ? 'center' : 'flex-start',
             maxWidth: headingMaxWidth,
+            width: '100%',
             marginX: align === 'center' ? 'auto' : 0,
-            marginBottom: { xs: 5, md: 6 },
+            marginBottom: { xs: 5, md: 7 },
             gap: { xs: 1.25, md: 1.75 },
             '& .MuiTypography-h2': {
               fontSize: { xs: '32px', sm: '38px', md: '44px' },
@@ -75,7 +75,7 @@ const AFSection = ({
           {subtitle && (
             <Box
               sx={{
-                maxWidth: '620px',
+                maxWidth: '700px',
                 marginX: align === 'center' ? 'auto' : 0,
               }}
             >

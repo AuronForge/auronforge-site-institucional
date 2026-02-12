@@ -3,15 +3,19 @@ export const tokens = {
     background: '#0b0f14',
     surface: '#111a29',
     surfaceTint: '#18273f',
+    surfaceGlass: '#161b22',
     foreground: '#e6edf3',
     textPrimary: '#e6edf3',
     textSecondary: '#a4afbf',
     muted: '#9aa4b2',
     primary: '#5bbcff',
+    accentPrimary: '#5bbcff',
     accent: '#5bbcff',
     secondary: '#f2a65a',
     border: '#1f2a3a',
     borderSubtle: '#2a3e5f',
+    tagBg: '#1b2230',
+    tagBorder: '#2a3345',
   },
   status: {
     success: '#3ddc97',
@@ -28,6 +32,7 @@ export const tokens = {
   shadow: {
     sm: '0 10px 30px rgba(6, 10, 18, 0.35)',
     md: '0 18px 50px rgba(6, 10, 18, 0.45)',
+    cardSoft: '0 18px 48px rgba(6, 12, 22, 0.4)',
   },
   typography: {
     fontFamily: '"Space Grotesk", "Segoe UI", Tahoma, Geneva, Verdana, sans-serif',
