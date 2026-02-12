@@ -11,9 +11,9 @@ import AFFooter from '../shared/ui/organisms/AFFooter'
 
 const headerLinks = [
   { label: 'Sobre', href: '#about' },
-  { label: 'Serviços', href: '#services' },
-  { label: 'Processo', href: '#process' },
-  { label: 'Contato', href: '#contact' },
+  { label: 'Capacidades', href: '#services' },
+  { label: 'Metodologia', href: '#process' },
+  { label: 'Contatos', href: '#contact' },
 ]
 
 const aboutCards = [
@@ -141,12 +141,7 @@ const contacts = [
   },
 ]
 
-const footerLinks = [
-  { label: 'Sobre', href: '#about' },
-  { label: 'Serviços', href: '#services' },
-  { label: 'Processo', href: '#process' },
-  { label: 'Contato', href: '#contact' },
-]
+const footerLinks: { label: string; href: string }[] = []
 
 const footerSocials = [
   { iconName: 'GitHub', href: 'https://github.com/auronforge' },
@@ -160,15 +155,10 @@ const LandingPage = () => {
   return (
     <>
       {/* HEADER */}
-      <AFHeader
-        brandName="AuronForge"
-        links={headerLinks}
-        cta={{ label: 'Fale conosco', href: '#contact' }}
-      />
+      <AFHeader brandName="AuronForge" links={headerLinks} />
 
       {/* HERO SECTION */}
       <AFHeroSection
-        kicker="Laboratório de Tecnologia e Inovação"
         title="AuronForge"
         subtitle="Forjamos o futuro através da engenharia de hardware, IoT, sistemas embarcados e experiências interativas que transformam ideias em realidade tecnológica."
         primaryCta={{ label: 'Iniciar Projeto', href: '#contact', endIconName: 'ArrowRight' }}
@@ -180,7 +170,7 @@ const LandingPage = () => {
         id="about"
         kicker="Sobre Nós"
         title="O que é a AuronForge"
-        subtitle="Somos um laboratório de tecnologia que opera na interseção entre engenharia de ponta, criatividade e inovação. Nossa missão é desenvolver soluções tecnológicas avançadas que impulsionam a transformação digital."
+        subtitle="Somos um laboratório de tecnologia que atua na interseção entre engenharia de ponta, criatividade e inovação. Nascemos em 2025 com a paixão por criar soluções interativas e experiências inovadoras para nossos clientes, combinando hardware, IoT e software para materializar essa conexão. Nossa missão é desenvolver soluções tecnológicas avançadas que aceleram a transformação digital com impacto real."
         cards={aboutCards}
       />
 
@@ -224,7 +214,7 @@ const LandingPage = () => {
       {/* FOOTER */}
       <AFFooter
         brandName="AuronForge"
-        brandDescription="Laboratório de design e engenharia para produtos digitais premium."
+        brandDescription=""
         links={footerLinks}
         socials={footerSocials}
         copyright="© 2026 AuronForge. Todos os direitos reservados."

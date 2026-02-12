@@ -33,21 +33,23 @@ const AFFooter = ({
       component="footer"
       sx={{
         borderTop: '1px solid rgba(91, 188, 255, 0.15)',
-        paddingY: { xs: 5, md: 7 },
-        marginTop: { xs: 4, md: 6 },
-        backgroundColor: 'transparent',
+        paddingY: { xs: 1.9, md: 2.6 },
+        marginTop: { xs: 1.5, md: 2.25 },
+        backgroundColor: 'rgba(17, 26, 41, 0.65)',
+        backdropFilter: 'blur(10px)',
+        WebkitBackdropFilter: 'blur(10px)',
       }}
     >
       <div className="container">
         <Box
           sx={{
             display: 'grid',
-            gap: 3,
-            gridTemplateColumns: { xs: '1fr', md: '2fr 1fr 1fr' },
-            alignItems: 'start',
+            gap: { xs: 2, md: 3 },
+            gridTemplateColumns: { xs: '1fr', md: 'auto 1fr auto' },
+            alignItems: { xs: 'flex-start', md: 'center' },
           }}
         >
-          <Box sx={{ display: 'grid', gap: 1 }}>
+          <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.5 }}>
             <AFTypography variant="h3">{brandName}</AFTypography>
             {brandDescription && (
               <AFTypography variant="body" muted>
@@ -56,60 +58,69 @@ const AFFooter = ({
             )}
           </Box>
 
-          {links.length > 0 && (
-            <Box sx={{ display: 'grid', gap: 1 }}>
-              {links.map((link) => (
-                <Link
-                  key={link.href}
-                  href={link.href}
-                  underline="none"
-                  color="inherit"
-                  sx={{
-                    fontWeight: 500,
-                    transition: 'color 250ms cubic-bezier(0.25, 0.46, 0.45, 0.94)',
-                    '&:hover': {
-                      color: 'primary.main',
-                    },
-                  }}
-                >
-                  {link.label}
-                </Link>
-              ))}
-            </Box>
-          )}
-
-          {socials.length > 0 && (
-            <Box sx={{ display: 'flex', gap: 2 }}>
-              {socials.map((social) => (
-                <Link
-                  key={social.href}
-                  href={social.href}
-                  underline="none"
-                  color="inherit"
-                  aria-label={social.iconName}
-                  sx={{
-                    display: 'flex',
-                    alignItems: 'center',
-                    transition: 'all 250ms cubic-bezier(0.25, 0.46, 0.45, 0.94)',
-                    '&:hover': {
-                      transform: 'translateY(-2px)',
-                    },
-                  }}
-                >
-                  <AFIcon name={social.iconName} tone="muted" size={22} />
-                </Link>
-              ))}
-            </Box>
-          )}
-        </Box>
-
-        {copyright && (
-          <Box sx={{ marginTop: 3 }}>
-            <AFTypography variant="caption" muted>
-              {copyright}
-            </AFTypography>
+          <Box sx={{ textAlign: { xs: 'left', md: 'center' } }}>
+            {copyright && (
+              <AFTypography variant="caption" muted>
+                {copyright}
+              </AFTypography>
+            )}
           </Box>
-        )}
+
+          <Box sx={{ display: 'flex', alignItems: 'center', gap: 2, justifyContent: 'flex-end' }}>
+            {links.length > 0 && (
+              <Box
+                sx={{
+                  display: 'flex',
+                  flexWrap: 'wrap',
+                  gap: { xs: 1.5, md: 2 },
+                  alignItems: 'center',
+                }}
+              >
+                {links.map((link) => (
+                  <Link
+                    key={link.href}
+                    href={link.href}
+                    underline="none"
+                    color="inherit"
+                    sx={{
+                      fontWeight: 500,
+                      transition: 'color 250ms cubic-bezier(0.25, 0.46, 0.45, 0.94)',
+                      '&:hover': {
+                        color: 'primary.main',
+                      },
+                    }}
+                  >
+                    {link.label}
+                  </Link>
+                ))}
+              </Box>
+            )}
+
+            {socials.length > 0 && (
+              <Box sx={{ display: 'flex', gap: 2 }}>
+                {socials.map((social) => (
+                  <Link
+                    key={social.href}
+                    href={social.href}
+                    underline="none"
+                    color="inherit"
+                    aria-label={social.iconName}
+                    sx={{
+                      display: 'flex',
+                      alignItems: 'center',
+                      transition: 'all 250ms cubic-bezier(0.25, 0.46, 0.45, 0.94)',
+                      '&:hover': {
+                        transform: 'translateY(-2px)',
+                      },
+                    }}
+                  >
+                    <AFIcon name={social.iconName} tone="muted" size={22} />
+                  </Link>
+                ))}
+              </Box>
+            )}
+          </Box>
+        </Box>
       </div>
     </Box>
   )
