@@ -23,10 +23,13 @@ const AFServiceCard = ({
     <Card
       className="af-glass"
       sx={{
-        transition: 'transform 200ms ease, box-shadow 200ms ease',
+        height: '100%',
+        display: 'flex',
+        flexDirection: 'column',
+        transition: 'all 300ms cubic-bezier(0.25, 0.46, 0.45, 0.94)',
         '&:hover': {
-          transform: 'translateY(-4px)',
-          boxShadow: '0 18px 50px rgba(6, 10, 18, 0.45)',
+          transform: 'translateY(-8px)',
+          borderColor: 'rgba(91, 188, 255, 0.4)',
         },
       }}
     >

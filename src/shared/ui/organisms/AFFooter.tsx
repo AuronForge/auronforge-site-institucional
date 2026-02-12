@@ -32,9 +32,10 @@ const AFFooter = ({
     <Box
       component="footer"
       sx={{
-        borderTop: '1px solid rgba(31, 42, 58, 0.8)',
-        paddingY: { xs: 4, md: 6 },
-        backgroundColor: 'rgba(11, 15, 20, 0.9)',
+        borderTop: '1px solid rgba(91, 188, 255, 0.15)',
+        paddingY: { xs: 5, md: 7 },
+        marginTop: { xs: 4, md: 6 },
+        backgroundColor: 'rgba(11, 15, 20, 0.6)',
       }}
     >
       <div className="container">
@@ -63,7 +64,13 @@ const AFFooter = ({
                   href={link.href}
                   underline="none"
                   color="inherit"
-                  sx={{ fontWeight: 500 }}
+                  sx={{
+                    fontWeight: 500,
+                    transition: 'color 250ms cubic-bezier(0.25, 0.46, 0.45, 0.94)',
+                    '&:hover': {
+                      color: 'primary.main',
+                    },
+                  }}
                 >
                   {link.label}
                 </Link>
@@ -80,6 +87,14 @@ const AFFooter = ({
                   underline="none"
                   color="inherit"
                   aria-label={social.iconName}
+                  sx={{
+                    display: 'flex',
+                    alignItems: 'center',
+                    transition: 'all 250ms cubic-bezier(0.25, 0.46, 0.45, 0.94)',
+                    '&:hover': {
+                      transform: 'translateY(-2px)',
+                    },
+                  }}
                 >
                   <AFIcon name={social.iconName} tone="muted" size={22} />
                 </Link>

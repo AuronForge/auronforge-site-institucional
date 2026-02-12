@@ -16,10 +16,11 @@ const AFHeroSection = ({ title, subtitle, primaryCta, secondaryCta }: AFHeroSect
       component="section"
       className="af-hero"
       sx={{
-        minHeight: '80vh',
+        minHeight: '100vh',
         display: 'flex',
         alignItems: 'center',
-        paddingY: { xs: 10, md: 12 },
+        paddingTop: { xs: '120px', md: '100px' },
+        paddingBottom: { xs: '80px', md: '120px' },
         position: 'relative',
       }}
     >
@@ -27,12 +28,14 @@ const AFHeroSection = ({ title, subtitle, primaryCta, secondaryCta }: AFHeroSect
         <Box
           sx={{
             display: 'grid',
-            gap: 3,
+            gap: { xs: 2, md: 3.5 },
             textAlign: 'center',
             justifyItems: 'center',
+            maxWidth: '900px',
+            margin: '0 auto',
           }}
         >
-          <AFTypography variant="display" align="center">
+          <AFTypography variant="display" align="center" className="hero-title">
             {title}
           </AFTypography>
           <AFTypography variant="body" muted align="center">

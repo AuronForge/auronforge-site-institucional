@@ -13,13 +13,13 @@ const AFCollaborationSection = ({ id, title, subtitle, cta }: AFCollaborationSec
   return (
     <AFSection id={id} title={title} subtitle={subtitle} align="center">
       <div style={{ display: 'grid', justifyItems: 'center' }}>
-        <div className="af-glass" style={{ padding: 24, maxWidth: 720, textAlign: 'center' }}>
+        <div className="af-glass" style={{ padding: 32, maxWidth: 720, textAlign: 'center' }}>
           {subtitle && (
             <AFTypography variant="body" muted align="center">
               {subtitle}
             </AFTypography>
           )}
-          <div style={{ marginTop: 16, display: 'flex', justifyContent: 'center' }}>
+          <div style={{ marginTop: 24, display: 'flex', justifyContent: 'center' }}>
             <AFButton label={cta.label} href={cta.href} variant="primary" />
           </div>
         </div>
