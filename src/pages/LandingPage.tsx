@@ -14,6 +14,7 @@ import AFHeader from '../shared/ui/organisms/AFHeader'
 import AFHeroSection from '../shared/ui/organisms/AFHeroSection'
 import AFAboutSection from '../shared/ui/organisms/AFAboutSection'
 import AFServicesSection from '../shared/ui/organisms/AFServicesSection'
+import AFProcessSection from '../shared/ui/organisms/AFProcessSection'
 
 const LandingPage = () => {
   return (
@@ -23,6 +24,7 @@ const LandingPage = () => {
         links={[
           { label: 'Sobre', href: '#about' },
           { label: 'Servicos', href: '#services' },
+          { label: 'Processo', href: '#process' },
           { label: 'Projetos', href: '#projects' },
           { label: 'Contato', href: '#contact' },
         ]}
@@ -101,6 +103,32 @@ const LandingPage = () => {
             imageSrc:
               'https://images.unsplash.com/photo-1521737604893-d14cc237f11d?w=800&h=400&fit=crop',
             imageAlt: 'Team strategy session',
+          },
+        ]}
+      />
+
+      <AFProcessSection
+        id="process"
+        kicker="Processo"
+        title="Metodo claro, entrega consistente"
+        subtitle="Do discovery ao deploy, mantemos foco em impacto e previsibilidade."
+        steps={[
+          {
+            title: 'Discovery',
+            description: 'Mapeamos objetivos, publico e contexto para definir o caminho ideal.',
+          },
+          {
+            title: 'Arquitetura',
+            description: 'Estruturamos componentes, tokens e fluxos com base em escalabilidade.',
+          },
+          {
+            title: 'Construcao',
+            description: 'Implementamos rapidamente com QA continuo e ajustes finos.',
+          },
+          {
+            title: 'Evolucao',
+            description: 'Monitoramos resultados e refinamos para novas demandas.',
+            iconName: 'Science',
           },
         ]}
       />
