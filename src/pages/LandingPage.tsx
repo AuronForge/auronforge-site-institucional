@@ -77,21 +77,20 @@ const services = [
 
 const steps = [
   {
-    title: 'Discovery',
-    description: 'Mapeamos objetivos, público e contexto para definir o caminho ideal.',
+    title: 'Descoberta',
+    description: 'Análise profunda de requisitos, contexto técnico e objetivos de negócio.',
   },
   {
-    title: 'Arquitetura',
-    description: 'Estruturamos componentes, tokens e fluxos com base em escalabilidade.',
+    title: 'Prototipagem',
+    description: 'Desenvolvimento rápido de provas de conceito e validação técnica.',
   },
   {
-    title: 'Construção',
-    description: 'Implementamos rapidamente com QA contínuo e ajustes finos.',
+    title: 'Desenvolvimento',
+    description: 'Engenharia de hardware e software com padrões de qualidade rigorosos.',
   },
   {
-    title: 'Evolução',
-    description: 'Monitoramos resultados e refinamos para novas demandas.',
-    iconName: 'Science',
+    title: 'Entrega',
+    description: 'Implementação, testes, documentação e suporte técnico completo.',
   },
 ]
 
@@ -198,9 +197,9 @@ const LandingPage = () => {
       {/* PROCESS SECTION */}
       <AFProcessSection
         id="process"
-        kicker="Processo"
-        title="Método claro, entrega consistente"
-        subtitle="Do discovery ao deploy, mantemos foco em impacto e previsibilidade."
+        kicker="Nossa Metodologia"
+        title="Como Trabalhamos"
+        subtitle="Aplicamos um processo iterativo e colaborativo que garante resultados de excelência do conceito até a entrega final."
         steps={steps}
       />
 

@@ -14,6 +14,7 @@ export const tokens = {
     secondary: '#f2a65a',
     border: '#1f2a3a',
     borderSubtle: '#2a3e5f',
+    borderGhost: '#2b333d',
     tagBg: '#1b2230',
     tagBorder: '#2a3345',
   },

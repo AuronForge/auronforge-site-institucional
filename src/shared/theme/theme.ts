@@ -72,7 +72,7 @@ const theme = createTheme({
     MuiDivider: {
       styleOverrides: {
         root: {
-          borderColor: tokens.palette.border,
+          borderColor: alpha(tokens.palette.borderGhost, 0.8),
           opacity: 0.8,
         },
       },

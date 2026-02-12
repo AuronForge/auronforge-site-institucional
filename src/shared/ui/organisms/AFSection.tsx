@@ -11,6 +11,7 @@ export type AFSectionProps = {
   subtitle?: string
   align?: 'left' | 'center'
   compact?: boolean
+  sectionClassName?: string
   containerClassName?: string
   containerSx?: SxProps<Theme>
   sectionSx?: SxProps<Theme>
@@ -24,19 +25,22 @@ const AFSection = ({
   subtitle,
   align = 'left',
   compact = false,
+  sectionClassName,
   containerClassName = 'container',
   containerSx,
   sectionSx,
   children,
 }: AFSectionProps) => {
   const paddingClass = compact ? 'py-4' : 'py-5'
-  const headingMaxWidth = '760px'
+  const headingMaxWidth = align === 'center' ? '820px' : '760px'
+  const subtitleMaxWidth = align === 'center' ? '760px' : '640px'
+  const sectionClass = sectionClassName ? `${paddingClass} ${sectionClassName}` : paddingClass
 
   return (
     <Box
       component="section"
       id={id}
-      className={paddingClass}
+      className={sectionClass}
       sx={{
         backgroundColor: 'transparent',
         paddingTop: { xs: compact ? '1.5rem' : '3.75rem', md: compact ? '1.5rem' : '5rem' },
@@ -57,8 +61,8 @@ const AFSection = ({
             maxWidth: headingMaxWidth,
             width: '100%',
             marginX: align === 'center' ? 'auto' : 0,
-            marginBottom: { xs: 5, md: 7 },
-            gap: { xs: 1.25, md: 1.75 },
+            marginBottom: { xs: 4, md: 6 },
+            gap: { xs: 1, md: 1.25 },
             '& .MuiTypography-h2': {
               fontSize: { xs: '32px', sm: '38px', md: '44px' },
               lineHeight: 1.1,
@@ -67,7 +71,7 @@ const AFSection = ({
           }}
         >
           {kicker && <AFSectionKicker text={kicker} align={align} />}
-          <Box sx={{ marginBottom: subtitle ? { xs: '0.5rem', md: '0.75rem' } : 0 }}>
+          <Box sx={{ marginBottom: subtitle ? { xs: '0.65rem', md: '0.85rem' } : 0 }}>
             <AFTypography variant="h2" align={align}>
               {title}
             </AFTypography>
@@ -75,7 +79,7 @@ const AFSection = ({
           {subtitle && (
             <Box
               sx={{
-                maxWidth: '700px',
+                maxWidth: subtitleMaxWidth,
                 marginX: align === 'center' ? 'auto' : 0,
               }}
             >
