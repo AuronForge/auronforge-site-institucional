@@ -15,6 +15,7 @@ import AFAboutSection from '../shared/ui/organisms/AFAboutSection'
 import AFServicesSection from '../shared/ui/organisms/AFServicesSection'
 import AFProcessSection from '../shared/ui/organisms/AFProcessSection'
 import AFProjectsSection from '../shared/ui/organisms/AFProjectsSection'
+import AFCollaborationSection from '../shared/ui/organisms/AFCollaborationSection'
 
 const LandingPage = () => {
   return (
@@ -160,6 +161,13 @@ const LandingPage = () => {
               'Automated CI/CD orchestration for microservices deployment across cloud providers.',
           },
         ]}
+      />
+
+      <AFCollaborationSection
+        id="collab"
+        title="Colabore com nosso Lab"
+        subtitle="Vamos co-criar soluções com visão de produto, tecnologia e design premium."
+        cta={{ label: 'Iniciar conversa', href: '#contact' }}
       />
 
       <section className="af-section" style={{ paddingInline: 24, paddingTop: 96 }}>
