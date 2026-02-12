@@ -6,7 +6,6 @@ import AFSectionKicker from '../shared/ui/atoms/AFSectionKicker'
 import AFDivider from '../shared/ui/atoms/AFDivider'
 import AFCTAGroup from '../shared/ui/molecules/AFCTAGroup'
 import AFInfoCard from '../shared/ui/molecules/AFInfoCard'
-import AFServiceCard from '../shared/ui/molecules/AFServiceCard'
 import AFStepItem from '../shared/ui/molecules/AFStepItem'
 import AFProjectCard from '../shared/ui/molecules/AFProjectCard'
 import AFContactItem from '../shared/ui/molecules/AFContactItem'
@@ -14,6 +13,7 @@ import AFSection from '../shared/ui/organisms/AFSection'
 import AFHeader from '../shared/ui/organisms/AFHeader'
 import AFHeroSection from '../shared/ui/organisms/AFHeroSection'
 import AFAboutSection from '../shared/ui/organisms/AFAboutSection'
+import AFServicesSection from '../shared/ui/organisms/AFServicesSection'
 
 const LandingPage = () => {
   return (
@@ -56,6 +56,51 @@ const LandingPage = () => {
             iconName: 'Science',
             title: 'Inovacao',
             description: 'Estrutura flexivel para experimentar novas ideias rapidamente.',
+          },
+        ]}
+      />
+
+      <AFServicesSection
+        id="services"
+        kicker="Servicos"
+        title="Experiencia completa em design e engenharia"
+        subtitle="Pacotes modulares para acelerar entregas com padrao e qualidade."
+        services={[
+          {
+            categoryTag: 'Web Development',
+            title: 'Custom Solutions',
+            description:
+              'Tailored web applications built with cutting-edge technology and best practices.',
+            imageSrc:
+              'https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=800&h=400&fit=crop',
+            imageAlt: 'Web development illustration',
+          },
+          {
+            categoryTag: 'Cloud Architecture',
+            title: 'Scalable Systems',
+            description:
+              'Design and deploy cloud-native infrastructure that grows with your business.',
+            imageSrc:
+              'https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=800&h=400&fit=crop',
+            imageAlt: 'Cloud architecture visualization',
+          },
+          {
+            categoryTag: 'AI & Machine Learning',
+            title: 'Smart Innovation',
+            description:
+              'Integrate intelligent automation and predictive analytics into your workflow.',
+            imageSrc:
+              'https://images.unsplash.com/photo-1555255707-c07966088b7b?w=800&h=400&fit=crop',
+            imageAlt: 'AI and machine learning concept',
+          },
+          {
+            categoryTag: 'Product Strategy',
+            title: 'Roadmap & Growth',
+            description:
+              'Define product vision, prioritize features, and align teams around impact.',
+            imageSrc:
+              'https://images.unsplash.com/photo-1521737604893-d14cc237f11d?w=800&h=400&fit=crop',
+            imageAlt: 'Team strategy session',
           },
         ]}
       />
@@ -217,40 +262,6 @@ const LandingPage = () => {
                 description="Cutting-edge technology stack with experimental features."
                 hoverable
                 onClick={() => alert('Card clicked!')}
-              />
-            </div>
-          </div>
-          <div id="services" style={{ display: 'grid', gap: 16 }}>
-            <AFTypography variant="body" muted>
-              Service Card preview
-            </AFTypography>
-            <div
-              style={{
-                display: 'grid',
-                gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))',
-                gap: 16,
-              }}
-            >
-              <AFServiceCard
-                categoryTag="Web Development"
-                title="Custom Solutions"
-                description="Tailored web applications built with cutting-edge technology and best practices."
-                imageSrc="https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=400&h=200&fit=crop"
-                imageAlt="Web development illustration"
-              />
-              <AFServiceCard
-                categoryTag="Cloud Architecture"
-                title="Scalable Systems"
-                description="Design and deploy cloud-native infrastructure that grows with your business."
-                imageSrc="https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=400&h=200&fit=crop"
-                imageAlt="Cloud architecture visualization"
-              />
-              <AFServiceCard
-                categoryTag="AI & Machine Learning"
-                title="Smart Innovation"
-                description="Integrate intelligent automation and predictive analytics into your workflow."
-                imageSrc="https://images.unsplash.com/photo-1555255707-c07966088b7b?w=400&h=200&fit=crop"
-                imageAlt="AI and machine learning concept"
               />
             </div>
           </div>
