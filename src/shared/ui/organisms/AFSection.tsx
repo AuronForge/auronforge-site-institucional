@@ -35,11 +35,13 @@ const AFSection = ({
   const headingMaxWidth = align === 'center' ? '820px' : '760px'
   const subtitleMaxWidth = align === 'center' ? '760px' : '640px'
   const sectionClass = sectionClassName ? `${paddingClass} ${sectionClassName}` : paddingClass
+  const titleId = id ? `${id}-title` : undefined
 
   return (
     <Box
       component="section"
       id={id}
+      aria-labelledby={titleId}
       className={sectionClass}
       sx={{
         backgroundColor: 'transparent',
@@ -66,7 +68,7 @@ const AFSection = ({
           }}
         >
           {kicker && <AFSectionKicker text={kicker} align={align} />}
-          <Box sx={{ marginBottom: subtitle ? { xs: '0.65rem', md: '0.85rem' } : 0 }}>
+          <Box id={titleId} sx={{ marginBottom: subtitle ? { xs: '0.65rem', md: '0.85rem' } : 0 }}>
             <AFTypography variant="h2" align={align}>
               {title}
             </AFTypography>

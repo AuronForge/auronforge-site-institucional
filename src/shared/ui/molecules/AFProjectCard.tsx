@@ -47,7 +47,13 @@ const AFProjectCard = ({
         </AFTypography>
         {href && (
           <div style={{ marginTop: 8 }}>
-            <AFButton label={linkLabel} variant="link" href={href} target="_blank" />
+            <AFButton
+              label={linkLabel}
+              variant="link"
+              href={href}
+              target="_blank"
+              ariaLabel={`${linkLabel} (abre em nova aba)`}
+            />
           </div>
         )}
       </CardContent>

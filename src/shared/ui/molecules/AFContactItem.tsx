@@ -13,26 +13,27 @@ export type AFContactItemProps = {
 
 const AFContactItem = ({ iconName, label, value, href }: AFContactItemProps) => {
   const isClickable = Boolean(href)
-
-  const handleClick = () => {
-    if (href) {
-      window.open(href, '_blank', 'noopener,noreferrer')
-    }
-  }
+  const isExternal = Boolean(href && href.startsWith('http'))
+  const ariaLabel = isClickable
+    ? `${label}: ${value}${isExternal ? ' (abre em nova aba)' : ''}`
+    : undefined
 
   return (
     <Card
       className="af-glass"
-      onClick={isClickable ? handleClick : undefined}
-      role={isClickable ? 'button' : undefined}
-      tabIndex={isClickable ? 0 : undefined}
-      aria-label={isClickable ? `${label}: ${value}` : undefined}
+      component={isClickable ? 'a' : 'div'}
+      href={isClickable ? href : undefined}
+      target={isExternal ? '_blank' : undefined}
+      rel={isExternal ? 'noopener noreferrer' : undefined}
+      aria-label={ariaLabel}
       sx={{
         height: '100%',
         display: 'flex',
         width: '100%',
         minHeight: { xs: 72, md: 84 },
         cursor: isClickable ? 'pointer' : 'default',
+        textDecoration: 'none',
+        color: 'inherit',
         transition: 'all 300ms cubic-bezier(0.25, 0.46, 0.45, 0.94)',
         ...(isClickable && {
           '&:hover': {

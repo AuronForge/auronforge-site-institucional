@@ -154,62 +154,71 @@ const showProjectsSection = false
 const LandingPage = () => {
   return (
     <>
-      {/* HEADER */}
-      <AFHeader brandName="AuronForge" links={headerLinks} />
+      <a className="af-skip-link" href="#main">
+        Pular para o conteúdo
+      </a>
+      <div id="top" />
 
-      {/* HERO SECTION */}
-      <AFHeroSection
-        title="AuronForge"
-        subtitle="Forjamos o futuro através da engenharia de hardware, IoT, sistemas embarcados e experiências interativas que transformam ideias em realidade tecnológica."
-        primaryCta={{ label: 'Iniciar Projeto', href: '#contact', endIconName: 'ArrowRight' }}
-        secondaryCta={{ label: 'Conhecer Soluções', href: '#services' }}
-      />
+      <header>
+        {/* HEADER */}
+        <AFHeader brandName="AuronForge" links={headerLinks} />
+      </header>
 
-      {/* ABOUT SECTION */}
-      <AFAboutSection
-        id="about"
-        kicker="Sobre Nós"
-        title="O que é a AuronForge"
-        subtitle="Somos um laboratório de tecnologia que atua na interseção entre engenharia de ponta, criatividade e inovação. Nascemos em 2025 com a paixão por criar soluções interativas e experiências inovadoras para nossos clientes, combinando hardware, IoT e software para materializar essa conexão. Nossa missão é desenvolver soluções tecnológicas avançadas que aceleram a transformação digital com impacto real."
-        cards={aboutCards}
-      />
-
-      {/* SERVICES SECTION */}
-      <AFServicesSection
-        id="services"
-        kicker="Nossas Capacidades"
-        title="Serviços e Soluções"
-        subtitle="Oferecemos um portfólio completo de serviços tecnológicos, desde hardware até software, integrando todas as camadas necessárias para projetos de alta complexidade."
-        services={services}
-      />
-
-      {/* PROCESS SECTION */}
-      <AFProcessSection
-        id="process"
-        kicker="Nossa Metodologia"
-        title="Como Trabalhamos"
-        subtitle="Aplicamos um processo iterativo e colaborativo que garante resultados de excelência do conceito até a entrega final."
-        steps={steps}
-      />
-
-      {/* PROJECTS SECTION */}
-      {showProjectsSection && (
-        <AFProjectsSection
-          id="projects"
-          kicker="Projetos"
-          title="Cases que falam por si"
-          subtitle="Produtos e plataformas que combinam design sofisticado e engenharia robusta."
-          projects={projects}
+      <main id="main">
+        {/* HERO SECTION */}
+        <AFHeroSection
+          title="AuronForge"
+          subtitle="Forjamos o futuro através da engenharia de hardware, IoT, sistemas embarcados e experiências interativas que transformam ideias em realidade tecnológica."
+          primaryCta={{ label: 'Iniciar Projeto', href: '#contact', endIconName: 'ArrowRight' }}
+          secondaryCta={{ label: 'Conhecer Soluções', href: '#services' }}
         />
-      )}
 
-      {/* CONTACT SECTION */}
-      <AFContactSection
-        id="contact"
-        title="Colabore com nosso Lab"
-        subtitle="Vamos criar soluções com visão de produto, tecnologia e identidade! Acelere sua próxima entrega, em contato conosco."
-        contacts={contacts}
-      />
+        {/* ABOUT SECTION */}
+        <AFAboutSection
+          id="about"
+          kicker="Sobre Nós"
+          title="O que é a AuronForge"
+          subtitle="Somos um laboratório de tecnologia que atua na interseção entre engenharia de ponta, criatividade e inovação. Nascemos em 2025 com a paixão por criar soluções interativas e experiências inovadoras para nossos clientes, combinando hardware, IoT e software para materializar essa conexão. Nossa missão é desenvolver soluções tecnológicas avançadas que aceleram a transformação digital com impacto real."
+          cards={aboutCards}
+        />
+
+        {/* SERVICES SECTION */}
+        <AFServicesSection
+          id="services"
+          kicker="Nossas Capacidades"
+          title="Serviços e Soluções"
+          subtitle="Oferecemos um portfólio completo de serviços tecnológicos, desde hardware até software, integrando todas as camadas necessárias para projetos de alta complexidade."
+          services={services}
+        />
+
+        {/* PROCESS SECTION */}
+        <AFProcessSection
+          id="process"
+          kicker="Nossa Metodologia"
+          title="Como Trabalhamos"
+          subtitle="Aplicamos um processo iterativo e colaborativo que garante resultados de excelência do conceito até a entrega final."
+          steps={steps}
+        />
+
+        {/* PROJECTS SECTION */}
+        {showProjectsSection && (
+          <AFProjectsSection
+            id="projects"
+            kicker="Projetos"
+            title="Cases que falam por si"
+            subtitle="Produtos e plataformas que combinam design sofisticado e engenharia robusta."
+            projects={projects}
+          />
+        )}
+
+        {/* CONTACT SECTION */}
+        <AFContactSection
+          id="contact"
+          title="Colabore com nosso Lab"
+          subtitle="Vamos criar soluções com visão de produto, tecnologia e identidade! Acelere sua próxima entrega, em contato conosco."
+          contacts={contacts}
+        />
+      </main>
 
       {/* FOOTER */}
       <AFFooter

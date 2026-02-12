@@ -16,6 +16,7 @@ export type AFButtonProps = {
   disabled?: boolean
   fullWidth?: boolean
   target?: '_blank' | '_self'
+  ariaLabel?: string
 }
 
 const variantMap: Record<
@@ -53,6 +54,7 @@ const AFButton = ({
   disabled = false,
   fullWidth = false,
   target = '_self',
+  ariaLabel,
 }: AFButtonProps) => {
   const mapped = variantMap[variant]
   const iconSize = iconSizeMap[size]
@@ -78,6 +80,7 @@ const AFButton = ({
       onClick={onClick}
       disabled={disabled}
       fullWidth={fullWidth}
+      aria-label={ariaLabel}
       {...(isLink && {
         component: 'a',
         href: href,
