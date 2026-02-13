@@ -63,7 +63,15 @@ const AFHeader = ({ brandName = 'AuronForge', links, cta }: AFHeaderProps) => {
             }}
           >
             <Link href="#top" underline="none" color="inherit" sx={{ display: 'flex' }}>
-              <AFTypography variant="h3">{brandName}</AFTypography>
+              <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
+                <Box
+                  component="img"
+                  src="/favicon.png"
+                  alt="AuronForge"
+                  sx={{ width: 28, height: 28, borderRadius: 4, display: 'block' }}
+                />
+                <AFTypography variant="h3">{brandName}</AFTypography>
+              </Box>
             </Link>
 
             <Box sx={{ display: { xs: 'none', md: 'flex' }, gap: 3, alignItems: 'center' }}>
