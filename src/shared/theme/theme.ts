@@ -25,7 +25,7 @@ const theme = createTheme({
     },
     text: {
       primary: tokens.palette.textPrimary,
-      secondary: tokens.palette.textSecondary,
+      secondary: alpha(tokens.palette.textPrimary, 0.78),
     },
     divider: tokens.palette.border,
   },
@@ -80,6 +80,30 @@ const theme = createTheme({
           '&:hover': {
             transform: 'translateY(-2px)',
             boxShadow: `0 12px 24px rgba(91, 188, 255, 0.2)`,
+          },
+          '&.Mui-focusVisible': {
+            outline: `2px solid ${tokens.palette.primary}`,
+            outlineOffset: 3,
+          },
+        },
+      },
+    },
+    MuiIconButton: {
+      styleOverrides: {
+        root: {
+          '&.Mui-focusVisible': {
+            outline: `2px solid ${tokens.palette.primary}`,
+            outlineOffset: 3,
+          },
+        },
+      },
+    },
+    MuiLink: {
+      styleOverrides: {
+        root: {
+          '&.Mui-focusVisible': {
+            outline: `2px solid ${tokens.palette.primary}`,
+            outlineOffset: 3,
           },
         },
       },

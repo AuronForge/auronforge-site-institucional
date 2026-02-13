@@ -22,6 +22,7 @@ const AFHeroSection = ({
     <Box
       component="section"
       className="af-hero"
+      aria-labelledby="hero-title"
       sx={{
         minHeight: { xs: '70vh', sm: '80vh', md: '100vh' },
         display: 'flex',
@@ -57,6 +58,8 @@ const AFHeroSection = ({
             {kicker && <AFSectionKicker text={kicker} align="center" />}
 
             <Box
+              component="h1"
+              id="hero-title"
               sx={{
                 fontSize: { xs: '36px', sm: '44px', md: '60px', lg: '72px' },
                 fontWeight: 700,
@@ -66,6 +69,7 @@ const AFHeroSection = ({
                 WebkitBackgroundClip: 'text',
                 WebkitTextFillColor: 'transparent',
                 maxWidth: { xs: '320px', sm: '420px', md: '640px' },
+                margin: 0,
               }}
               className="hero-title"
             >

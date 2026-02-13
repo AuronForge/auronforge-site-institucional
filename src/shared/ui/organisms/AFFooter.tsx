@@ -76,54 +76,69 @@ const AFFooter = ({
                   alignItems: 'center',
                 }}
               >
-                {links.map((link) => (
-                  <Link
-                    key={link.href}
-                    href={link.href}
-                    underline="none"
-                    color="inherit"
-                    sx={{
-                      fontWeight: 500,
-                      paddingY: 0.5,
-                      minHeight: 44,
-                      display: 'inline-flex',
-                      alignItems: 'center',
-                      transition: 'color 250ms cubic-bezier(0.25, 0.46, 0.45, 0.94)',
-                      '&:hover': {
-                        color: 'primary.main',
-                      },
-                    }}
-                  >
-                    {link.label}
-                  </Link>
-                ))}
+                {links.map((link) => {
+                  const isExternal = link.href.startsWith('http')
+
+                  return (
+                    <Link
+                      key={link.href}
+                      href={link.href}
+                      underline="none"
+                      color="inherit"
+                      target={isExternal ? '_blank' : undefined}
+                      rel={isExternal ? 'noopener noreferrer' : undefined}
+                      aria-label={isExternal ? `${link.label} (abre em nova aba)` : link.label}
+                      sx={{
+                        fontWeight: 500,
+                        paddingY: 0.5,
+                        minHeight: 44,
+                        display: 'inline-flex',
+                        alignItems: 'center',
+                        transition: 'color 250ms cubic-bezier(0.25, 0.46, 0.45, 0.94)',
+                        '&:hover': {
+                          color: 'primary.main',
+                        },
+                      }}
+                    >
+                      {link.label}
+                    </Link>
+                  )
+                })}
               </Box>
             )}
 
             {socials.length > 0 && (
               <Box sx={{ display: 'flex', gap: 2 }}>
-                {socials.map((social) => (
-                  <Link
-                    key={social.href}
-                    href={social.href}
-                    underline="none"
-                    color="inherit"
-                    aria-label={social.iconName}
-                    sx={{
-                      display: 'flex',
-                      alignItems: 'center',
-                      justifyContent: 'center',
-                      width: 44,
-                      height: 44,
-                      transition: 'all 250ms cubic-bezier(0.25, 0.46, 0.45, 0.94)',
-                      '&:hover': {
-                        transform: 'translateY(-2px)',
-                      },
-                    }}
-                  >
-                    <AFIcon name={social.iconName} tone="muted" size={22} />
-                  </Link>
-                ))}
+                {socials.map((social) => {
+                  const isExternal = social.href.startsWith('http')
+
+                  return (
+                    <Link
+                      key={social.href}
+                      href={social.href}
+                      underline="none"
+                      color="inherit"
+                      target={isExternal ? '_blank' : undefined}
+                      rel={isExternal ? 'noopener noreferrer' : undefined}
+                      aria-label={
+                        isExternal ? `${social.iconName} (abre em nova aba)` : social.iconName
+                      }
+                      sx={{
+                        display: 'flex',
+                        alignItems: 'center',
+                        justifyContent: 'center',
+                        width: 44,
+                        height: 44,
+                        transition: 'all 250ms cubic-bezier(0.25, 0.46, 0.45, 0.94)',
+                        '&:hover': {
+                          transform: 'translateY(-2px)',
+                        },
+                      }}
+                    >
+                      <AFIcon name={social.iconName} tone="muted" size={22} />
+                    </Link>
+                  )
+                })}
               </Box>
             )}
           </Box>

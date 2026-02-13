@@ -1,4 +1,5 @@
 import Card from '@mui/material/Card'
+import CardActionArea from '@mui/material/CardActionArea'
 import CardContent from '@mui/material/CardContent'
 import AFIcon from '../atoms/AFIcon'
 import AFTypography from '../atoms/AFTypography'
@@ -23,8 +24,6 @@ const AFInfoCard = ({
   return (
     <Card
       onClick={onClick}
-      role={isClickable ? 'button' : undefined}
-      tabIndex={isClickable ? 0 : undefined}
       sx={{
         height: '100%',
         display: 'flex',
@@ -43,26 +42,62 @@ const AFInfoCard = ({
         }),
       }}
     >
-      <CardContent
-        sx={{
-          display: 'flex',
-          flexDirection: 'column',
-          flexGrow: 1,
-          gap: 1.5,
-          padding: { xs: 2.5, sm: 3, md: 4 },
-          minHeight: { xs: 190, md: 230 },
-          '& .MuiTypography-h3': {
-            fontSize: { xs: '17px', md: '20px' },
-            lineHeight: 1.3,
-          },
-        }}
-      >
-        <AFIcon name={iconName} size={26} tone="primary" />
-        <AFTypography variant="h3">{title}</AFTypography>
-        <AFTypography variant="body" muted>
-          {description}
-        </AFTypography>
-      </CardContent>
+      {isClickable ? (
+        <CardActionArea
+          onClick={onClick}
+          aria-label={title}
+          sx={{
+            height: '100%',
+            alignItems: 'stretch',
+            '&.Mui-focusVisible': {
+              outline: '2px solid rgba(91, 188, 255, 0.9)',
+              outlineOffset: 3,
+            },
+          }}
+        >
+          <CardContent
+            sx={{
+              display: 'flex',
+              flexDirection: 'column',
+              flexGrow: 1,
+              gap: 1.5,
+              padding: { xs: 2.5, sm: 3, md: 4 },
+              minHeight: { xs: 190, md: 230 },
+              '& .MuiTypography-h3': {
+                fontSize: { xs: '17px', md: '20px' },
+                lineHeight: 1.3,
+              },
+            }}
+          >
+            <AFIcon name={iconName} size={26} tone="primary" />
+            <AFTypography variant="h3">{title}</AFTypography>
+            <AFTypography variant="body" muted>
+              {description}
+            </AFTypography>
+          </CardContent>
+        </CardActionArea>
+      ) : (
+        <CardContent
+          sx={{
+            display: 'flex',
+            flexDirection: 'column',
+            flexGrow: 1,
+            gap: 1.5,
+            padding: { xs: 2.5, sm: 3, md: 4 },
+            minHeight: { xs: 190, md: 230 },
+            '& .MuiTypography-h3': {
+              fontSize: { xs: '17px', md: '20px' },
+              lineHeight: 1.3,
+            },
+          }}
+        >
+          <AFIcon name={iconName} size={26} tone="primary" />
+          <AFTypography variant="h3">{title}</AFTypography>
+          <AFTypography variant="body" muted>
+            {description}
+          </AFTypography>
+        </CardContent>
+      )}
     </Card>
   )
 }

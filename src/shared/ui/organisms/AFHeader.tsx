@@ -27,6 +27,7 @@ export type AFHeaderProps = {
 const AFHeader = ({ brandName = 'AuronForge', links, cta }: AFHeaderProps) => {
   const [drawerOpen, setDrawerOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
+  const drawerId = 'primary-navigation'
 
   useEffect(() => {
     const handleScroll = () => {
@@ -87,6 +88,8 @@ const AFHeader = ({ brandName = 'AuronForge', links, cta }: AFHeaderProps) => {
               <IconButton
                 color="inherit"
                 aria-label="Abrir menu"
+                aria-controls={drawerId}
+                aria-expanded={drawerOpen}
                 onClick={() => setDrawerOpen(true)}
                 sx={{ minWidth: 44, minHeight: 44 }}
               >
@@ -107,17 +110,20 @@ const AFHeader = ({ brandName = 'AuronForge', links, cta }: AFHeaderProps) => {
             height: '100%',
             backgroundColor: 'rgba(11, 15, 20, 0.96)',
           },
+          id: drawerId,
+          role: 'dialog',
+          'aria-label': 'Menu',
         }}
       >
         <Box sx={{ padding: 3 }} role="presentation">
-          <AFTypography variant="h3">{brandName}</AFTypography>
-          <List sx={{ marginTop: 2 }}>
-            {links.map((link) => (
+          <List sx={{ marginTop: 2 }} component="nav" aria-label="Menu principal">
+            {links.map((link, index) => (
               <ListItem key={link.href} disablePadding>
                 <ListItemButton
                   component="a"
                   href={link.href}
                   onClick={() => setDrawerOpen(false)}
+                  autoFocus={index === 0}
                   sx={{ minHeight: 52 }}
                 >
                   <ListItemText
