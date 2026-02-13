@@ -48,7 +48,7 @@ const AFHeroSection = ({
           <Box
             sx={{
               display: 'grid',
-              gap: { xs: 2.5, md: 3.5 },
+              gap: { xs: 3.5, md: 4.5 },
               textAlign: 'center',
               justifyItems: 'center',
               maxWidth: { xs: '520px', md: '750px' },
@@ -63,7 +63,7 @@ const AFHeroSection = ({
               sx={{
                 fontSize: { xs: '36px', sm: '44px', md: '60px', lg: '72px' },
                 fontWeight: 700,
-                lineHeight: { xs: 1.2, md: 1.1 },
+                lineHeight: { xs: 1.7, md: 1.4 },
                 background: 'linear-gradient(135deg, #e6edf3 0%, #5bbcff 100%)',
                 backgroundClip: 'text',
                 WebkitBackgroundClip: 'text',
