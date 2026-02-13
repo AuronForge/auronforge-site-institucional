@@ -1,0 +1,124 @@
+name: Feature Branch
+
+on:
+  push:
+    branches:
+      - 'feature/**'
+
+permissions:
+  contents: read
+  pull-requests: write
+
+jobs:
+  build:
+    name: Build
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build
+        run: npm run build
+
+      - name: Upload build artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: build-artifacts
+          path: dist
+          retention-days: 1
+
+  test:
+    name: Test
+    runs-on: ubuntu-latest
+    needs: build
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Download build artifacts
+        uses: actions/download-artifact@v4
+        with:
+          name: build-artifacts
+          path: dist
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Typecheck
+        run: npm run typecheck
+
+      - name: Test with coverage
+        run: npm run test:coverage
+
+      - name: Upload coverage
+        uses: actions/upload-artifact@v4
+        with:
+          name: coverage
+          path: coverage
+          retention-days: 1
+
+  create_pr:
+    name: Create PR to Develop
+    runs-on: ubuntu-latest
+    needs: test
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Create Pull Request
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          # Extract branch name
+          BRANCH_NAME="${GITHUB_REF#refs/heads/}"
+
+          # Check if PR already exists
+          EXISTING_PR=$(gh pr list --head "$BRANCH_NAME" --base develop --json number --jq '.[0].number')
+
+          if [ -z "$EXISTING_PR" ]; then
+            # Create PR title from branch name (remove feature/ prefix and replace - with space)
+            PR_TITLE=$(echo "$BRANCH_NAME" | sed 's|feature/||' | sed 's|-| |g' | awk '{for(i=1;i<=NF;i++) $i=toupper(substr($i,1,1)) tolower(substr($i,2));}1')
+            
+            # Create the PR
+            gh pr create \
+              --base develop \
+              --head "$BRANCH_NAME" \
+              --title "feat: $PR_TITLE" \
+              --body "## 🚀 Feature Branch
+
+          This PR was automatically created from \`$BRANCH_NAME\`.
+
+          ### ✅ Automated Checks Passed
+          - ✅ Build successful
+          - ✅ Linting passed
+          - ✅ Type checking passed
+          - ✅ Tests passed with 90%+ coverage
+
+          ### 📋 Next Steps
+          Please review the changes and merge when ready.
+
+          ---
+          _Automated PR created by GitHub Actions_"
+            
+            echo "✅ Pull Request created successfully"
+          else
+            echo "ℹ️ Pull Request #$EXISTING_PR already exists for this branch"
+          fi

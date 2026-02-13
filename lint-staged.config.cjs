@@ -1,0 +1,5 @@
+module.exports = {
+  '*.{ts,tsx,js,jsx}': ['eslint --fix', 'prettier --write'],
+  '*.{json,css,md,html,yml,yaml}': ['prettier --write'],
+  '*': () => 'npm run test:coverage',
+}
