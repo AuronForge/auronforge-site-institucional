@@ -50,3 +50,11 @@ O conteúdo de origem foi lido da main publicada. Na inspeção, develop estava 
 A execução GitHub Actions 49025782499 confirmou build, lint, TypeScript e os testes existentes. A implantação Vercel dpl_CiFj84Lnr6pbu7uWMAFnwiAZ6ioU atingiu READY. Os testes existentes exercitam os tokens do tema; a cobertura numérica não representa a nova página ou seu menu. A revisão visual e os testes de interação no navegador permanecem pendentes: a prévia direcionou o navegador à autenticação Vercel.
 
 A revisão automática identificou e motivou duas correções: navegação a partir do menu móvel transfere o foco ao destino; o aviso de representação editorial da Praxis também é exposto aos leitores de tela. As correções de revisão ainda precisam passar pela execução de CI do seu próprio commit.
+
+### Evidências da galeria do PastorApp
+
+No commit aca4cfe7, as execuções GitHub Actions 49038355416 (Feature Branch) e 49038359729 (PR to Develop) concluíram com sucesso; build, lint, TypeScript e testes existentes passaram. A implantação Vercel dpl_FQJ8cHqqMeiT87pECDJ47woBC2TK atingiu READY.
+
+Os arquivos HTML, JavaScript e CSS compilados dessa implantação foram obtidos pelo acesso autenticado da Vercel e servidos localmente com os mesmos recursos públicos para revisão em Chrome via Playwright. A galeria foi exercitada em larguras de 1440, 768, 390 e 320 px: seleção das nove imagens, carregamento dos arquivos, estados de seleção, vínculo para o arquivo original, acionamento por Enter e Espaço e ausência de transbordamento horizontal. Não houve erros de execução da página. As capturas da seção foram inspecionadas em desktop e celular. Essa verificação cobre a galeria; não substitui uma auditoria completa do site ou de acessibilidade. O serviço externo de fontes não estava disponível no executor local, que utilizou a fonte alternativa.
+
+Prévia revisada: https://auronforge-site-institucional-dz3vq6qtz-eduk29s-projects.vercel.app/
