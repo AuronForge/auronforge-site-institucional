@@ -202,7 +202,7 @@
   .product-copy h3 { margin-top: 20px; }
   .pastor-composition { aspect-ratio: 1.16; border-radius: 12px; }
   .pastor-desktop { width: 93%; left: -8%; top: 15%; padding: 3px; border-radius: 7px; }
-  .pastor-phone { width: 30%; right: 5%; top: 23%; border-width: 4px; border-radius: 15px; }
+  .pastor-phone { width: 30%; right: 5%; top: 18%; border-width: 4px; border-radius: 15px; }
   .pastor-cover-label { right: 6%; bottom: 7%; font-size: .7rem; }
   .pastor-scenes { grid-template-columns: 1fr; gap: 32px; margin-top: 32px; }
   .pastor-scenes .pastor-filters { margin-top: 0; }
