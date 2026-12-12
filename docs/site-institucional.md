@@ -34,11 +34,15 @@ A ferramenta isolada em `tools/production-captures` usa Playwright 1.57.0 com Ch
 
 ## Quem está por trás da AuronForge
 
-O bloco de José Eduardo Marques integra a seção de apresentação da empresa, antes dos serviços. O texto em primeira pessoa conecta formação em Engenharia Eletrônica pelo IFSP, atuação como Engenheiro Full Stack, arquitetura de aplicações e liderança técnica à proposta da AuronForge. O responsável solicitou expressamente a substituição do título “Especialista em frontend” por “Engenheiro Full Stack”.
+A apresentação da equipe integra a seção da empresa, antes dos serviços, com blocos próprios para José Eduardo Marques e Bruna Pessuti. O texto em primeira pessoa conecta formação em Engenharia Eletrônica pelo IFSP, atuação como Engenheiro Full Stack, arquitetura de aplicações e liderança técnica à proposta da AuronForge. O responsável solicitou expressamente a substituição do título “Especialista em frontend” por “Engenheiro Full Stack”.
 
 A trajetória menciona projetos na Serasa, CCEE, Santander e Natura e a atuação atual no Itaú, conforme confirmação do responsável nesta sessão. A formulação apresenta experiências profissionais individuais e não anuncia essas empresas como clientes, parceiras ou apoiadoras da AuronForge. Não foram acrescentadas datas, cargos específicos nesses projetos ou métricas. O LinkedIn já presente no site continua como referência de trajetória.
 
 O responsável escolheu explicitamente a foto de fundo natural, `perfil.jpg`. O arquivo original foi preservado em `public/team/jose-eduardo-marques.jpg` (768 × 768; SHA-256 `d38939b03bc53c9c06398ecfb6910922b2c006e3ffacda9b0bdcbd4e04afb921`). A inspeção não encontrou metadados GPS. Moldura e fundo de apoio são feitos no CSS, sem editar a imagem.
+
+Bruna Pessuti foi incluída como integrante por solicitação expressa do responsável. O vínculo aponta para o perfil exato fornecido: https://www.linkedin.com/in/brunaaspessuti/. A busca localizou um trecho público desse mesmo perfil em https://br.linkedin.com/in/brunaaspessuti, com formação técnica em eletrônica pelo IFSP. O acesso direto ao perfil completo exigiu autenticação. Não foram usados perfis de homônimas, cargos atuais ou formação superior não confirmados. O título inicial é “Integrante da AuronForge”, enquanto a área específica solicitada ao responsável não é informada.
+
+Sem foto definida, o bloco usa as iniciais BP como composição tipográfica, não como retrato. O layout apresenta cabeçalho compartilhado de equipe, nomes com a mesma hierarquia e perfis alternados no desktop; no celular, imagem ou iniciais precedem o texto. A apresentação de José Eduardo foi preservada, com a qualificação Full Stack, sua trajetória e a foto escolhida.
 
 ## Capacidades e construção do PastorApp
 

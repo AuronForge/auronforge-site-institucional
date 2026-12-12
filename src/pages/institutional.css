@@ -213,7 +213,7 @@
 }
 
 /* A pessoa à frente da AuronForge. */
-.founder {
+.team-profile {
   display: grid;
   grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr);
   gap: 80px;
@@ -222,13 +222,13 @@
   padding-top: 80px;
   border-top: 1px solid var(--border);
 }
-.founder-portrait {
+.team-portrait {
   position: relative;
   isolation: isolate;
   max-width: 360px;
   margin: 0 0 18px 18px;
 }
-.founder-portrait::before {
+.team-portrait::before {
   content: '';
   position: absolute;
   z-index: -1;
@@ -237,33 +237,33 @@
   background: var(--gold);
   transform: rotate(-4deg);
 }
-.founder-portrait img {
+.team-portrait img {
   display: block;
   width: 100%;
   height: auto;
   border-radius: 12px;
 }
-.founder-copy h3 {
+.team-copy h4 {
   font-size: clamp(1.8rem, 3vw, 2.6rem);
   line-height: 1.15;
 }
-.founder-role {
+.team-role {
   margin-block: 18px 24px;
   color: #0b3a50;
   font-size: 1.125rem;
   font-weight: 500;
 }
-.founder-copy > p:not(.eyebrow):not(.founder-role) {
+.team-copy > p:not(.eyebrow):not(.team-role) {
   color: var(--muted);
   margin-bottom: 16px;
 }
-.founder-expertise {
+.team-expertise {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
   margin-block: 26px;
 }
-.founder-expertise li {
+.team-expertise li {
   padding: 7px 10px;
   border: 1px solid #c6dce7;
   border-radius: 4px;
@@ -271,7 +271,7 @@
   font-size: .75rem;
   line-height: 1.5;
 }
-.founder-link { display: inline-block; line-height: 1.7; padding-block: 8px; }
+.team-link { display: inline-block; line-height: 1.7; padding-block: 8px; }
 /* Capacidades e processo aplicados ao PastorApp. */
 .product-case-intro { margin-top: 24px; }
 .pastor-capabilities, .pastor-delivery {
@@ -333,18 +333,64 @@
 .pastor-ai-note > strong { font-size: 1rem; line-height: 1.6; }
 .pastor-ai-note > p { color: #c5e0ec; font-size: .9375rem; }
 @media (max-width: 1000px) {
-  .founder { gap: 40px; }
+  .team-profile { gap: 40px; }
   .pastor-capabilities > ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .pastor-delivery > ol { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .pastor-ai-note { grid-template-columns: 1fr; gap: 12px; }
 }
 @media (max-width: 600px) {
-  .founder { grid-template-columns: 1fr; gap: 44px; margin-top: 48px; padding-top: 48px; }
-  .founder-portrait { max-width: 280px; width: calc(100% - 18px); }
-  .founder-role { font-size: 1rem; }
+  .team-profile { grid-template-columns: 1fr; gap: 44px; margin-top: 48px; padding-top: 48px; }
+  .team-portrait { max-width: 280px; width: calc(100% - 18px); }
+  .team-role { font-size: 1rem; }
   .pastor-capabilities, .pastor-delivery { margin-top: 40px; padding-top: 32px; }
   .pastor-capabilities > ul, .pastor-delivery > ol { grid-template-columns: 1fr; gap: 28px; }
   .pastor-delivery-heading { grid-template-columns: 1fr; gap: 20px; }
   .pastor-ai-note { padding: 22px; }
   .delivery-number { margin-bottom: 12px; }
+}
+
+/* Apresentação da equipe. */
+.team-intro {
+  margin-top: 80px;
+  padding-top: 64px;
+  border-top: 1px solid var(--border);
+}
+.team-intro h3 {
+  font-size: clamp(1.8rem, 3vw, 2.6rem);
+  line-height: 1.2;
+}
+.team-profile {
+  margin-top: 48px;
+  padding-top: 0;
+  border-top: 0;
+}
+.team-profile + .team-profile {
+  margin-top: 64px;
+  padding-top: 64px;
+  border-top: 1px solid var(--border);
+}
+.team-copy h4 { margin: 0; }
+.team-monogram {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  aspect-ratio: 1;
+  border-radius: 12px;
+  background: #0b3a50;
+  color: #fff;
+  font-size: clamp(5rem, 9vw, 7rem);
+  font-weight: 600;
+  letter-spacing: -.07em;
+}
+.team-profile--bruna .team-portrait { grid-column: 2; grid-row: 1; justify-self: end; width: calc(100% - 18px); margin-right: 18px; }
+.team-profile--bruna .team-copy { grid-column: 1; grid-row: 1; }
+.team-profile--bruna .team-portrait::before { background: #00a6e2; }
+@media (max-width: 600px) {
+  .team-intro { margin-top: 48px; padding-top: 40px; }
+  .team-profile { margin-top: 32px; }
+  .team-profile + .team-profile { margin-top: 48px; padding-top: 40px; }
+  .team-profile--bruna .team-portrait, .team-profile--bruna .team-copy {
+    grid-column: auto;
+    grid-row: auto;
+  }
 }
