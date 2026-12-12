@@ -34,7 +34,9 @@ A ferramenta isolada em `tools/production-captures` usa Playwright 1.57.0 com Ch
 
 ## Quem está por trás da AuronForge
 
-O bloco de José Eduardo Marques integra a seção de apresentação da empresa, antes dos serviços. O texto em primeira pessoa conecta formação em Engenharia Eletrônica pelo IFSP, atuação em frontend, arquitetura de aplicações e liderança técnica à proposta da AuronForge. Esses dados profissionais já haviam sido fornecidos pelo responsável. O bloco usa o LinkedIn já presente no site, sem acrescentar vínculos empregatícios atuais, títulos acadêmicos ou números de experiência não confirmados nesta revisão.
+O bloco de José Eduardo Marques integra a seção de apresentação da empresa, antes dos serviços. O texto em primeira pessoa conecta formação em Engenharia Eletrônica pelo IFSP, atuação como Engenheiro Full Stack, arquitetura de aplicações e liderança técnica à proposta da AuronForge. O responsável solicitou expressamente a substituição do título “Especialista em frontend” por “Engenheiro Full Stack”.
+
+A trajetória menciona projetos na Serasa, CCEE, Santander e Natura e a atuação atual no Itaú, conforme confirmação do responsável nesta sessão. A formulação apresenta experiências profissionais individuais e não anuncia essas empresas como clientes, parceiras ou apoiadoras da AuronForge. Não foram acrescentadas datas, cargos específicos nesses projetos ou métricas. O LinkedIn já presente no site continua como referência de trajetória.
 
 O responsável escolheu explicitamente a foto de fundo natural, `perfil.jpg`. O arquivo original foi preservado em `public/team/jose-eduardo-marques.jpg` (768 × 768; SHA-256 `d38939b03bc53c9c06398ecfb6910922b2c006e3ffacda9b0bdcbd4e04afb921`). A inspeção não encontrou metadados GPS. Moldura e fundo de apoio são feitos no CSS, sem editar a imagem.
 
