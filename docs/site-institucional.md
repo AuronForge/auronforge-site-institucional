@@ -22,9 +22,13 @@ Abertura com dois caminhos de navegação de mesmo peso, apresentação da Auron
 
 ## Imagens
 
-Os logos vêm do pacote vetorial da marca. A imagem de compartilhamento foi composta no Figcraft. PastorApp e Praxis são apresentados por capturas reais de suas páginas públicas em produção, em 1440 × 960 px. A imagem do Cadastro Pastoral mostra apenas campos vazios, verificados antes da captura; não foram preenchidos nem enviados formulários. As capturas preservam o conteúdo do viewport inteiro e podem ser abertas em tamanho original a partir das molduras no site.
+Os logos vêm do pacote vetorial da marca. A imagem de compartilhamento foi composta no Figcraft. A seção do Cadastro Pastoral apresenta uma galeria de nove capturas fornecidas pelo responsável: participantes, filtros, detalhe, coordenação, histórico, autocadastro e acesso, incluindo versões para celular. Os PNGs originais são preservados em `public/captures/pastorapp`, sem cortes ou alteração do conteúdo; as duas capturas de página inteira foram omitidas para evitar repetição.
 
-`public/captures/manifest.json` registra a URL, o título, a data e as dimensões de cada captura. As imagens JPEG têm carregamento adiado, dimensões explícitas e descrição alternativa. Não usar imagens com dados reais de participantes, informações médicas ou contatos pessoais. As representações editoriais anteriores foram substituídas.
+A inspeção local identificou contas em `exemplo.test`, endereço “Rua Exemplo” e telefones sequenciais, indicando uma base de demonstração. As legendas deixam essa condição explícita. As telas públicas de acesso e autocadastro estão vazias. `public/captures/pastorapp/manifest.json` registra a origem, as dimensões e o SHA-256 dos arquivos, sem publicar o caminho privado do computador. Antes de substituir as imagens, revisar novamente os dados exibidos.
+
+A galeria abre na lista de participantes. Botões com estado pressionado permitem trocar as telas, sem rotação automática; a legenda anuncia a seleção. As imagens mantêm a proporção original dentro da moldura e podem ser abertas em tamanho original. Somente a tela selecionada é montada, com carregamento adiado e dimensões explícitas.
+
+Praxis é apresentada pela captura real de sua página pública, em 1440 × 960 px. `public/captures/manifest.json` registra URL, título, data e dimensões das duas capturas públicas automatizadas. O JPEG vazio do cadastro continua disponível como registro da captura pública anterior; a galeria agora usa os prints fornecidos.
 
 A ferramenta isolada em `tools/production-captures` usa Playwright 1.57.0 com Chromium. O workflow de captura usa Ubuntu 24.04 e executa somente em branches feature; pode ser acionado manualmente para atualizar as imagens. Sua automação bloqueia requisições que alteram estado e interrompe a captura se detectar preenchimento em campos de texto do cadastro. As dependências dessa ferramenta ficam separadas das dependências do site.
 

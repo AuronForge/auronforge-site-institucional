@@ -1,0 +1,71 @@
+{
+  "source": "Capturas fornecidas pelo responsavel pela AuronForge",
+  "reviewedOn": "2026-12-12",
+  "content": "Formularios vazios ou registros de demonstracao: exemplo.test, Rua Exemplo e telefones sequenciais.",
+  "modifications": "Nenhuma: arquivos PNG originais preservados.",
+  "images": [
+    {
+      "file": "01-login.png",
+      "bytes": 47897,
+      "width": 2880,
+      "height": 1800,
+      "sha256": "f760793f858a8181fa89e27c10b2979655d31fa3e0810b91455b653e140066ae"
+    },
+    {
+      "file": "01b-login-celular.png",
+      "bytes": 52211,
+      "width": 1170,
+      "height": 1992,
+      "sha256": "5bcf4ac54896bbd57d0d449bd14a1d1476e350c00e5a8d358be1ba11e713ed06"
+    },
+    {
+      "file": "02-autocadastro.png",
+      "bytes": 105672,
+      "width": 2880,
+      "height": 1800,
+      "sha256": "3c88a862641a40bc3a882418af1a94711beed589e8dbbb5a81d80575ac5954b6"
+    },
+    {
+      "file": "02c-autocadastro-celular.png",
+      "bytes": 109607,
+      "width": 1170,
+      "height": 1992,
+      "sha256": "bb16a28b74e1da90d1e7a55b950e7c142db4ceb3d261d6e4a076f103c3e80c4d"
+    },
+    {
+      "file": "03-lista-participantes.png",
+      "bytes": 241716,
+      "width": 2880,
+      "height": 1800,
+      "sha256": "77101a228dced86f4d3e1d11660a862474accc7efa9d6fbd2f48e273a31a2506"
+    },
+    {
+      "file": "03b-lista-filtros.png",
+      "bytes": 255845,
+      "width": 2880,
+      "height": 1800,
+      "sha256": "c9511084cad6f737a582b65a06660d6632fdd3d04f1344022a6e9fe491fd8046"
+    },
+    {
+      "file": "04-detalhe-participante.png",
+      "bytes": 145316,
+      "width": 2880,
+      "height": 1800,
+      "sha256": "bab111b81737082e3da07b699e4039fa897c26d89b8d4d393119fd6816353696"
+    },
+    {
+      "file": "05-admin-coordenadores.png",
+      "bytes": 100932,
+      "width": 2880,
+      "height": 1800,
+      "sha256": "91f2be3d1c343cad443b1a6664272c167fb17a19f3c033d8c9b68d6537a708d0"
+    },
+    {
+      "file": "06-historico-alteracoes.png",
+      "bytes": 221927,
+      "width": 2880,
+      "height": 1800,
+      "sha256": "0b4db7a33590fe5c511d152639cfcb91fc0ad6cc4613c3ec094c6ba7d9638277"
+    }
+  ]
+}

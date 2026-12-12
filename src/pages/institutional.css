@@ -113,3 +113,58 @@
     padding: 20px;
   }
 }
+
+/* Capturas fornecidas para a apresentação do PastorApp. */
+.pastor-gallery {
+  display: grid;
+  gap: 16px;
+  width: 100%;
+  min-width: 0;
+}
+.pastor-gallery .capture-stage {
+  display: flex;
+  aspect-ratio: 8 / 5;
+  background: #fff;
+}
+.pastor-gallery .capture-stage img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.pastor-gallery figcaption {
+  min-height: 112px;
+}
+.capture-selector {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  text-align: left;
+}
+.capture-selector button {
+  min-height: 44px;
+  padding: 9px 12px;
+  border: 1px solid #8aafbf;
+  border-radius: 4px;
+  background: #fff;
+  color: #0b3a50;
+  font: inherit;
+  font-size: .8125rem;
+  line-height: 1.4;
+  cursor: pointer;
+}
+.capture-selector button:hover {
+  border-color: #006b95;
+  background: #d8f1fc;
+}
+.capture-selector button[aria-pressed="true"] {
+  border-color: #0b3a50;
+  background: #0b3a50;
+  color: #fff;
+}
+.capture-selector button:focus-visible {
+  outline: 3px solid #006b95;
+  outline-offset: 3px;
+}
+@media (max-width: 600px) {
+  .pastor-gallery figcaption { min-height: 0; }
+}
