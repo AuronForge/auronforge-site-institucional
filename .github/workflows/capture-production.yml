@@ -1,0 +1,41 @@
+name: Capture public production pages
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - feature/evoluir-site-institucional-identidade-auronforge
+    paths:
+      - .github/workflows/capture-production.yml
+
+permissions:
+  contents: write
+
+jobs:
+  capture:
+    if: startsWith(github.ref, 'refs/heads/feature/')
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install isolated capture tool
+        run: npm install --prefix tools/production-captures --ignore-scripts --package-lock=false --no-audit --no-fund
+      - name: Install Chromium
+        working-directory: tools/production-captures
+        run: npx playwright install --with-deps chromium
+      - name: Capture public pages without submitting forms
+        run: node tools/production-captures/capture.mjs
+      - name: Commit only captured images and their provenance
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add public/captures
+          if ! git diff --cached --quiet; then
+            git commit -m "chore(site): capture public PastorApp and Praxis pages"
+            git push origin "HEAD:${GITHUB_REF_NAME}"
+          fi
