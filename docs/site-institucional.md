@@ -18,7 +18,7 @@ O endereço PastorApp corresponde a um cadastro operacional, não a uma página 
 
 ## Estrutura proposta
 
-Abertura com dois caminhos de navegação de mesmo peso, serviços, produto em uso, entrega Praxis, empresa, processo e contato. Títulos, descrições e hierarquia foram revistos para apresentar a empresa com clareza. Nenhum depoimento, cliente adicional ou indicador de resultado foi inventado. Números e depoimentos publicados pela Praxis não são reproduzidos como credenciais da AuronForge.
+Abertura com dois caminhos de navegação de mesmo peso, apresentação da AuronForge, serviços, produto em uso, entrega Praxis, processo e contato. A empresa aparece imediatamente após a abertura e também ocupa a primeira posição no menu. Títulos, descrições e hierarquia foram revistos para apresentar a empresa com clareza. Nenhum depoimento, cliente adicional ou indicador de resultado foi inventado. Números e depoimentos publicados pela Praxis não são reproduzidos como credenciais da AuronForge.
 
 ## Imagens
 
