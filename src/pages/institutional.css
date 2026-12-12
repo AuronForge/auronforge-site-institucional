@@ -382,11 +382,13 @@
   font-weight: 600;
   letter-spacing: -.07em;
 }
+.team-profile--bruna { grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr); }
 .team-profile--bruna .team-portrait { grid-column: 2; grid-row: 1; justify-self: end; width: calc(100% - 18px); margin-right: 18px; }
 .team-profile--bruna .team-copy { grid-column: 1; grid-row: 1; }
 .team-profile--bruna .team-portrait::before { background: #00a6e2; }
 @media (max-width: 600px) {
   .team-intro { margin-top: 48px; padding-top: 40px; }
+  .team-profile--bruna { grid-template-columns: 1fr; }
   .team-profile { margin-top: 32px; }
   .team-profile + .team-profile { margin-top: 48px; padding-top: 40px; }
   .team-profile--bruna .team-portrait, .team-profile--bruna .team-copy {
