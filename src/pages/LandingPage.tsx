@@ -1,235 +1,36 @@
-import AFHeader from '../shared/ui/organisms/AFHeader'
-import AFHeroSection from '../shared/ui/organisms/AFHeroSection'
-import AFAboutSection from '../shared/ui/organisms/AFAboutSection'
-import AFServicesSection from '../shared/ui/organisms/AFServicesSection'
-import AFProcessSection from '../shared/ui/organisms/AFProcessSection'
-import AFProjectsSection from '../shared/ui/organisms/AFProjectsSection'
-import AFContactSection from '../shared/ui/organisms/AFContactSection'
-import AFFooter from '../shared/ui/organisms/AFFooter'
+import { useEffect, useRef, useState } from 'react'
+import './institutional.css'
 
-// ========== MOCK DATA ==========
-
-const headerLinks = [
-  { label: 'Sobre', href: '#about' },
-  { label: 'Capacidades', href: '#services' },
-  { label: 'Metodologia', href: '#process' },
-  { label: 'Contatos', href: '#contact' },
-]
-
-const aboutCards = [
-  {
-    iconName: 'BoltOutlined',
-    title: 'Inovação Contínua',
-    description:
-      'Experimentamos e implementamos as tecnologias mais recentes para criar soluções que definem o futuro.',
-  },
-  {
-    iconName: 'Layers',
-    title: 'Engenharia de Excelência',
-    description:
-      'Desenvolvemos hardware e software com precisão técnica e atenção aos detalhes em cada projeto.',
-  },
-  {
-    iconName: 'Lightbulb',
-    title: 'Experiências Únicas',
-    description:
-      'Criamos soluções interativas que conectam tecnologia e pessoas de formas inovadoras e memoráveis.',
-  },
-]
-
+const email = 'auron.forge@gmail.com'
+const links = [{label:'Serviços',href:'#servicos'},{label:'Produtos',href:'#produtos'},{label:'Entregas',href:'#entregas'},{label:'A AuronForge',href:'#sobre'}]
 const services = [
-  {
-    categoryTag: 'Hardware',
-    title: 'Hardware & IoT',
-    description:
-      'Desenvolvimento de dispositivos IoT personalizados, prototipagem eletrônica, integração de sensores e conectividade para ambientes inteligentes.',
-    imageSrc: 'https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=800&h=400&fit=crop',
-    imageAlt: 'Hardware e IoT',
-  },
-  {
-    categoryTag: 'Embedded',
-    title: 'Sistemas Embarcados',
-    description:
-      'Firmware otimizado, sistemas em tempo real, microcontroladores e processadores dedicados para aplicações críticas e de alta performance.',
-    imageSrc: 'https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=800&h=400&fit=crop',
-    imageAlt: 'Sistemas embarcados',
-  },
-  {
-    categoryTag: 'Interactive',
-    title: 'Experiências Interativas',
-    description:
-      'Instalações interativas, interfaces tangíveis, realidade aumentada e projetos que combinam tecnologia com arte e design de experiência.',
-    imageSrc: 'https://images.unsplash.com/photo-1555255707-c07966088b7b?w=800&h=400&fit=crop',
-    imageAlt: 'Experiências interativas',
-  },
-  {
-    categoryTag: 'Software',
-    title: 'Software e Plataformas Web',
-    description:
-      'Desenvolvimento de aplicações web modernas, APIs robustas, dashboards de dados e plataformas escaláveis com arquitetura cloud-native.',
-    imageSrc: 'https://images.unsplash.com/photo-1521737604893-d14cc237f11d?w=800&h=400&fit=crop',
-    imageAlt: 'Software e plataformas web',
-  },
+  {name:'Software e plataformas web',icon:'M8 8 3 13l5 5m16-10 5 5-5 5M19 4l-6 22',text:'Aplicações, interfaces e integrações construídas a partir das necessidades do seu negócio.',items:['Sites institucionais e aplicações web','APIs, dashboards e integrações','Arquitetura de software e interfaces']},
+  {name:'Hardware e IoT',icon:'M9 9h14v14H9zM13 13h6v6h-6zM12 3v6m8-6v6M12 23v6m8-6v6M3 12h6m-6 8h6m14-8h6m-6 8h6',text:'Da prototipagem eletrônica à conexão entre dispositivos, sensores e sistemas.',items:['Prototipagem eletrônica','Integração de sensores','Conectividade para dispositivos']},
+  {name:'Sistemas embarcados',icon:'M5 5h22v22H5zM11 11h10v10H11zM1 10h4m-4 6h4m-4 6h4m22-12h4m-4 6h4m-4 6h4',text:'Software que aproxima o mundo digital do funcionamento de equipamentos e dispositivos.',items:['Firmware e microcontroladores','Integração de hardware e software','Provas de conceito']},
+  {name:'Experiências interativas',icon:'M16 3v6m0 14v6M3 16h6m14 0h6M7 7l4 4m10 10 4 4M7 25l4-4m10-10 4-4M16 11l5 5-5 5-5-5z',text:'Tecnologia e criatividade para dar forma a novas maneiras de conectar pessoas.',items:['Instalações interativas','Interfaces tangíveis','Prototipagem de experiências']},
 ]
-
 const steps = [
-  {
-    title: 'Descoberta',
-    description: 'Análise profunda de requisitos, contexto técnico e objetivos de negócio.',
-  },
-  {
-    title: 'Prototipagem',
-    description: 'Desenvolvimento rápido de provas de conceito e validação técnica.',
-  },
-  {
-    title: 'Desenvolvimento',
-    description: 'Engenharia de hardware e software com padrões de qualidade rigorosos.',
-  },
-  {
-    title: 'Entrega',
-    description: 'Implementação, testes, documentação e suporte técnico completo.',
-  },
+  {name:'Entender',text:'Começamos pelo contexto, pelo problema e pelo que realmente precisa ser resolvido.'},
+  {name:'Dar forma',text:'Definimos escopo, arquitetura e protótipos para orientar as decisões de construção.'},
+  {name:'Construir',text:'Desenvolvemos em ciclos, com colaboração, testes e espaço para ajustar o caminho.'},
+  {name:'Colocar em uso',text:'Organizamos a entrega, a documentação e os próximos passos de evolução.'},
 ]
-
-const projects = [
-  {
-    tag: 'Open Source',
-    title: 'Design System Core',
-    description:
-      'Comprehensive component library with accessibility-first approach and dark mode support.',
-    href: 'https://github.com/auronforge/ds-core',
-  },
-  {
-    tag: 'SaaS',
-    title: 'Analytics Dashboard',
-    description:
-      'Real-time data visualization platform with customizable widgets and advanced filtering.',
-    href: 'https://github.com/auronforge/analytics',
-  },
-  {
-    tag: 'Internal',
-    title: 'Build Pipeline',
-    description:
-      'Automated CI/CD orchestration for microservices deployment across cloud providers.',
-  },
-]
-
-const contacts = [
-  {
-    iconName: 'Email',
-    label: 'Email',
-    value: 'auron.forge@gmail.com',
-    href: 'mailto:auron.forge@gmail.com',
-  },
-  {
-    iconName: 'Phone',
-    label: 'Telefone',
-    value: '+55 11 97983-0357',
-    href: 'tel:+5511979830357',
-  },
-  {
-    iconName: 'GitHub',
-    label: 'GitHub',
-    value: 'Auronforge',
-    href: 'https://github.com/auronforge',
-  },
-  {
-    iconName: 'LinkedIn',
-    label: 'Localização',
-    value: 'Edu Marques',
-    href: 'https://www.linkedin.com/in/edu-marques29/',
-  },
-]
-
-const footerLinks: { label: string; href: string }[] = []
-
-const footerSocials = [
-  { iconName: 'GitHub', href: 'https://github.com/auronforge' },
-  { iconName: 'LinkedIn', href: 'https://linkedin.com' },
-  { iconName: 'Email', href: 'mailto:contato@auronforge.dev' },
-]
-
-const showProjectsSection = false
-
-const LandingPage = () => {
-  return (
-    <>
-      <a className="af-skip-link" href="#main">
-        Pular para o conteúdo
-      </a>
-      <div id="top" />
-
-      <header>
-        {/* HEADER */}
-        <AFHeader brandName="AuronForge" links={headerLinks} />
-      </header>
-
-      <main id="main">
-        {/* HERO SECTION */}
-        <AFHeroSection
-          title="AuronForge"
-          subtitle="Forjamos o futuro através da engenharia de hardware, IoT, sistemas embarcados e experiências interativas que transformam ideias em realidade tecnológica."
-          primaryCta={{ label: 'Iniciar Projeto', href: '#contact', endIconName: 'ArrowRight' }}
-          secondaryCta={{ label: 'Conhecer Soluções', href: '#services' }}
-        />
-
-        {/* ABOUT SECTION */}
-        <AFAboutSection
-          id="about"
-          kicker="Sobre Nós"
-          title="O que é a AuronForge"
-          subtitle="Somos um laboratório de tecnologia que atua na interseção entre engenharia de ponta, criatividade e inovação. Nascemos em 2025 com a paixão por criar soluções interativas e experiências inovadoras para nossos clientes, combinando hardware, IoT e software para materializar essa conexão. Nossa missão é desenvolver soluções tecnológicas avançadas que aceleram a transformação digital com impacto real."
-          cards={aboutCards}
-        />
-
-        {/* SERVICES SECTION */}
-        <AFServicesSection
-          id="services"
-          kicker="Nossas Capacidades"
-          title="Serviços e Soluções"
-          subtitle="Oferecemos um portfólio completo de serviços tecnológicos, desde hardware até software, integrando todas as camadas necessárias para projetos de alta complexidade."
-          services={services}
-        />
-
-        {/* PROCESS SECTION */}
-        <AFProcessSection
-          id="process"
-          kicker="Nossa Metodologia"
-          title="Como Trabalhamos"
-          subtitle="Aplicamos um processo iterativo e colaborativo que garante resultados de excelência do conceito até a entrega final."
-          steps={steps}
-        />
-
-        {/* PROJECTS SECTION */}
-        {showProjectsSection && (
-          <AFProjectsSection
-            id="projects"
-            kicker="Projetos"
-            title="Cases que falam por si"
-            subtitle="Produtos e plataformas que combinam design sofisticado e engenharia robusta."
-            projects={projects}
-          />
-        )}
-
-        {/* CONTACT SECTION */}
-        <AFContactSection
-          id="contact"
-          title="Colabore com nosso Lab"
-          subtitle="Vamos criar soluções com visão de produto, tecnologia e identidade! Acelere sua próxima entrega, em contato conosco."
-          contacts={contacts}
-        />
-      </main>
-
-      {/* FOOTER */}
-      <AFFooter
-        brandName="AuronForge"
-        brandDescription=""
-        links={footerLinks}
-        socials={footerSocials}
-        copyright="© 2026 AuronForge. Todos os direitos reservados."
-      />
-    </>
-  )
+function Brand(){return <img className="brand" src="/brand/auronforge-horizontal-dark.svg" width="530" height="106" alt="AuronForge" />}
+function Header(){
+  const [open,setOpen]=useState(false)
+  const trigger=useRef<HTMLButtonElement>(null)
+  useEffect(()=>{if(!open)return;const close=(e:KeyboardEvent)=>{if(e.key==='Escape'){setOpen(false);trigger.current?.focus()}};window.addEventListener('keydown',close);return()=>window.removeEventListener('keydown',close)},[open])
+  return <header className="header"><div className="wrap header-inner"><a href="#inicio" aria-label="AuronForge — início" onClick={()=>setOpen(false)}><Brand/></a><button className="menu-trigger" ref={trigger} type="button" aria-expanded={open} aria-controls="navigation" onClick={()=>setOpen(!open)}>{open?'Fechar':'Menu'} <span aria-hidden="true">{open?'×':'☰'}</span></button><nav id="navigation" className={open?'navigation is-open':'navigation'} aria-label="Navegação principal">{links.map(l=><a key={l.href} href={l.href} onClick={()=>setOpen(false)}>{l.label}</a>)}<a className="button gold small" href="#contato" onClick={()=>setOpen(false)}>Vamos conversar</a></nav></div></header>
 }
-
-export default LandingPage
+export default function LandingPage(){return <>
+  <a className="skip" href="#main">Pular para o conteúdo</a><Header/>
+  <main id="main" tabIndex={-1}>
+    <section className="hero dark" id="inicio" aria-labelledby="hero-title"><div className="wrap hero-grid"><div><p className="eyebrow">Engenharia. Criatividade. Propósito.</p><h1 id="hero-title">Ideias ganham forma.<br/><span>Tecnologia ganha propósito.</span></h1><p className="hero-description">Conectamos software, hardware e experiências interativas para construir soluções que fazem sentido no mundo real.</p><div className="actions"><a className="button gold" href="#servicos">Conhecer serviços</a><a className="button outline" href="#produtos">Explorar produtos</a></div></div><div className="forge" aria-hidden="true"><div className="blueprint"/><span className="forge-top">PRECISÃO PARA CONSTRUIR</span><img src="/brand/auronforge-symbol-color.svg" width="320" height="360" alt=""/><span className="forge-bottom">LIBERDADE PARA TRANSFORMAR</span></div></div><div className="wrap hero-foot"><p>Da primeira ideia à solução em uso.</p><span>Software <i/> Hardware <i/> Interação</span></div></section>
+    <section className="section light" id="servicos" aria-labelledby="services-title"><div className="wrap"><div className="heading"><div><p className="eyebrow">O que fazemos</p><h2 id="services-title">Conhecimento técnico.<br/>Possibilidades concretas.</h2></div><p>Serviços para tirar uma ideia do papel, conectar tecnologias ou evoluir uma solução existente.</p></div><div className="services">{services.map(s=><article className="service" key={s.name}><svg viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d={s.icon}/></svg><h3>{s.name}</h3><p>{s.text}</p><ul>{s.items.map(t=><li key={t}>{t}</li>)}</ul></article>)}</div><div className="note"><p>Seu desafio pode combinar mais de uma dessas áreas.</p><a className="text-link" href="#contato">Converse sobre seu projeto</a></div></div></section>
+    <section className="section petrol" id="produtos" aria-labelledby="products-title"><div className="wrap"><div className="heading"><div><p className="eyebrow">O que construímos</p><h2 id="products-title">Tecnologia que já<br/>faz parte da rotina.</h2></div><p>Além dos serviços, desenvolvemos produtos próprios para necessidades reais. Conheça uma solução que já está em uso.</p></div><article className="product"><div className="product-copy"><span className="tag">Produto em uso</span><h3>Sistema de<br/>Cadastro Pastoral</h3><p>Uma aplicação web para reunir informações de participantes e apoiar a organização da pastoral.</p><ul className="checks"><li>Autocadastro de participantes</li><li>Informações reunidas em um só lugar</li><li>Acesso para a coordenação</li></ul><a className="button gold" href={`mailto:${email}?subject=Apresenta%C3%A7%C3%A3o%20do%20Sistema%20de%20Cadastro%20Pastoral`}>Solicitar apresentação</a></div><div className="product-visual"><div className="product-mark" aria-hidden="true">P<span>+</span></div><p className="product-name">PastorApp</p><p>Mais organização.<br/>Mais espaço para cuidar das pessoas.</p><span className="product-address">pastorapp.com.br</span></div></article></div></section>
+    <section className="section light" id="entregas" aria-labelledby="work-title"><div className="wrap"><div className="heading"><div><p className="eyebrow">Uma entrega da AuronForge</p><h2 id="work-title">Uma presença digital<br/>para apresentar expertise.</h2></div><p>Projetos que dão forma à identidade e à atuação de cada negócio.</p></div><article className="case"><div className="praxis-visual" aria-hidden="true"><strong>PRAXIS</strong><p>Engenharia Clínica</p><div/><b>Engenharia Clínica<br/>de Excelência</b><small>Representação editorial do projeto</small></div><div className="case-copy"><span className="tag light-tag">Site institucional • Em produção</span><h3>Praxis Engenharia</h3><p>Site institucional que apresenta a atuação em engenharia clínica, os serviços e os canais de contato da empresa.</p><div className="case-tags"><span>Presença digital</span><span>Apresentação de serviços</span></div><a className="button blue" href="https://site-praxis-engenharia.vercel.app/" target="_blank" rel="noopener noreferrer">Visitar site<span className="sr-only"> da Praxis Engenharia (abre em nova aba)</span></a></div></article></div></section>
+    <section className="section light about" id="sobre" aria-labelledby="about-title"><div className="wrap about-grid"><div><p className="eyebrow">A AuronForge</p><h2 id="about-title">O cuidado de quem<br/>pensa e constrói.</h2></div><div><p className="lead">Somos um laboratório de tecnologia que aproxima engenharia e criatividade para transformar ideias em soluções.</p><p>Trabalhamos na conexão entre software, hardware e interação. O contexto orienta as escolhas: o problema vem primeiro; a tecnologia entra para dar forma à resposta.</p><div className="principles"><span>Engenharia</span><span>Confiança</span><span>Transformação</span></div></div></div></section>
+    <section className="section process" aria-labelledby="process-title"><div className="wrap"><p className="eyebrow">Como trabalhamos</p><h2 id="process-title">Clareza em cada etapa.</h2><div className="steps">{steps.map(s=><article key={s.name}><div className="step-line" aria-hidden="true"/><h3>{s.name}</h3><p>{s.text}</p></article>)}</div></div></section>
+    <section className="section dark contact" id="contato" aria-labelledby="contact-title"><div className="wrap contact-grid"><div><p className="eyebrow">Vamos conversar</p><h2 id="contact-title">Qual ideia vamos<br/><span>forjar juntos?</span></h2><p>Conte sobre seu projeto ou peça uma apresentação do Sistema de Cadastro Pastoral.</p></div><div className="contact-links"><a className="contact-email" href={`mailto:${email}`}>{email}</a><a href="tel:+5511979830357">+55 11 97983-0357</a><div><a href="https://github.com/AuronForge" target="_blank" rel="noopener noreferrer">GitHub<span className="sr-only"> (abre em nova aba)</span></a><a href="https://www.linkedin.com/in/edu-marques29/" target="_blank" rel="noopener noreferrer">LinkedIn do responsável<span className="sr-only"> (abre em nova aba)</span></a></div></div></div></section>
+  </main><footer className="footer dark"><div className="wrap footer-inner"><a href="#inicio" aria-label="AuronForge — início"><Brand/></a><p>© {new Date().getFullYear()} AuronForge. Todos os direitos reservados.</p><a href="#inicio">Voltar ao início</a></div></footer>
+</>}

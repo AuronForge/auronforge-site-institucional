@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://auronforge-site-institucional.vercel.app/sitemap.xml
