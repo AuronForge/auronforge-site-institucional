@@ -22,13 +22,13 @@ Abertura com dois caminhos de navegação de mesmo peso, apresentação da Auron
 
 ## Imagens
 
-Os logos vêm do pacote vetorial da marca. A imagem de compartilhamento foi composta no Figcraft. A seção do Cadastro Pastoral apresenta uma galeria de nove capturas fornecidas pelo responsável: participantes, filtros, detalhe, coordenação, histórico, autocadastro e acesso, incluindo versões para celular. Os PNGs originais são preservados em `public/captures/pastorapp`, sem cortes ou alteração do conteúdo; as duas capturas de página inteira foram omitidas para evitar repetição.
+Os logos vêm do pacote vetorial da marca. A imagem de compartilhamento foi composta no Figcraft.
 
-A inspeção local identificou contas em `exemplo.test`, endereço “Rua Exemplo” e telefones sequenciais, indicando uma base de demonstração. As legendas deixam essa condição explícita. As telas públicas de acesso e autocadastro estão vazias. `public/captures/pastorapp/manifest.json` registra a origem, as dimensões e o SHA-256 dos arquivos, sem publicar o caminho privado do computador. Antes de substituir as imagens, revisar novamente os dados exibidos.
+A apresentação do PastorApp segue uma composição de portfólio estática, inspirada no ritmo visual da referência https://julioferracini.design/work, sem reutilizar imagens ou marca do autor. Uma tela ampla de participantes é combinada com o autocadastro em uma moldura de celular. Dois blocos abaixo mostram detalhes do participante e filtros, com fundos de apoio, inclinações suaves e espaçamento assimétrico no desktop. No celular, os blocos ficam em uma coluna. Não há botões de seleção, carrossel, rotação automática ou interação necessária para ver os quatro prints. A ação comercial “Solicitar apresentação” é mantida.
 
-A galeria abre na lista de participantes. Botões com estado pressionado permitem trocar as telas, sem rotação automática; a legenda anuncia a seleção. As imagens mantêm a proporção original dentro da moldura e podem ser abertas em tamanho original. Somente a tela selecionada é montada, com carregamento adiado e dimensões explícitas.
+Os nove PNGs fornecidos permanecem preservados em `public/captures/pastorapp`; quatro são exibidos na composição atual. Os arquivos não foram editados: enquadramentos, sobreposições e inclinações são feitos apenas no CSS. A inspeção local identificou contas em `exemplo.test`, endereço “Rua Exemplo” e telefones sequenciais, indicando uma base de demonstração. A legenda identifica essa condição; o cadastro móvel está vazio. `public/captures/pastorapp/manifest.json` registra origem, dimensões e SHA-256 sem publicar caminhos privados do computador. Revisar os dados visíveis antes de substituir imagens.
 
-Praxis é apresentada pela captura real de sua página pública, em 1440 × 960 px. `public/captures/manifest.json` registra URL, título, data e dimensões das duas capturas públicas automatizadas. O JPEG vazio do cadastro continua disponível como registro da captura pública anterior; a galeria agora usa os prints fornecidos.
+Praxis é apresentada pela captura real de sua página pública, em 1440 × 960 px, sobre uma superfície clara com enquadramento inclinado. A ação “Visitar site” permanece junto à descrição. As molduras de navegador e os links para ampliar capturas foram retirados. `public/captures/manifest.json` mantém o registro das capturas públicas automatizadas. Todas as imagens têm dimensões explícitas, texto alternativo e carregamento adiado.
 
 A ferramenta isolada em `tools/production-captures` usa Playwright 1.57.0 com Chromium. O workflow de captura usa Ubuntu 24.04 e executa somente em branches feature; pode ser acionado manualmente para atualizar as imagens. Sua automação bloqueia requisições que alteram estado e interrompe a captura se detectar preenchimento em campos de texto do cadastro. As dependências dessa ferramenta ficam separadas das dependências do site.
 
@@ -51,10 +51,14 @@ A execução GitHub Actions 49025782499 confirmou build, lint, TypeScript e os t
 
 A revisão automática identificou e motivou duas correções: navegação a partir do menu móvel transfere o foco ao destino; o aviso de representação editorial da Praxis também é exposto aos leitores de tela. As correções de revisão ainda precisam passar pela execução de CI do seu próprio commit.
 
-### Evidências da galeria do PastorApp
+### Evidências da galeria anterior do PastorApp (substituída)
 
 No commit aca4cfe7, as execuções GitHub Actions 49038355416 (Feature Branch) e 49038359729 (PR to Develop) concluíram com sucesso; build, lint, TypeScript e testes existentes passaram. A implantação Vercel dpl_FQJ8cHqqMeiT87pECDJ47woBC2TK atingiu READY.
 
 Os arquivos HTML, JavaScript e CSS compilados dessa implantação foram obtidos pelo acesso autenticado da Vercel e servidos localmente com os mesmos recursos públicos para revisão em Chrome via Playwright. A galeria foi exercitada em larguras de 1440, 768, 390 e 320 px: seleção das nove imagens, carregamento dos arquivos, estados de seleção, vínculo para o arquivo original, acionamento por Enter e Espaço e ausência de transbordamento horizontal. Não houve erros de execução da página. As capturas da seção foram inspecionadas em desktop e celular. Essa verificação cobre a galeria; não substitui uma auditoria completa do site ou de acessibilidade. O serviço externo de fontes não estava disponível no executor local, que utilizou a fonte alternativa.
 
 Prévia revisada: https://auronforge-site-institucional-dz3vq6qtz-eduk29s-projects.vercel.app/
+
+### Apresentação estática de portfólio
+
+A composição estática substitui a galeria interativa a pedido do responsável. A validação deve conferir o carregamento dos quatro prints, o empilhamento no celular, ausência de transbordamento horizontal e preservação das ações comerciais. Os resultados da execução do commit atual ficam registrados na revisão do PR #12.

@@ -35,136 +35,179 @@
   }
 }
 
-/* Real production screenshots, preserved in full and openable at native size. */
-.product-visual {
-  min-height: 0;
-  padding: 32px;
-}
-.product-visual::before {
-  content: none;
-}
-.case-capture {
-  display: flex;
-  align-items: center;
-  padding: 32px;
-  background: #eaf0f7;
-}
-.capture-window {
-  width: 100%;
-  min-width: 0;
-  margin: 0;
-  overflow: hidden;
-  border: 1px solid #b8c2ce;
-  border-radius: 8px;
-  background: #ffffff;
-  box-shadow: 0 14px 36px #082a3a18;
-  text-align: left;
-}
-.capture-chrome {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  padding: 12px 14px;
-  border-bottom: 1px solid #d8dee6;
-  background: #f5f6f8;
-  color: #4b586a;
-  font-size: .75rem;
-}
-.capture-chrome > span:last-child {
-  min-width: 0;
-  overflow-wrap: anywhere;
-}
-.capture-dots {
-  display: flex;
-  gap: 5px;
-  flex-shrink: 0;
-}
-.capture-dots i {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: #8b98a8;
-}
-.capture-link {
+
+/* Portfólio: capturas reais em composições estáticas. */
+.product {
   display: block;
+  border: 0;
+  background: transparent;
 }
-.capture-link:focus-visible {
-  outline: 3px solid #006b95;
-  outline-offset: -3px;
+.product-copy {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 64px;
+  padding: 0 0 44px;
+  align-items: start;
 }
-.capture-window img {
+.product-copy h3 { margin-bottom: 0; }
+.product-description > p { color: #d5f1ff; }
+.product-description .checks { margin-block: 24px 30px; }
+.pastor-showcase { min-width: 0; }
+.pastor-showcase figure { margin: 0; }
+.pastor-composition {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  aspect-ratio: 1.85;
+  border-radius: 20px;
+  background: #d9eef1;
+}
+.pastor-composition::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  width: 72%;
+  aspect-ratio: 1;
+  right: -28%;
+  top: -52%;
+  border-radius: 50%;
+  background: #ffc400;
+}
+.pastor-composition::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  width: 70%;
+  aspect-ratio: 1;
+  left: -38%;
+  bottom: -95%;
+  border: 1px solid #7da7b1;
+  border-radius: 50%;
+}
+.pastor-desktop {
+  position: absolute;
+  width: 76%;
+  left: 3%;
+  top: 7%;
+  padding: 6px;
+  border: 1px solid #c5d6d9;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 24px 60px #082a3a26;
+  transform: rotate(-4deg);
+}
+.pastor-desktop img, .pastor-phone img,
+.pastor-scene-image img, .praxis-shot img {
   display: block;
   width: 100%;
   height: auto;
 }
-.capture-window figcaption {
-  padding: 14px;
-  border-top: 1px solid #d8dee6;
-  color: #4b586a;
-  font-size: .8125rem;
+.pastor-desktop img { border-radius: 6px; }
+.pastor-phone {
+  position: absolute;
+  z-index: 1;
+  width: 20%;
+  right: 5%;
+  top: 19%;
+  overflow: hidden;
+  border: 7px solid #101419;
+  border-radius: 26px;
+  background: #fff;
+  box-shadow: 0 24px 48px #082a3a4d;
+  transform: rotate(7deg);
+}
+.pastor-cover-label {
+  position: absolute;
+  right: 5%;
+  bottom: 6%;
+  color: #0b3a50;
+  font-size: clamp(.7rem, 1.3vw, 1.1rem);
+  font-weight: 600;
+  line-height: 1.5;
+  text-align: right;
+}
+.pastor-cover > figcaption {
+  padding-top: 14px;
+  color: #b4d8e7;
+  font-size: .75rem;
   line-height: 1.6;
 }
-.capture-window figcaption span {
-  display: block;
-  color: #006b95;
-}
-@media (max-width: 600px) {
-  .product-visual, .case-capture {
-    padding: 20px;
-  }
-}
-
-/* Capturas fornecidas para a apresentação do PastorApp. */
-.pastor-gallery {
+.pastor-scenes {
   display: grid;
-  gap: 16px;
-  width: 100%;
-  min-width: 0;
+  grid-template-columns: 1fr 1fr;
+  gap: 32px;
+  align-items: start;
+  margin-top: 44px;
 }
-.pastor-gallery .capture-stage {
-  display: flex;
-  aspect-ratio: 8 / 5;
-  background: #fff;
+.pastor-scenes .pastor-filters { margin-top: 64px; }
+.pastor-scene-image {
+  overflow: hidden;
+  padding: 32px 24px;
+  border-radius: 16px;
+  background: #dbeaf4;
 }
-.pastor-gallery .capture-stage img {
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
+.pastor-detail .pastor-scene-image { background: #f4e9c3; }
+.pastor-scene-image img {
+  border-radius: 5px;
+  box-shadow: 0 12px 28px #082a3a24;
 }
-.pastor-gallery figcaption {
-  min-height: 112px;
+.pastor-detail img { transform: rotate(-3deg); }
+.pastor-filters img { transform: rotate(3deg); }
+.pastor-scenes figcaption { padding-top: 20px; }
+.pastor-scenes figcaption strong {
+  display: block;
+  font-size: 1.25rem;
+  font-weight: 600;
+  letter-spacing: -.025em;
 }
-.capture-selector {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  text-align: left;
+.pastor-scenes figcaption span {
+  display: block;
+  margin-top: 8px;
+  font-size: .9375rem;
+  line-height: 1.6;
+  color: #c5e0ec;
 }
-.capture-selector button {
-  min-height: 44px;
-  padding: 9px 12px;
-  border: 1px solid #8aafbf;
-  border-radius: 4px;
-  background: #fff;
-  color: #0b3a50;
-  font: inherit;
-  font-size: .8125rem;
-  line-height: 1.4;
-  cursor: pointer;
+.case {
+  grid-template-columns: 1.2fr .8fr;
+  align-items: center;
+  gap: 48px;
+  border: 0;
+  background: transparent;
 }
-.capture-selector button:hover {
-  border-color: #006b95;
-  background: #d8f1fc;
+.case-capture {
+  overflow: hidden;
+  padding: 48px 30px 28px;
+  border-radius: 18px;
+  background: #dce7ef;
 }
-.capture-selector button[aria-pressed="true"] {
-  border-color: #0b3a50;
-  background: #0b3a50;
-  color: #fff;
+.praxis-shot { margin: 0; }
+.praxis-shot img {
+  border-radius: 6px;
+  box-shadow: 0 20px 32px #17324529;
+  transform: rotate(-4deg);
 }
-.capture-selector button:focus-visible {
-  outline: 3px solid #006b95;
-  outline-offset: 3px;
+.praxis-shot figcaption {
+  margin-top: 36px;
+  color: #4b586a;
+  font-size: .75rem;
+}
+.case-copy { padding: 0; }
+@media (max-width: 900px) {
+  .product-copy { gap: 32px; }
+  .pastor-scenes { gap: 24px; }
+  .case { grid-template-columns: 1fr; gap: 32px; }
 }
 @media (max-width: 600px) {
-  .pastor-gallery figcaption { min-height: 0; }
+  .product-copy { grid-template-columns: 1fr; gap: 24px; padding-bottom: 32px; }
+  .product-copy h3 { margin-top: 20px; }
+  .pastor-composition { aspect-ratio: 1.16; border-radius: 12px; }
+  .pastor-desktop { width: 93%; left: -8%; top: 15%; padding: 3px; border-radius: 7px; }
+  .pastor-phone { width: 30%; right: 5%; top: 23%; border-width: 4px; border-radius: 15px; }
+  .pastor-cover-label { right: 6%; bottom: 7%; font-size: .7rem; }
+  .pastor-scenes { grid-template-columns: 1fr; gap: 32px; margin-top: 32px; }
+  .pastor-scenes .pastor-filters { margin-top: 0; }
+  .pastor-scene-image { padding: 28px 20px; border-radius: 12px; }
+  .pastor-scenes figcaption { padding-top: 16px; }
+  .pastor-scenes figcaption strong { font-size: 1.125rem; }
+  .case-capture { padding: 32px 20px 24px; border-radius: 12px; }
 }
