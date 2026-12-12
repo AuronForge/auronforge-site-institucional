@@ -22,7 +22,11 @@ Abertura com dois caminhos de navegação de mesmo peso, apresentação da Auron
 
 ## Imagens
 
-Os logos vêm do pacote vetorial da marca. A imagem de compartilhamento foi composta no Figcraft. As apresentações visuais de PastorApp e Praxis são editoriais, não capturas de tela; a representação da Praxis é identificada dessa forma. Capturas reais podem substituí-las após preparação e validação. Não usar imagens com dados de participantes, informações médicas ou contatos pessoais. A página pública do PastorApp foi apenas lida; nenhum cadastro foi enviado.
+Os logos vêm do pacote vetorial da marca. A imagem de compartilhamento foi composta no Figcraft. PastorApp e Praxis são apresentados por capturas reais de suas páginas públicas em produção, em 1440 × 960 px. A imagem do Cadastro Pastoral mostra apenas campos vazios, verificados antes da captura; não foram preenchidos nem enviados formulários. As capturas preservam o conteúdo do viewport inteiro e podem ser abertas em tamanho original a partir das molduras no site.
+
+`public/captures/manifest.json` registra a URL, o título, a data e as dimensões de cada captura. As imagens JPEG têm carregamento adiado, dimensões explícitas e descrição alternativa. Não usar imagens com dados reais de participantes, informações médicas ou contatos pessoais. As representações editoriais anteriores foram substituídas.
+
+A ferramenta isolada em `tools/production-captures` usa Playwright 1.57.0 com Chromium. O workflow de captura usa Ubuntu 24.04 e executa somente em branches feature; pode ser acionado manualmente para atualizar as imagens. Sua automação bloqueia requisições que alteram estado e interrompe a captura se detectar preenchimento em campos de texto do cadastro. As dependências dessa ferramenta ficam separadas das dependências do site.
 
 ## Identidade e comportamento
 

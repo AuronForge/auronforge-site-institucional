@@ -34,3 +34,82 @@
     }
   }
 }
+
+/* Real production screenshots, preserved in full and openable at native size. */
+.product-visual {
+  min-height: 0;
+  padding: 32px;
+}
+.product-visual::before {
+  content: none;
+}
+.case-capture {
+  display: flex;
+  align-items: center;
+  padding: 32px;
+  background: #eaf0f7;
+}
+.capture-window {
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+  overflow: hidden;
+  border: 1px solid #b8c2ce;
+  border-radius: 8px;
+  background: #ffffff;
+  box-shadow: 0 14px 36px #082a3a18;
+  text-align: left;
+}
+.capture-chrome {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 14px;
+  border-bottom: 1px solid #d8dee6;
+  background: #f5f6f8;
+  color: #4b586a;
+  font-size: .75rem;
+}
+.capture-chrome > span:last-child {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.capture-dots {
+  display: flex;
+  gap: 5px;
+  flex-shrink: 0;
+}
+.capture-dots i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #8b98a8;
+}
+.capture-link {
+  display: block;
+}
+.capture-link:focus-visible {
+  outline: 3px solid #006b95;
+  outline-offset: -3px;
+}
+.capture-window img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.capture-window figcaption {
+  padding: 14px;
+  border-top: 1px solid #d8dee6;
+  color: #4b586a;
+  font-size: .8125rem;
+  line-height: 1.6;
+}
+.capture-window figcaption span {
+  display: block;
+  color: #006b95;
+}
+@media (max-width: 600px) {
+  .product-visual, .case-capture {
+    padding: 20px;
+  }
+}
