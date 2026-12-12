@@ -211,3 +211,140 @@
   .pastor-scenes figcaption strong { font-size: 1.125rem; }
   .case-capture { padding: 32px 20px 24px; border-radius: 12px; }
 }
+
+/* A pessoa à frente da AuronForge. */
+.founder {
+  display: grid;
+  grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr);
+  gap: 80px;
+  align-items: center;
+  margin-top: 80px;
+  padding-top: 80px;
+  border-top: 1px solid var(--border);
+}
+.founder-portrait {
+  position: relative;
+  isolation: isolate;
+  max-width: 360px;
+  margin: 0 0 18px 18px;
+}
+.founder-portrait::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 22px 8px -18px -18px;
+  border-radius: 16px;
+  background: var(--gold);
+  transform: rotate(-4deg);
+}
+.founder-portrait img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 12px;
+}
+.founder-copy h3 {
+  font-size: clamp(1.8rem, 3vw, 2.6rem);
+  line-height: 1.15;
+}
+.founder-role {
+  margin-block: 18px 24px;
+  color: #0b3a50;
+  font-size: 1.125rem;
+  font-weight: 500;
+}
+.founder-copy > p:not(.eyebrow):not(.founder-role) {
+  color: var(--muted);
+  margin-bottom: 16px;
+}
+.founder-expertise {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-block: 26px;
+}
+.founder-expertise li {
+  padding: 7px 10px;
+  border: 1px solid #c6dce7;
+  border-radius: 4px;
+  color: #0b3a50;
+  font-size: .75rem;
+  line-height: 1.5;
+}
+.founder-link { display: inline-block; line-height: 1.7; padding-block: 8px; }
+/* Capacidades e processo aplicados ao PastorApp. */
+.product-case-intro { margin-top: 24px; }
+.pastor-capabilities, .pastor-delivery {
+  margin-top: 64px;
+  padding-top: 48px;
+  border-top: 1px solid #35718b;
+}
+.pastor-capabilities h4, .pastor-delivery h4 {
+  margin: 0;
+  font-size: clamp(1.5rem, 2.5vw, 2rem);
+  line-height: 1.2;
+  letter-spacing: -.035em;
+}
+.pastor-capabilities > ul {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 32px 40px;
+  margin-top: 36px;
+}
+.pastor-capabilities h5, .pastor-delivery h5 {
+  margin: 0 0 12px;
+  font-size: 1.0625rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+.pastor-capabilities li p, .pastor-delivery li p {
+  color: #c5e0ec;
+  font-size: .9375rem;
+}
+.pastor-delivery-heading {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 48px;
+  align-items: end;
+}
+.pastor-delivery-heading > p { color: #c5e0ec; }
+.pastor-delivery > ol {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 32px;
+  padding: 0;
+  margin: 40px 0 32px;
+  list-style: none;
+}
+.delivery-number {
+  display: block;
+  margin-bottom: 20px;
+  font-size: .8125rem;
+  color: #71d1f6;
+}
+.pastor-ai-note {
+  display: grid;
+  grid-template-columns: .6fr 1.4fr;
+  gap: 36px;
+  padding: 28px 32px;
+  border-left: 3px solid var(--gold);
+  background: #082a3a;
+}
+.pastor-ai-note > strong { font-size: 1rem; line-height: 1.6; }
+.pastor-ai-note > p { color: #c5e0ec; font-size: .9375rem; }
+@media (max-width: 1000px) {
+  .founder { gap: 40px; }
+  .pastor-capabilities > ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .pastor-delivery > ol { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .pastor-ai-note { grid-template-columns: 1fr; gap: 12px; }
+}
+@media (max-width: 600px) {
+  .founder { grid-template-columns: 1fr; gap: 44px; margin-top: 48px; padding-top: 48px; }
+  .founder-portrait { max-width: 280px; width: calc(100% - 18px); }
+  .founder-role { font-size: 1rem; }
+  .pastor-capabilities, .pastor-delivery { margin-top: 40px; padding-top: 32px; }
+  .pastor-capabilities > ul, .pastor-delivery > ol { grid-template-columns: 1fr; gap: 28px; }
+  .pastor-delivery-heading { grid-template-columns: 1fr; gap: 20px; }
+  .pastor-ai-note { padding: 22px; }
+  .delivery-number { margin-bottom: 12px; }
+}

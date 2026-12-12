@@ -24,13 +24,27 @@ Abertura com dois caminhos de navegação de mesmo peso, apresentação da Auron
 
 Os logos vêm do pacote vetorial da marca. A imagem de compartilhamento foi composta no Figcraft.
 
-A apresentação do PastorApp segue uma composição de portfólio estática, inspirada no ritmo visual da referência https://julioferracini.design/work, sem reutilizar imagens ou marca do autor. Uma tela ampla de participantes é combinada com o autocadastro em uma moldura de celular. Dois blocos abaixo mostram detalhes do participante e filtros, com fundos de apoio, inclinações suaves e espaçamento assimétrico no desktop. No celular, os blocos ficam em uma coluna. Não há botões de seleção, carrossel, rotação automática ou interação necessária para ver os quatro prints. A ação comercial “Solicitar apresentação” é mantida.
+A apresentação do PastorApp segue uma composição de portfólio estática, inspirada no ritmo visual da referência https://julioferracini.design/work, sem reutilizar imagens ou marca do autor. Uma tela ampla de participantes é combinada com o autocadastro em uma moldura de celular. Dois blocos abaixo mostram detalhes do participante e filtros, com fundos de apoio, inclinações suaves e espaçamento assimétrico no desktop. No celular, os blocos ficam em uma coluna. Não há botões de seleção, carrossel, rotação automática ou interação necessária para ver os quatro prints. O botão “Solicitar apresentação” foi removido; o contato institucional permanece no fim da página.
 
 Os nove PNGs fornecidos permanecem preservados em `public/captures/pastorapp`; quatro são exibidos na composição atual. Os arquivos não foram editados: enquadramentos, sobreposições e inclinações são feitos apenas no CSS. A inspeção local identificou contas em `exemplo.test`, endereço “Rua Exemplo” e telefones sequenciais, indicando uma base de demonstração. A legenda identifica essa condição; o cadastro móvel está vazio. `public/captures/pastorapp/manifest.json` registra origem, dimensões e SHA-256 sem publicar caminhos privados do computador. Revisar os dados visíveis antes de substituir imagens.
 
 Praxis é apresentada pela captura real de sua página pública, em 1440 × 960 px, sobre uma superfície clara com enquadramento inclinado. A ação “Visitar site” permanece junto à descrição. As molduras de navegador e os links para ampliar capturas foram retirados. `public/captures/manifest.json` mantém o registro das capturas públicas automatizadas. Todas as imagens têm dimensões explícitas, texto alternativo e carregamento adiado.
 
 A ferramenta isolada em `tools/production-captures` usa Playwright 1.57.0 com Chromium. O workflow de captura usa Ubuntu 24.04 e executa somente em branches feature; pode ser acionado manualmente para atualizar as imagens. Sua automação bloqueia requisições que alteram estado e interrompe a captura se detectar preenchimento em campos de texto do cadastro. As dependências dessa ferramenta ficam separadas das dependências do site.
+
+## Quem está por trás da AuronForge
+
+O bloco de José Eduardo Marques integra a seção de apresentação da empresa, antes dos serviços. O texto em primeira pessoa conecta formação em Engenharia Eletrônica pelo IFSP, atuação em frontend, arquitetura de aplicações e liderança técnica à proposta da AuronForge. Esses dados profissionais já haviam sido fornecidos pelo responsável. O bloco usa o LinkedIn já presente no site, sem acrescentar vínculos empregatícios atuais, títulos acadêmicos ou números de experiência não confirmados nesta revisão.
+
+O responsável escolheu explicitamente a foto de fundo natural, `perfil.jpg`. O arquivo original foi preservado em `public/team/jose-eduardo-marques.jpg` (768 × 768; SHA-256 `d38939b03bc53c9c06398ecfb6910922b2c006e3ffacda9b0bdcbd4e04afb921`). A inspeção não encontrou metadados GPS. Moldura e fundo de apoio são feitos no CSS, sem editar a imagem.
+
+## Capacidades e construção do PastorApp
+
+A pedido do responsável, a seção documenta as capacidades entregues: autocadastro responsivo; consulta, edição, inativação e reativação de participantes; busca, filtros, paginação e ordenação; autenticação e gestão de contas da coordenação; aviso e aceite de privacidade e cadastro de responsável para menores; histórico de alterações.
+
+A seleção se apoia nos prints fornecidos e nas jornadas implementadas descritas pelo README atual do repositório E2E: https://github.com/AuronForge/sistema-cadastro-pastoral-e2e. As evidências de infraestrutura e automação de entrega estão em https://github.com/AuronForge/sistema-cadastro-pastoral-infra. Os READMEs iniciais de frontend e backend ainda apresentam escopo previsto e não foram tratados isoladamente como prova de entrega. Não são anunciadas capacidades futuras de encontros, música ou gestão financeira, nem uma certificação de privacidade.
+
+O case mostra quatro etapas: Discovery, Refinamento, System Design e Delivery. O responsável confirmou nesta sessão o uso de IA, agentes de IA e MCPs como apoio ao trabalho. O texto descreve a conexão entre contexto, ferramentas, documentação, implementação e verificações, mantendo a responsabilidade por decisões e revisão com a engenharia. Não há alegações de autonomia total, ganhos de produtividade ou métricas sem evidência. O botão de solicitar apresentação foi removido, assim como essa sugestão no texto de contato.
 
 ## Identidade e comportamento
 
