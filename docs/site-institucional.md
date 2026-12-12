@@ -35,3 +35,10 @@ Menu móvel de divulgação não modal, fechamento por Escape e retorno de foco 
 O acesso de rede do executor local não resolveu os hosts GitHub e npm. O código publicado foi lido pelo conector GitHub. A instalação local falhou por ENOTFOUND no registro de pacotes, impedindo build, testes e lint locais. As evidências de compilação e de verificação em navegador devem ser registradas a partir da prévia remota antes de aprovação para produção.
 
 O conteúdo de origem foi lido da main publicada. Na inspeção, develop estava dois commits atrás de main, sem alterações próprias à frente. Uma proposta com base na versão publicada deve deixar essa diferença explícita na revisão. Nenhuma promoção para produção é parte da validação da prévia.
+
+
+### Evidências da primeira prévia
+
+A execução GitHub Actions 49025782499 confirmou build, lint, TypeScript e os testes existentes. A implantação Vercel dpl_CiFj84Lnr6pbu7uWMAFnwiAZ6ioU atingiu READY. Os testes existentes exercitam os tokens do tema; a cobertura numérica não representa a nova página ou seu menu. A revisão visual e os testes de interação no navegador permanecem pendentes: a prévia direcionou o navegador à autenticação Vercel.
+
+A revisão automática identificou e motivou duas correções: navegação a partir do menu móvel transfere o foco ao destino; o aviso de representação editorial da Praxis também é exposto aos leitores de tela. As correções de revisão ainda precisam passar pela execução de CI do seu próprio commit.
