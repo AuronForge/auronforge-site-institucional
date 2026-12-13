@@ -64,7 +64,7 @@ Hero e contato em carvão, projetos em petróleo, conteúdo em superfícies clar
 
 Menu móvel de divulgação não modal, fechamento por Escape e retorno de foco ao acionador; âncoras fecham o menu. Link para pular ao conteúdo, uma única heading h1, nomes acessíveis de links externos, foco visível e redução de movimento conforme preferência do visitante. Isso descreve a implementação e não equivale a uma certificação de acessibilidade.
 
-O contato institucional usa https://www.linkedin.com/company/auronforge com o rótulo “LinkedIn da AuronForge”. E-mail e LinkedIn têm ícones SVG decorativos dentro dos links, sem nomes duplicados para leitores de tela. O e-mail usa `mailto:auron.forge@gmail.com?subject=Contato%20com%20a%20AuronForge`, com assunto preenchido ao abrir o aplicativo de e-mail configurado pelo visitante. A navegação de teclado e o foco visível continuam no próprio link. Os links individuais da equipe continuam associados às respectivas trajetórias profissionais.
+O contato institucional usa https://www.linkedin.com/company/auronforge com o rótulo “LinkedIn da AuronForge”. E-mail, telefone, GitHub e LinkedIn têm ícones SVG decorativos dentro dos links, com o mesmo tamanho e estilo de traço, sem nomes duplicados para leitores de tela. O telefone mantém `tel:+5511979830357` e o GitHub aponta para https://github.com/AuronForge. O e-mail usa `mailto:auron.forge@gmail.com?subject=Contato%20com%20a%20AuronForge`, com assunto preenchido ao abrir o aplicativo de e-mail configurado pelo visitante. A navegação de teclado e o foco visível continuam no próprio link. Os links individuais da equipe continuam associados às respectivas trajetórias profissionais.
 
 ## Validação e publicação
 
