@@ -1,0 +1,24 @@
+[
+  {
+    "file": "cadastro-pastoral.jpg",
+    "url": "https://pastorapp.com.br/",
+    "title": "PastorApp",
+    "viewport": {
+      "width": 1440,
+      "height": 960
+    },
+    "capturedAt": "2026-12-12T22:48:05.805Z",
+    "submitted": false
+  },
+  {
+    "file": "praxis-engenharia.jpg",
+    "url": "https://site-praxis-engenharia.vercel.app/",
+    "title": "Praxis Engenharia Clínica",
+    "viewport": {
+      "width": 1440,
+      "height": 960
+    },
+    "capturedAt": "2026-12-12T22:48:06.592Z",
+    "submitted": false
+  }
+]

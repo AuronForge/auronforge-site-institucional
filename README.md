@@ -1,73 +1,40 @@
-# React + TypeScript + Vite
+# AuronForge — Site institucional
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Site da **AuronForge** para apresentar serviços, produtos e entregas. Implementação em React 19, TypeScript e Vite, com publicação na Vercel.
 
-Currently, two official plugins are available:
+## Conteúdo
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+- Serviços de software, hardware/IoT, sistemas embarcados e experiências interativas.
+- Sistema de Cadastro Pastoral: produto em uso, apresentado conforme confirmação do responsável.
+- Praxis Engenharia: entrega de site institucional, com link para a aplicação pública.
+- Apresentação da empresa, processo de trabalho e contatos.
 
-## React Compiler
+Serviços e produtos recebem ações de entrada e seções de destaque próprias. O Design System não integra a vitrine pública de produtos nesta versão.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Desenvolvimento
 
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```sh
+npm ci
+npm run dev
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
-
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```sh
+npm run build
+npm run typecheck
+npm run lint
+npm run test:coverage
 ```
+
+## Estrutura
+
+- `src/pages/LandingPage.tsx`: conteúdo institucional e navegação responsiva.
+- `src/pages/institutional.css`: estilos e aplicação da identidade visual.
+- `public/brand/`: logos vetoriais, favicons e imagem de compartilhamento.
+- `src/shared/`: componentes preexistentes preservados; não são importados pela nova página.
+- `docs/site-institucional.md`: decisões de conteúdo, fontes e limites da proposta.
+
+O site usa navegação por âncoras, contato por e-mail e telefone e acesso externo à entrega Praxis. Não recebe cadastros nem armazena dados de visitantes. O formulário de cadastro do PastorApp permanece em seu próprio domínio.
+
+A publicação de prévia deve ser validada antes da promoção para o endereço de produção. O fluxo de branches e os workflows existentes foram preservados.
+
+**Empresa:** AuronForge. **Engenheiro responsável:** José Eduardo Marques.
