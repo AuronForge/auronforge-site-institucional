@@ -44,7 +44,7 @@ Bruna Pessuti foi incluída como sócia por confirmação expressa do responsáv
 
 O responsável confirmou suas contribuições como sócia: resolução de problemas, conhecimentos de eletrônica, liderança técnica, manutenção e supervisão das entregas. O título e os três grupos de áreas de atuação refletem essas informações. Não é atribuída formação de engenheira, graduação concluída em Gestão Hospitalar ou papel de cofundadora. A Práxis e o Hospital Cruz Azul são apresentados como parte da trajetória individual.
 
-Sem foto definida, o bloco usa as iniciais BP como composição tipográfica, não como retrato. O layout apresenta cabeçalho compartilhado de equipe, nomes com a mesma hierarquia e perfis alternados no desktop; no celular, imagem ou iniciais precedem o texto. A apresentação de José Eduardo foi preservada, com a qualificação Full Stack, sua trajetória e a foto escolhida.
+O responsável indicou a foto original de Bruna, preservada em `public/team/bruna-pessuti.jpg` (400 × 400; SHA-256 `9257a990cba0cf8bf19aa725864a6a51496af9f263c3a88c9d39d556dce1e493`). A inspeção não encontrou metadados GPS. A foto substitui a composição tipográfica BP e mantém o enquadramento original, com moldura de apoio azul feita em CSS. O layout apresenta cabeçalho compartilhado de equipe, nomes com a mesma hierarquia e perfis alternados no desktop; no celular, a foto precede o texto. A apresentação de José Eduardo foi preservada, com a qualificação Full Stack, sua trajetória e a foto escolhida.
 
 ## Capacidades e construção do PastorApp
 
