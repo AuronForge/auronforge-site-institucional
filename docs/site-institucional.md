@@ -56,7 +56,7 @@ O resumo do PastorApp contém uma descrição e três destaques: autocadastro e 
 
 A seleção se apoia nos prints fornecidos e nas jornadas implementadas descritas pelo README E2E: https://github.com/AuronForge/sistema-cadastro-pastoral-e2e. As evidências de infraestrutura e automação estão em https://github.com/AuronForge/sistema-cadastro-pastoral-infra. Não são anunciadas capacidades futuras de encontros, música ou gestão financeira, nem uma certificação de privacidade.
 
-Discovery, refinamento, System Design e delivery com apoio de IA, agentes de IA e MCPs foram resumidos em uma nota na seção geral “Como trabalhamos”, atribuída especificamente ao PastorApp. As decisões e a revisão continuam descritas como responsabilidade humana. O processo não cria um segundo case longo nem afirma que a Praxis foi construída com o mesmo uso de IA, algo não confirmado. O botão de solicitar apresentação continua removido.
+Discovery, refinamento, System Design e delivery com apoio de IA, agentes de IA e MCPs aparecem no item “Criar com IA”, dentro da mesma lista de “Como trabalhamos” e atribuídos especificamente ao PastorApp. O banner separado foi removido. A lista agora tem cinco itens, com a mesma hierarquia visual. As decisões e a revisão continuam descritas como responsabilidade humana. O processo não cria um segundo case longo nem afirma que a Praxis foi construída com o mesmo uso de IA, algo não confirmado. O botão de solicitar apresentação continua removido.
 
 ## Identidade e comportamento
 
@@ -64,7 +64,7 @@ Hero e contato em carvão, projetos em petróleo, conteúdo em superfícies clar
 
 Menu móvel de divulgação não modal, fechamento por Escape e retorno de foco ao acionador; âncoras fecham o menu. Link para pular ao conteúdo, uma única heading h1, nomes acessíveis de links externos, foco visível e redução de movimento conforme preferência do visitante. Isso descreve a implementação e não equivale a uma certificação de acessibilidade.
 
-O contato institucional usa https://www.linkedin.com/company/auronforge com o rótulo “LinkedIn da AuronForge”. Os links individuais da equipe continuam associados às respectivas trajetórias profissionais.
+O contato institucional usa https://www.linkedin.com/company/auronforge com o rótulo “LinkedIn da AuronForge”. E-mail e LinkedIn têm ícones SVG decorativos dentro dos links, sem nomes duplicados para leitores de tela. O e-mail usa `mailto:auron.forge@gmail.com?subject=Contato%20com%20a%20AuronForge`, com assunto preenchido ao abrir o aplicativo de e-mail configurado pelo visitante. A navegação de teclado e o foco visível continuam no próprio link. Os links individuais da equipe continuam associados às respectivas trajetórias profissionais.
 
 ## Validação e publicação
 
