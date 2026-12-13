@@ -7,7 +7,7 @@ const emailHref = `mailto:${email}?subject=${encodeURIComponent('Contato com a A
 const links = [{label:'A AuronForge',href:'#sobre'},{label:'Serviços',href:'#servicos'},{label:'Projetos',href:'#projetos'}]
 const services = [
   {name:'Software e plataformas web',icon:'M8 8 3 13l5 5m16-10 5 5-5 5M19 4l-6 22',text:'Aplicações, interfaces e integrações construídas a partir das necessidades do seu negócio.',items:['Sites institucionais e aplicações web','APIs, dashboards e integrações','Arquitetura de software e interfaces']},
-  {name:'Hardware e IoT',icon:'M9 9h14v14H9zM13 13h6v6h-6zM12 3v6m8-6v6M12 23v6m8-6v6M3 12h6m-6 8h6m14-8h6m-6 8h6',text:'Da prototipagem eletrônica à conexão entre dispositivos, sensores e sistemas.',items:['Prototipagem eletrônica','Integração de sensores','Conectividade para dispositivos']},
+  {name:'Hardware e IoT',icon:'M9 9h14v14H9zM13 13h6v6h-6zM12 3v6m8-6v6M12 23v6m8-6v6M3 12h6m-6 8h6m14-8h6m-6 8h6',text:'Da prototipagem eletrônica à conexão entre dispositivos, sensores e sistemas.',items:['Prototipagem eletrônica','Integração de sensores','Conectividade para dispositivos','Impressão 3D para prototipagem — em breve']},
   {name:'Sistemas embarcados',icon:'M5 5h22v22H5zM11 11h10v10H11zM1 10h4m-4 6h4m-4 6h4m22-12h4m-4 6h4m-4 6h4',text:'Software que aproxima o mundo digital do funcionamento de equipamentos e dispositivos.',items:['Firmware e microcontroladores','Integração de hardware e software','Provas de conceito']},
   {name:'Experiências interativas',icon:'M16 3v6m0 14v6M3 16h6m14 0h6M7 7l4 4m10 10 4 4M7 25l4-4m10-10 4-4M16 11l5 5-5 5-5-5z',text:'Tecnologia e criatividade para dar forma a novas maneiras de conectar pessoas.',items:['Instalações interativas','Interfaces tangíveis','Prototipagem de experiências']},
 ]

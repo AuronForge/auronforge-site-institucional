@@ -9,6 +9,7 @@ Apresentar a AuronForge como empresa e dar o mesmo destaque aos serviços e aos 
 | Item | Origem e decisão |
 | --- | --- |
 | Quatro frentes de serviço | Apresentação existente no site público: software/web, hardware/IoT, embarcados e experiências interativas |
+| Impressão 3D | Capacidade futura autorizada pelo responsável; aparece como “Impressão 3D para prototipagem — em breve” na lista de Hardware e IoT, sem nova seção ou anúncio de disponibilidade imediata |
 | Cadastro Pastoral | Usuário confirmou que é produto em produção; página pública em https://pastorapp.com.br/ foi observada sem preenchimento ou envio |
 | Praxis Engenharia | Usuário confirmou a entrega; site público https://site-praxis-engenharia.vercel.app/ foi observado |
 | Produtos futuros | Design System e projetos fictícios não são anunciados como produtos disponíveis |
