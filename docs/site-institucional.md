@@ -12,23 +12,25 @@ Apresentar a AuronForge como empresa e dar o mesmo destaque aos serviços e aos 
 | Cadastro Pastoral | Usuário confirmou que é produto em produção; página pública em https://pastorapp.com.br/ foi observada sem preenchimento ou envio |
 | Praxis Engenharia | Usuário confirmou a entrega; site público https://site-praxis-engenharia.vercel.app/ foi observado |
 | Produtos futuros | Design System e projetos fictícios não são anunciados como produtos disponíveis |
-| Contatos | E-mail, telefone, GitHub e LinkedIn do responsável preservados a partir da seção de contato do site existente |
+| Contatos | E-mail, telefone e GitHub preservados; LinkedIn institucional atualizado para https://www.linkedin.com/company/auronforge conforme solicitação do responsável |
 
-O endereço PastorApp corresponde a um cadastro operacional, não a uma página comercial. A ação do produto é “Solicitar apresentação”, com abertura do cliente de e-mail. O site da Praxis é uma entrega da AuronForge, não um produto próprio.
+O endereço PastorApp corresponde a um cadastro operacional, não a uma página comercial; a apresentação não possui botão de solicitar apresentação nem direciona o visitante ao formulário de produção. O site da Praxis é uma entrega para cliente, não um produto próprio.
 
 ## Estrutura proposta
 
-Abertura com dois caminhos de navegação de mesmo peso, apresentação da AuronForge, serviços, produto em uso, entrega Praxis, processo e contato. A empresa aparece imediatamente após a abertura e também ocupa a primeira posição no menu. Títulos, descrições e hierarquia foram revistos para apresentar a empresa com clareza. Nenhum depoimento, cliente adicional ou indicador de resultado foi inventado. Números e depoimentos publicados pela Praxis não são reproduzidos como credenciais da AuronForge.
+Abertura com dois caminhos de navegação de mesmo peso, apresentação da AuronForge e da equipe, serviços, projetos em produção, processo e contato. A empresa aparece imediatamente após a abertura e ocupa a primeira posição no menu. “Projetos” reúne PastorApp e Praxis Engenharia em uma única seção, com a mesma hierarquia de título, área de imagem, descrição curta e três destaques por projeto. A seção usa duas colunas no desktop e uma no celular. A navegação e a chamada da abertura usam `#projetos`; os identificadores `#produtos` e `#entregas` continuam nos respectivos blocos para preservar âncoras existentes.
+
+O objetivo da revisão é evitar que a extensão ou a ênfase visual do PastorApp sugira superioridade em relação à Praxis. As etiquetas distinguem produto próprio e site para cliente, com a mesma aparência. Não foram inventados depoimentos ou indicadores. Números e depoimentos da página da Praxis não são reproduzidos como credenciais da AuronForge.
 
 ## Imagens
 
 Os logos vêm do pacote vetorial da marca. A imagem de compartilhamento foi composta no Figcraft.
 
-A apresentação do PastorApp segue uma composição de portfólio estática, inspirada no ritmo visual da referência https://julioferracini.design/work, sem reutilizar imagens ou marca do autor. Uma tela ampla de participantes é combinada com o autocadastro em uma moldura de celular. Dois blocos abaixo mostram detalhes do participante e filtros, com fundos de apoio, inclinações suaves e espaçamento assimétrico no desktop. No celular, os blocos ficam em uma coluna. Não há botões de seleção, carrossel, rotação automática ou interação necessária para ver os quatro prints. O botão “Solicitar apresentação” foi removido; o contato institucional permanece no fim da página.
+Os projetos seguem uma apresentação estática inspirada no portfólio fornecido como referência, https://julioferracini.design/work, sem reutilizar imagens ou a marca do autor. Ambos têm uma área visual com proporção 8:5, legenda discreta e o mesmo espaço editorial.
 
-Os nove PNGs fornecidos permanecem preservados em `public/captures/pastorapp`; quatro são exibidos na composição atual. Os arquivos não foram editados: enquadramentos, sobreposições e inclinações são feitos apenas no CSS. A inspeção local identificou contas em `exemplo.test`, endereço “Rua Exemplo” e telefones sequenciais, indicando uma base de demonstração. A legenda identifica essa condição; o cadastro móvel está vazio. `public/captures/pastorapp/manifest.json` registra origem, dimensões e SHA-256 sem publicar caminhos privados do computador. Revisar os dados visíveis antes de substituir imagens.
+O PastorApp usa somente a composição de participantes no computador com o autocadastro no celular. As duas telas adicionais de detalhe e filtros foram retiradas da apresentação, assim como o case longo de capacidades e etapas. Os nove PNGs originais continuam preservados em `public/captures/pastorapp`; dois são exibidos. A legenda identifica os dados de demonstração, observados como contas em `exemplo.test`, endereço de exemplo e telefones sequenciais. O cadastro móvel está vazio. `public/captures/pastorapp/manifest.json` registra origem, dimensões e SHA-256 sem caminhos privados.
 
-Praxis é apresentada pela captura real de sua página pública, em 1440 × 960 px, sobre uma superfície clara com enquadramento inclinado. A ação “Visitar site” permanece junto à descrição. As molduras de navegador e os links para ampliar capturas foram retirados. `public/captures/manifest.json` mantém o registro das capturas públicas automatizadas. Todas as imagens têm dimensões explícitas, texto alternativo e carregamento adiado.
+Praxis usa a captura real da página pública, em 1440 × 960 px, com enquadramento inclinado sobre uma superfície clara. Sua ação de visitar o site é um link textual. Não há carrossel, botões de seleção ou cliques necessários para visualizar os projetos. Os arquivos não foram editados; enquadramentos e sobreposições são feitos no CSS. Todas as imagens têm dimensões explícitas, texto alternativo e carregamento adiado. `public/captures/manifest.json` mantém o registro das capturas automatizadas.
 
 A ferramenta isolada em `tools/production-captures` usa Playwright 1.57.0 com Chromium. O workflow de captura usa Ubuntu 24.04 e executa somente em branches feature; pode ser acionado manualmente para atualizar as imagens. Sua automação bloqueia requisições que alteram estado e interrompe a captura se detectar preenchimento em campos de texto do cadastro. As dependências dessa ferramenta ficam separadas das dependências do site.
 
@@ -44,23 +46,25 @@ Bruna Pessuti foi incluída como sócia por confirmação expressa do responsáv
 
 A trajetória segue o mesmo padrão do perfil de José Eduardo: empresas anteriores agrupadas em um parágrafo e atuação atual ao final, com os nomes em destaque. Conforme a atualização fornecida pelo responsável, Bruna atuou na Praxis Engenharia e na Fenotipo e atualmente atua na CalibraMed. O texto anterior que apresentava a Práxis como empregadora atual foi substituído. Não se atribui um cargo específico na CalibraMed.
 
-O responsável confirmou suas contribuições como sócia: resolução de problemas, conhecimentos de eletrônica, liderança técnica, manutenção e supervisão das entregas. O título e os três grupos de áreas de atuação refletem essas informações. Não é atribuída formação de engenheira, graduação concluída em Gestão Hospitalar ou papel de cofundadora. As empresas são apresentadas como parte da trajetória individual.
+O responsável confirmou suas contribuições como sócia: resolução de problemas, conhecimentos de eletrônica, liderança técnica, manutenção e supervisão das entregas. O título visível é “Técnica em Eletrônica e Engenharia Clínica”, conforme solicitação do responsável, acompanhado por liderança técnica e supervisão de entregas. A relação de sócia permanece no texto da contribuição à AuronForge. Os três grupos de áreas de atuação refletem essas informações. Não é atribuída formação de engenheira, graduação concluída em Gestão Hospitalar ou papel de cofundadora. As empresas são apresentadas como parte da trajetória individual.
 
 O responsável indicou a foto original de Bruna, preservada em `public/team/bruna-pessuti.jpg` (400 × 400; SHA-256 `9257a990cba0cf8bf19aa725864a6a51496af9f263c3a88c9d39d556dce1e493`). A inspeção não encontrou metadados GPS. A foto substitui a composição tipográfica BP e mantém o enquadramento original, com moldura de apoio azul feita em CSS. O layout apresenta cabeçalho compartilhado de equipe, nomes com a mesma hierarquia e perfis alternados no desktop; no celular, a foto precede o texto. A apresentação de José Eduardo foi preservada, com a qualificação Full Stack, sua trajetória e a foto escolhida.
 
 ## Capacidades e construção do PastorApp
 
-A pedido do responsável, a seção documenta as capacidades entregues: autocadastro responsivo; consulta, edição, inativação e reativação de participantes; busca, filtros, paginação e ordenação; autenticação e gestão de contas da coordenação; aviso e aceite de privacidade e cadastro de responsável para menores; histórico de alterações.
+O resumo do PastorApp contém uma descrição e três destaques: autocadastro e acesso da coordenação; gestão de participantes com busca e filtros; privacidade no cadastro e histórico de alterações. As capacidades detalhadas permanecem como referência de escopo do projeto, sem ocupar uma seção extensa no site.
 
-A seleção se apoia nos prints fornecidos e nas jornadas implementadas descritas pelo README atual do repositório E2E: https://github.com/AuronForge/sistema-cadastro-pastoral-e2e. As evidências de infraestrutura e automação de entrega estão em https://github.com/AuronForge/sistema-cadastro-pastoral-infra. Os READMEs iniciais de frontend e backend ainda apresentam escopo previsto e não foram tratados isoladamente como prova de entrega. Não são anunciadas capacidades futuras de encontros, música ou gestão financeira, nem uma certificação de privacidade.
+A seleção se apoia nos prints fornecidos e nas jornadas implementadas descritas pelo README E2E: https://github.com/AuronForge/sistema-cadastro-pastoral-e2e. As evidências de infraestrutura e automação estão em https://github.com/AuronForge/sistema-cadastro-pastoral-infra. Não são anunciadas capacidades futuras de encontros, música ou gestão financeira, nem uma certificação de privacidade.
 
-O case mostra quatro etapas: Discovery, Refinamento, System Design e Delivery. O responsável confirmou nesta sessão o uso de IA, agentes de IA e MCPs como apoio ao trabalho. O texto descreve a conexão entre contexto, ferramentas, documentação, implementação e verificações, mantendo a responsabilidade por decisões e revisão com a engenharia. Não há alegações de autonomia total, ganhos de produtividade ou métricas sem evidência. O botão de solicitar apresentação foi removido, assim como essa sugestão no texto de contato.
+Discovery, refinamento, System Design e delivery com apoio de IA, agentes de IA e MCPs foram resumidos em uma nota na seção geral “Como trabalhamos”, atribuída especificamente ao PastorApp. As decisões e a revisão continuam descritas como responsabilidade humana. O processo não cria um segundo case longo nem afirma que a Praxis foi construída com o mesmo uso de IA, algo não confirmado. O botão de solicitar apresentação continua removido.
 
 ## Identidade e comportamento
 
-Hero e contato em carvão, produto em petróleo, conteúdo em superfícies claras. Azul profundo com branco para botões claros; amarelo com carvão para destaques. A página mantém estilos próprios, sem carregar os antigos estilos globais, Bootstrap ou o provedor MUI na entrada. As dependências e os componentes preexistentes não foram removidos ou atualizados.
+Hero e contato em carvão, projetos em petróleo, conteúdo em superfícies claras. Azul profundo com branco para botões claros; amarelo com carvão para destaques. A página mantém estilos próprios, sem carregar os antigos estilos globais, Bootstrap ou o provedor MUI na entrada. As dependências e os componentes preexistentes não foram removidos ou atualizados.
 
 Menu móvel de divulgação não modal, fechamento por Escape e retorno de foco ao acionador; âncoras fecham o menu. Link para pular ao conteúdo, uma única heading h1, nomes acessíveis de links externos, foco visível e redução de movimento conforme preferência do visitante. Isso descreve a implementação e não equivale a uma certificação de acessibilidade.
+
+O contato institucional usa https://www.linkedin.com/company/auronforge com o rótulo “LinkedIn da AuronForge”. Os links individuais da equipe continuam associados às respectivas trajetórias profissionais.
 
 ## Validação e publicação
 
