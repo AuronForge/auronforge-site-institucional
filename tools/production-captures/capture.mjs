@@ -7,6 +7,8 @@ const browser=await chromium.launch({headless:true});
 const manifest=[];
 try {
   for (const target of [
+    {name:'auronforge-design-system',url:'https://auronforge-design-system.vercel.app/',heading:/ecossistema AuronForge/i},
+    {name:'auronforge-ai-hub',url:'https://auronforge-ai-hub-site.vercel.app/',heading:/Ferramentas de IA/i},
     {name:'cadastro-pastoral',url:'https://pastorapp.com.br/',heading:/Cadastro da Pastoral/i},
     {name:'praxis-engenharia',url:'https://site-praxis-engenharia.vercel.app/',heading:/Engenharia Cl.nica/i}
   ]) {

@@ -20,5 +20,27 @@
     },
     "capturedAt": "2026-12-12T22:48:06.592Z",
     "submitted": false
+  },
+  {
+    "file": "auronforge-design-system.jpg",
+    "url": "https://auronforge-design-system.vercel.app/",
+    "title": "AuronForge Design System",
+    "viewport": {
+      "width": 1440,
+      "height": 960
+    },
+    "capturedAt": "2026-12-31T14:34:15.972Z",
+    "submitted": false
+  },
+  {
+    "file": "auronforge-ai-hub.jpg",
+    "url": "https://auronforge-ai-hub-site.vercel.app/",
+    "title": "AuronForge AI Hub — Ferramentas, Capacidades e Documentação",
+    "viewport": {
+      "width": 1440,
+      "height": 960
+    },
+    "capturedAt": "2026-12-31T14:43:50.831Z",
+    "submitted": false
   }
 ]

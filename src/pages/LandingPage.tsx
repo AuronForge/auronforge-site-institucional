@@ -482,18 +482,15 @@ export default function LandingPage() {
       >
         <SectionHeader
           layout="split"
-          eyebrow="O que já entregamos"
+          eyebrow="Portfólio AuronForge"
           headingId="projects-title"
           title={
             <>
-              Projetos que já
-              <br />
-              fazem parte da rotina.
+              Projetos em produção
+              <br />e em breve.
             </>
           }
-          aside={
-            <p>Produtos próprios e projetos para clientes, construídos para necessidades reais.</p>
-          }
+          aside={<p>Produtos próprios, projetos para clientes e iniciativas em desenvolvimento.</p>}
         />
         <div className="project-grid">
           <article className="project-item" id="produtos" aria-labelledby="pastor-title">
@@ -514,7 +511,7 @@ export default function LandingPage() {
           </article>
           <article className="project-item" id="entregas" aria-labelledby="praxis-title">
             <figure className="project-cover">
-              <div className="project-art project-art--praxis">
+              <div className="project-art project-art--site">
                 <img
                   src="/captures/praxis-engenharia.jpg"
                   width="1440"
@@ -548,6 +545,90 @@ export default function LandingPage() {
               Visitar site <span aria-hidden="true">↗</span>
               <span className="sr-only"> da Praxis Engenharia (abre em nova aba)</span>
             </a>
+          </article>
+          <article className="project-item" aria-labelledby="design-system-title">
+            <figure className="project-cover">
+              <div className="project-art project-art--site">
+                <img
+                  src="/captures/auronforge-design-system.jpg"
+                  width="1440"
+                  height="960"
+                  loading="lazy"
+                  decoding="async"
+                  alt="Página inicial da documentação do AuronForge Design System."
+                />
+              </div>
+              <figcaption>Documentação · Página em produção.</figcaption>
+            </figure>
+            <Badge tone="petrol" className="project-kind">
+              Produto próprio · Em produção
+            </Badge>
+            <h3 id="design-system-title">AuronForge Design System</h3>
+            <p className="project-description">
+              Biblioteca de componentes e estilos que usamos neste site para manter a identidade
+              visual da AuronForge em cada página.
+            </p>
+            <BulletList className="project-highlights" aria-label="Destaques do Design System">
+              <li>Componentes React com TypeScript</li>
+              <li>Paleta de cores e escala tipográfica</li>
+              <li>Guias de uso e exemplos no Storybook</li>
+            </BulletList>
+            <div className="project-links">
+              <a
+                className="project-link"
+                href="https://auronforge-design-system.vercel.app/"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Visitar site <span aria-hidden="true">↗</span>
+                <span className="sr-only"> do AuronForge Design System (abre em nova aba)</span>
+              </a>
+              <a
+                className="project-link"
+                href="https://github.com/AuronForge/auronforge-design-system"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Ver no GitHub <span aria-hidden="true">↗</span>
+                <span className="sr-only"> (AuronForge Design System, abre em nova aba)</span>
+              </a>
+            </div>
+          </article>
+          <article className="project-item" aria-labelledby="ai-hub-title">
+            <figure className="project-cover">
+              <div className="project-art project-art--site">
+                <img
+                  src="/captures/auronforge-ai-hub.jpg"
+                  width="1440"
+                  height="960"
+                  loading="lazy"
+                  decoding="async"
+                  alt="Página inicial do AuronForge AI Hub."
+                />
+              </div>
+              <figcaption>Prévia do site oficial.</figcaption>
+            </figure>
+            <Badge tone="petrol" className="project-kind">
+              Em breve
+            </Badge>
+            <h3 id="ai-hub-title">AuronForge AI Hub</h3>
+            <p className="project-description">
+              Uma iniciativa da AuronForge para explorar como a inteligência artificial pode apoiar
+              tarefas do dia a dia e o desenvolvimento de software.
+            </p>
+            <BulletList className="project-highlights" aria-label="Capacidades do AI Hub">
+              <li>
+                <strong>Meta-Harness:</strong> Roteamento inteligente, Quality Gate e calibração
+                automática.
+              </li>
+              <li>
+                <strong>Squad híbrida:</strong> 16 papéis configuráveis e cinco playbooks.
+              </li>
+              <li>
+                <strong>Plataforma de publicação:</strong> Curadoria, compartilhamento seguro e
+                artefatos de IA.
+              </li>
+            </BulletList>
           </article>
         </div>
       </Section>
