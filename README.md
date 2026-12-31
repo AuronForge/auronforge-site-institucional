@@ -9,7 +9,7 @@ Site da **AuronForge** para apresentar serviços, produtos e entregas. Implement
 - Praxis Engenharia: entrega de site institucional, com link para a aplicação pública.
 - Apresentação da empresa, processo de trabalho e contatos.
 
-Serviços e produtos recebem ações de entrada e seções de destaque próprias. O Design System não integra a vitrine pública de produtos nesta versão.
+Serviços e produtos recebem ações de entrada e seções de destaque próprias. A seção de projetos inclui o [AuronForge Design System](https://auronforge-design-system.vercel.app/) e seu [repositório no GitHub](https://github.com/AuronForge/auronforge-design-system).
 
 ## Desenvolvimento
 
@@ -48,7 +48,7 @@ O ponto de reversão anterior à adoção do Design System é o commit `fb17c2f`
 - `src/shared/`: componentes e tema da implementação anterior, exercitados pelas suítes Jest. MUI e Emotion sustentam esse código. A entrada da landing page usa o Design System, e o Bootstrap foi removido dos manifestos.
 - `docs/site-institucional.md`: decisões de conteúdo, fontes e limites da proposta.
 
-O site usa navegação por âncoras, contato por e-mail e telefone e acesso externo à entrega Praxis. Não recebe cadastros nem armazena dados de visitantes. O formulário de cadastro do PastorApp permanece em seu próprio domínio.
+O site usa navegação por âncoras, contato por e-mail e telefone e links para a Praxis Engenharia, a documentação do Design System e o GitHub. Não recebe cadastros nem armazena dados de visitantes. O formulário de cadastro do PastorApp permanece em seu próprio domínio.
 
 A publicação de prévia deve ser validada antes da promoção para o endereço de produção. O fluxo de branches e os workflows existentes foram preservados.
 
