@@ -6,20 +6,20 @@ Apresentar a AuronForge como empresa e dar o mesmo destaque aos serviços e aos 
 
 ## Conteúdo confirmado
 
-| Item | Origem e decisão |
-| --- | --- |
-| Quatro frentes de serviço | Apresentação existente no site público: software/web, hardware/IoT, embarcados e experiências interativas |
-| Impressão 3D | Capacidade futura autorizada pelo responsável; aparece como “Impressão 3D para prototipagem — em breve” na lista de Hardware e IoT, sem nova seção ou anúncio de disponibilidade imediata |
-| Cadastro Pastoral | Usuário confirmou que é produto em produção; página pública em https://pastorapp.com.br/ foi observada sem preenchimento ou envio |
-| Praxis Engenharia | Usuário confirmou a entrega; site público https://site-praxis-engenharia.vercel.app/ foi observado |
-| Produtos futuros | Design System e projetos fictícios não são anunciados como produtos disponíveis |
-| Contatos | E-mail, telefone e GitHub preservados; LinkedIn institucional atualizado para https://www.linkedin.com/company/auronforge conforme solicitação do responsável |
+| Item                      | Origem e decisão                                                                                                                                                                          |
+| ------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Quatro frentes de serviço | Apresentação existente no site público: software/web, hardware/IoT, embarcados e experiências interativas                                                                                 |
+| Impressão 3D              | Capacidade futura autorizada pelo responsável; aparece como “Impressão 3D para prototipagem — em breve” na lista de Hardware e IoT, sem nova seção ou anúncio de disponibilidade imediata |
+| Cadastro Pastoral         | Usuário confirmou que é produto em produção; página pública em https://pastorapp.com.br/ foi observada sem preenchimento ou envio                                                         |
+| Praxis Engenharia         | Usuário confirmou a entrega; site público https://site-praxis-engenharia.vercel.app/ foi observado                                                                                        |
+| AuronForge Design System  | Biblioteca usada no site, com links para a documentação pública e o repositório no GitHub                                                                                                 |
+| Contatos                  | E-mail, telefone e GitHub preservados; LinkedIn institucional atualizado para https://www.linkedin.com/company/auronforge conforme solicitação do responsável                             |
 
 O endereço PastorApp corresponde a um cadastro operacional, não a uma página comercial; a apresentação não possui botão de solicitar apresentação nem direciona o visitante ao formulário de produção. O site da Praxis é uma entrega para cliente, não um produto próprio.
 
 ## Estrutura proposta
 
-Abertura com dois caminhos de navegação de mesmo peso, apresentação da AuronForge e da equipe, serviços, projetos em produção, processo e contato. A empresa aparece imediatamente após a abertura e ocupa a primeira posição no menu. “Projetos” reúne PastorApp e Praxis Engenharia em uma única seção, com a mesma hierarquia de título, área de imagem, descrição curta e três destaques por projeto. A seção usa duas colunas no desktop e uma no celular. A navegação e a chamada da abertura usam `#projetos`; os identificadores `#produtos` e `#entregas` continuam nos respectivos blocos para preservar âncoras existentes.
+Abertura com dois caminhos de navegação de mesmo peso, apresentação da AuronForge e da equipe, serviços, projetos em produção, processo e contato. A empresa aparece imediatamente após a abertura e ocupa a primeira posição no menu. “Projetos” reúne PastorApp, Praxis Engenharia e AuronForge Design System em uma única seção, com a mesma hierarquia de título, área de imagem, descrição curta e três destaques por projeto. A seção usa três colunas acima de 1000 px e uma nas demais larguras. A navegação e a chamada da abertura usam `#projetos`; os identificadores `#produtos` e `#entregas` continuam nos respectivos blocos para preservar âncoras existentes.
 
 O objetivo da revisão é evitar que a extensão ou a ênfase visual do PastorApp sugira superioridade em relação à Praxis. As etiquetas distinguem produto próprio e site para cliente, com a mesma aparência. Não foram inventados depoimentos ou indicadores. Números e depoimentos da página da Praxis não são reproduzidos como credenciais da AuronForge.
 
@@ -27,11 +27,11 @@ O objetivo da revisão é evitar que a extensão ou a ênfase visual do PastorAp
 
 Os logos vêm do pacote vetorial da marca. A imagem de compartilhamento foi composta no Figcraft.
 
-Os projetos seguem uma apresentação estática inspirada no portfólio fornecido como referência, https://julioferracini.design/work, sem reutilizar imagens ou a marca do autor. Ambos têm uma área visual com proporção 8:5, legenda discreta e o mesmo espaço editorial.
+Os projetos seguem uma apresentação estática inspirada no portfólio fornecido como referência, https://julioferracini.design/work, sem reutilizar imagens ou a marca do autor. Os quatro projetos ocupam uma grade 2 × 2 em telas largas e uma coluna em telas estreitas. Cada item tem uma área visual com proporção 8:5 e uma legenda.
 
 O PastorApp usa somente a composição de participantes no computador com o autocadastro no celular. As duas telas adicionais de detalhe e filtros foram retiradas da apresentação, assim como o case longo de capacidades e etapas. Os nove PNGs originais continuam preservados em `public/captures/pastorapp`; dois são exibidos. A legenda identifica os dados de demonstração, observados como contas em `exemplo.test`, endereço de exemplo e telefones sequenciais. O cadastro móvel está vazio. `public/captures/pastorapp/manifest.json` registra origem, dimensões e SHA-256 sem caminhos privados.
 
-Praxis usa a captura real da página pública, em 1440 × 960 px, com enquadramento inclinado sobre uma superfície clara. Sua ação de visitar o site é um link textual. Não há carrossel, botões de seleção ou cliques necessários para visualizar os projetos. Os arquivos não foram editados; enquadramentos e sobreposições são feitos no CSS. Todas as imagens têm dimensões explícitas, texto alternativo e carregamento adiado. `public/captures/manifest.json` mantém o registro das capturas automatizadas.
+Praxis, Design System e AI Hub usam capturas das páginas públicas, em 1440 × 960 px, com enquadramento inclinado sobre uma superfície clara. O AI Hub aparece com o selo “Em breve”. Os links para os sites e o GitHub são textuais. O CSS define os enquadramentos e as sobreposições. Todas as imagens têm dimensões explícitas, texto alternativo e carregamento adiado. `public/captures/manifest.json` mantém o registro das capturas automatizadas.
 
 A ferramenta isolada em `tools/production-captures` usa Playwright 1.57.0 com Chromium. O workflow de captura usa Ubuntu 24.04 e executa somente em branches feature; pode ser acionado manualmente para atualizar as imagens. Sua automação bloqueia requisições que alteram estado e interrompe a captura se detectar preenchimento em campos de texto do cadastro. As dependências dessa ferramenta ficam separadas das dependências do site.
 
@@ -72,7 +72,6 @@ O contato institucional usa https://www.linkedin.com/company/auronforge com o r�
 O acesso de rede do executor local não resolveu os hosts GitHub e npm. O código publicado foi lido pelo conector GitHub. A instalação local falhou por ENOTFOUND no registro de pacotes, impedindo build, testes e lint locais. As evidências de compilação e de verificação em navegador devem ser registradas a partir da prévia remota antes de aprovação para produção.
 
 O conteúdo de origem foi lido da main publicada. Na inspeção, develop estava dois commits atrás de main, sem alterações próprias à frente. Uma proposta com base na versão publicada deve deixar essa diferença explícita na revisão. Nenhuma promoção para produção é parte da validação da prévia.
-
 
 ### Evidências da primeira prévia
 
